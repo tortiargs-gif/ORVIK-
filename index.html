@@ -169,6 +169,11 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .mesL{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:8px;flex-wrap:wrap}
 
 .gsw{display:flex;gap:6px;background:var(--c2);padding:4px;border-radius:14px;margin:4px 0 14px}.gsw button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:10px;font:700 15px inherit;background:none;color:var(--mu);cursor:pointer}.gsw button.on{background:var(--cd);color:var(--ac);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+#app .it{position:relative}
+.bx.pop{animation:bxp .38s cubic-bezier(.3,1.8,.5,1)}@keyframes bxp{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.xpf{position:absolute;right:56px;top:6px;font:800 13px/1 system-ui,sans-serif;font-style:normal;color:var(--ac);pointer-events:none;animation:xpf .9s ease-out forwards}@keyframes xpf{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.b,.chip,.it{transition:transform .08s ease}.b:active,.chip:active,.it:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.bx.pop,.xpf{animation:none}.b:active,.chip:active,.it:active{transform:none}}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -391,7 +396,7 @@ const K="orvik_p_",KI="orvik_idx";
 const idx=()=>{try{return JSON.parse(localStorage.getItem(KI)||"[]")}catch(e){return[]}};
 const hash=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 function updIdx(){if(!S.id||!S.p.done)return;const a=idx().filter(x=>x.id!=S.id);a.push({id:S.id,name:S.p.name,ts:Date.now(),pin:S.pin||"",cls:S.p.cls});try{localStorage.setItem(KI,JSON.stringify(a))}catch(e){}}
-const save=()=>{QC=null;if(!S.id)return;try{localStorage.setItem(K+S.id,JSON.stringify(S))}catch(e){}if(S.p.done){updIdx();if(window.cloudSoon)cloudSoon()}};
+const save=()=>{QC=null;if(!S.id)return;S._mt=Date.now();try{localStorage.setItem(K+S.id,JSON.stringify(S))}catch(e){}if(S.p.done){updIdx();if(window.cloudSoon)cloudSoon()}};
 (function legacy(){try{const r=localStorage.getItem("wa3");if(r&&!idx().length&&!localStorage.getItem("orvik_mig")){const s=norm(JSON.parse(r));s.id="legacy";if(!s.p.done)return;localStorage.setItem(K+"legacy",JSON.stringify(s));localStorage.setItem("orvik_mig","1");const a=[{id:"legacy",name:s.p.name||"Partida anterior",ts:Date.now(),pin:"",cls:s.p.cls}];localStorage.setItem(KI,JSON.stringify(a))}}catch(e){}})();
 let pinFor="",pinErr="";
 function loadP(id,pin){const i=idx().find(x=>x.id==id);if(!i)return;if(i.pin&&hash(pin||"")!=i.pin){pinErr="PIN incorrecto";return false}try{S=norm(JSON.parse(localStorage.getItem(K+id)));S.id=id}catch(e){toast("No se pudo cargar");return false}pinFor="";pinErr="";scr="app";tab="hoy";rd=tIdx();QC=null;if(S.set.mu)startMusic();else stopMusic();render();return true}
@@ -610,7 +615,7 @@ function vAj(){const z=S.set,r=(CL[S.p.cls]||CL.guerrero).r,ku=(()=>{try{return 
 <div class="c"><b>Música</b><div class="mu sm">Música hecha para Orvik, sin derechos de autor. Si en el iPhone no se oye sin cascos, quita el modo silencio.</div><div class="row" style="margin:8px 0"><button class="b" onclick="zs('mu',S.set.mu?0:1,1)">${z.mu?"Parar música":"Activar música"}</button></div><div class="chips">${TRK.map((t,i)=>`<button class="chip ${z.tr==i?"on":""}" onclick="zs('tr',${i},1)">${t.n}</button>`).join("")}</div><div class="mu sm">Volumen</div><input type="range" min="0" max="100" value="${Math.round(z.vol*100)}" oninput="S.set.vol=this.value/100;if(MG)MG.gain.value=S.set.vol;save()"><details style="margin-top:10px"><summary class="mu sm">Usar mi playlist (Spotify, YouTube…)</summary><div class="mu sm" style="margin:8px 0">Pega el enlace de tu playlist. Al abrirla, la música de Orvik se para.</div><input id="pli" placeholder="https://open.spotify.com/playlist/…" value="${esc(S.set.pl||"")}" onchange="plSave(this.value)"><button class="b g" onclick="plSave($('pli').value);plOpen()">Abrir mi playlist</button></details></div>
 <div class="c"><b>Inteligencia artificial</b><div class="mu" style="margin:6px 0">Sirve para leer fotos y PDF de tu rutina. Pega tu clave de la API de Anthropic (se guarda solo en este dispositivo y no va en el código de partida), o la dirección de tu propio servidor si tienes uno.</div><input type="password" placeholder="Clave de la API (sk-ant-…)" value="${esc(ku)}" onchange="try{localStorage.setItem('orvik_key',this.value.trim())}catch(e){}render()"><input placeholder="Dirección de tu servidor (opcional)" value="${esc(uu)}" onchange="try{localStorage.setItem('orvik_url',this.value.trim())}catch(e){}render()"><div class="mu sm">${aiOn()?"IA activada. Verás el botón Leer con IA en Plan.":"IA desactivada."}</div></div>`}
 function vPerfil(){const q=stats(),cn=CL[S.p.cls]||CL.guerrero;
-const sub={stats:["Estadísticas y clase",vStats],metas:["Metas",metas],prog:["Progreso",vProg],soc:["Amigos",vSoc],aj:["Ajustes y guardado",()=>vAj()+"<h2>Recordatorio</h2>"+remCard()+"<h2>Guardado</h2>"+vSave()+`<h2>Empezar de nuevo</h2><button class="it" onclick="redo()"><div style="flex:1"><b>Rehacer el test</b><div class="mu sm">Cambia tu aspecto y tus datos</div></div>${ic("chev",16)}</button>`]}[fS];
+const sub={stats:["Estadísticas y clase",vStats],metas:["Metas",metas],prog:["Progreso",vProg],soc:["Amigos",vSoc],aj:["Ajustes y guardado",()=>vAj()+"<h2>Sonido</h2>"+sxCard()+"<h2>Recordatorio</h2>"+remCard()+"<h2>Guardado</h2>"+vSave()+`<h2>Empezar de nuevo</h2><button class="it" onclick="redo()"><div style="flex:1"><b>Rehacer el test</b><div class="mu sm">Cambia tu aspecto y tus datos</div></div>${ic("chev",16)}</button>`]}[fS];
 if(sub)return`<div class="row" style="margin-bottom:6px"><button class="ib" onclick="fS='';render()">${ic("back",18)}</button><h1 style="margin:0">${sub[0]}</h1></div>${sub[1]()}`;
 const row=(k,n,d)=>`<button class="it" onclick="fS='${k}';render()"><div style="flex:1"><b>${n}</b><div class="mu sm">${d}</div></div>${ic("chev",16)}</button>`;
 return`${vikPeek()}<div class="c" style="text-align:center;position:relative;z-index:1"><div id="psc">${sceneSVG(160,{tap:1})}</div><h1 style="margin-top:8px">${esc(S.p.name||"Sin nombre")}</h1><div class="mu">${cn.n} · Nivel ${q.lv} · ${q.xp} XP · ${q.coins} Copos</div><div class="mu sm" style="margin-top:2px">Hoy está ${MOODN[charMood()]}. Tócalo.</div><div class="row" style="justify-content:center;margin-top:10px"><button class="b g" onclick="shareCard()">Compartir tarjeta</button></div>${petCard()}</div>
@@ -917,7 +922,7 @@ function redo(){const a=S.p;O=newO();O.n=a.name;O.look=cp(a.look);O.cls=a.cls;O.
 let cur=today();
 function render(){QC=null;applyTh();const app=$("app");
 if(scr!="app"){$("hd").innerHTML="";$("nav").style.display="none";app.innerHTML=scr=="title"?vTitle():scr=="load"?vLoad():vTest();return}
-checkAch();$("hd").innerHTML=hdr();$("nav").style.display="flex";$("nav").innerHTML=NAV.map(x=>`<button class="${x[0]==tab?"on":""}" onclick="go('${x[0]}')">${ic(x[1],22)}${x[2]}</button>`).join("");
+checkAch();if(!cChkT){cChkT=1;setTimeout(cloudCheck,1500)}$("hd").innerHTML=hdr();$("nav").style.display="flex";$("nav").innerHTML=NAV.map(x=>`<button class="${x[0]==tab?"on":""}" onclick="go('${x[0]}')">${ic(x[1],22)}${x[2]}</button>`).join("");
 if(tab=="tienda"){tab="juego";gm="tienda"}app.innerHTML=({hoy:vHoy,plan:vPlan,juego:vGame,perfil:vPerfil}[tab]||vHoy)()}
 function newDay(){if(scr=="app"&&today()!=cur){cur=today();rd=tIdx();render();toast("Nuevo día: "+DF[tIdx()])}}
 /* ===== Vínculo con Vik: mimos, galleta, minijuego y amistad ===== */
@@ -1366,6 +1371,49 @@ return await new Promise(ok=>c.toBlob(ok,"image/png"))}
 async function shareStreak(){try{const b=await streakPNG(),f=new File([b],"orvik-racha.png",{type:"image/png"});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Mi racha en Orvik"});return}catch(e){if(e&&e.name=="AbortError")return}}
 const u=URL.createObjectURL(f);$("mod").innerHTML=`<div class="sh" style="text-align:center"><b>Tu racha</b><img src="${u}" style="width:100%;max-width:260px;border-radius:14px;margin:10px auto;display:block"><div class="mu sm" style="margin-bottom:10px">Mantén el dedo en la imagen para guardarla, o descárgala.</div><a class="b" href="${u}" download="orvik-racha.png">Descargar</a> <button class="b g" onclick="closeM()">Cerrar</button></div>`;$("mod").style.display="flex"}catch(e){toast("No se pudo crear la imagen")}}
+
+/* ===== sonidos suaves (sintetizados, sin archivos) ===== */
+let SXC=null;
+const sxOn=()=>S&&S.set&&S.set.sx!==0;
+function sfx(k){if(!sxOn())return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+try{if(navigator.audioSession&&!(S.set.mu&&window.MUSON))navigator.audioSession.type="ambient"}catch(e){}
+SXC=SXC||new C();if(SXC.state=="suspended")SXC.resume();const t0=SXC.currentTime+.01,M=SXC.createGain();M.gain.value=.5;M.connect(SXC.destination);
+const tone=(f,at,d,v,type,f2)=>{const o=SXC.createOscillator(),g=SXC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+at+d);g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(v,t0+at+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+at+d);o.connect(g);g.connect(M);o.start(t0+at);o.stop(t0+at+d+.02)};
+const P={tap:()=>tone(1400,0,.035,.05,"triangle"),
+on:()=>{tone(660,0,.09,.18,"triangle");tone(990,.06,.14,.16,"triangle")},
+off:()=>tone(520,0,.08,.1,"triangle",380),
+win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.32,.16,"triangle")),
+lvl:()=>{[392,523,659,784].forEach((f,i)=>tone(f,i*.08,.2,.15,"square"));tone(1047,.34,.5,.14,"triangle")},
+down:()=>{tone(392,0,.2,.12,"triangle");tone(311,.16,.32,.12,"triangle")},
+ach:()=>[1319,1568,2093].forEach((f,i)=>tone(f,i*.07,.25,.09,"sine")),
+coin:()=>{tone(988,0,.07,.12,"square");tone(1319,.07,.22,.12,"square")},
+chest:()=>{tone(220,0,.12,.14,"triangle",330);[784,988,1175,1568].forEach((f,i)=>tone(f,.14+i*.06,.3,.1,"sine"))},
+err:()=>tone(240,0,.14,.1,"triangle",200),
+pop:()=>tone(880,0,.06,.1,"sine",1320)};(P[k]||P.tap)()}catch(e){}}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button,.chip,label.b");if(b&&!b.closest("#app .it[onclick^=\"tg(\"]"))sfx("tap")},{passive:true});
+{const _t=toast;toast=function(t,v){_t(t,v);const s=String(t||"");if(/^(Logro|Evento|Jefe|Genial|Nueva clase)/.test(s))sfx("ach");else if(/^Compra/.test(s))sfx("coin");else if(/^(Te falta|No |Ese |Escribe|Pon |Ponle|Revisa|Son |El PIN|Usa )/.test(s))sfx("err")}}
+
+/* ===== marcar tareas: sonido, «pop» y +XP flotante; subida de nivel ===== */
+{const _tg=tg;tg=function(k,i){const t=S[k][i],was=D(today())[k].includes(t),lv0=stats().lv;_tg(k,i);const now=D(today())[k].includes(t);QC=null;const q=stats();
+if(now&&!was){sfx("on");const el=document.querySelector(`[onclick="tg('${k}',${i})"]`);if(el){const bx=el.querySelector(".bx");if(bx){bx.classList.remove("pop");void bx.offsetWidth;bx.classList.add("pop")}const f=document.createElement("i");f.className="xpf";f.textContent="+"+xpOf(lvDay(D(today()),k,t),R())+" XP";el.appendChild(f);setTimeout(()=>f.remove(),900)}}
+else if(was&&!now)sfx("off");
+if(q.lv>lv0){setTimeout(()=>{sfx("lvl");toast("¡Nivel "+q.lv+"! Sigue así.",1)},350)}else if(q.lv<lv0)setTimeout(()=>{sfx("down");toast("Has bajado al nivel "+q.lv+". Se recupera rápido.")},350)}}
+{const _w=winShow;winShow=function(){_w();sfx("win")}}
+{const _c=chestOpen;chestOpen=function(){const was=S.chD==today();_c();if(!was&&S.chD==today())sfx("chest")}}
+{const _v=vkPet;vkPet=function(){_v();sfx("pop")}}
+{const _b=by;by=function(id){const s0=S.spent;_b(id);if(S.spent>s0)sfx("coin")}}
+{const _m=buyM;buyM=function(t,id){const s0=S.spent;_m(t,id);if(S.spent>s0)sfx("coin")}}
+function sxCard(){return`<div class="c row"><span style="flex:1"><b>Sonidos</b><div class="mu sm">Clics y efectos suaves al marcar tareas, subir de nivel o abrir el cofre.</div></span><button class="chip ${sxOn()?"on":""}" onclick="S.set.sx=sxOn()?0:1;save();render();sfx('pop')">${sxOn()?"Activados":"Apagados"}</button></div>`}
+
+/* ===== nube: si otro dispositivo guardó algo más nuevo, avisar ===== */
+let cChkT=0;
+async function cloudCheck(){if(scr!="app"||!S.id||!cCred()||!cCfg()||!cCanCrypto())return;cChkT=Date.now();const cr=cCred();
+try{const d=await cRpc("orvik_get",{p_code:cr.c});if(!d||typeof d!="string")return;const[,iv,ct]=d.split("."),k=await crypto.subtle.importKey("raw",cUb64(cr.k),"AES-GCM",false,["decrypt"]),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:cUb64(iv)},k,cUb64(ct)),o=JSON.parse(new TextDecoder().decode(pt)),r=JSON.parse(await dec(o.c));
+if((r._mt||0)>(S._mt||0)+5000&&$("mod").style.display!="flex"){const m=Math.max(1,Math.round((Date.now()-r._mt)/60000));cNew=o.c;
+$("mod").innerHTML=`<div class="sh"><b>Hay una versión más nueva en la nube</b><div class="mu" style="margin:8px 0 14px">La guardaste en otro dispositivo ${m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" días"}. ¿La cargo aquí?</div><div class="row"><button class="b" style="flex:1" onclick="cloudTake()">Cargar la nueva</button><button class="b g" onclick="closeM()">Ahora no</button></div></div>`;$("mod").style.display="flex"}}catch(e){}}
+let cNew="";
+async function cloudTake(){const cr=cCred(),c=cNew;closeM();if(!c)return;await importCode(c);if(cr&&S.id)cSetCred(Object.assign(cr,{t:Date.now()}))}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&Date.now()-cChkT>60000)setTimeout(cloudCheck,800)});
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
