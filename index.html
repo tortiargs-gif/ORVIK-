@@ -1491,6 +1491,11 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vh=vikHead;vikHead=function(){let h=_vh();if(tab!="hoy")return h;const x=chatR?null:chatNow(),t=chatR||(x&&x.q);if(t)h=h.replace(/(id="vkb"[^>]*>)[^<]*/,(m,a)=>a+esc(t));return h+chatCard()}}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
+/* ===== actualización automática ===== */
+const ORV_V="18";let updT=0;
+async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
+setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
+
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
 </script></body></html>
