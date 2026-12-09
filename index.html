@@ -195,6 +195,18 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 @keyframes brz{50%{transform:scaleY(.982)}}
 .scn .cj.pjj{animation:wav .6s ease}@keyframes wav{30%{transform:rotate(-2deg)}70%{transform:rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.scn .cj{animation:none}}
+#todl{position:fixed;left:0;right:0;top:0;height:420px;z-index:-1;pointer-events:none;transition:background 1.5s}
+#todl.tod-m{background:linear-gradient(180deg,rgba(255,214,140,.16),rgba(150,200,255,.06) 50%,transparent)}
+#todl.tod-d{background:linear-gradient(180deg,rgba(140,200,255,.10),transparent 70%)}
+#todl.tod-t{background:linear-gradient(180deg,rgba(255,130,70,.20),rgba(255,180,110,.08) 50%,transparent)}
+#todl.tod-n{background:radial-gradient(ellipse at 15% 0%,rgba(255,190,110,.12),transparent 45%),linear-gradient(180deg,rgba(60,80,170,.20),transparent 75%)}
+#todl i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.12}}
+.cfc{cursor:pointer}.cfq{margin-top:8px;font-family:Georgia,serif;font-size:14px;color:var(--tx);opacity:.85;border-left:3px solid #f5c26b;padding-left:10px}
+.cfl{margin-top:12px;max-height:46vh;overflow:auto;display:grid;gap:8px}
+.cfi{background:#fbf6ec;color:#2a1d12;border-radius:12px;padding:12px 14px;border-left:4px solid #f5c26b;cursor:pointer}
+.cft{font-family:Georgia,serif;font-size:15px;line-height:1.4}.cfs{display:flex;align-items:center;font-size:11px;color:#8a7a66;margin-top:6px}
+.cfx{margin-left:auto;background:none;border:0;color:#a8a29e;font-size:13px;padding:2px 6px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#todl i{animation:none}}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1496,9 +1508,39 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="19";let updT=0;
+const ORV_V="20";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
+
+/* ===== ronda 20: luz del día y cuaderno de frases ===== */
+function todK(){const h=new Date().getHours();return h>=6&&h<11?"m":h>=11&&h<17?"d":h>=17&&h<21?"t":"n"}
+function todLayer(){let e=$("todl");if(!e){e=document.createElement("div");e.id="todl";document.body.prepend(e)}const k=tab=="hoy"&&scr=="app"?todK():"";if(e.dataset.k!==k){e.dataset.k=k;e.className=k?"tod-"+k:"";e.innerHTML=k=="n"?Array.from({length:14},(_,i)=>`<i style="left:${(i*37+7)%100}%;top:${(i*23+5)%60}%;animation-delay:${(i%5)*.8}s"></i>`).join(""):""}}
+{const _r=render;render=function(){_r();try{todLayer()}catch(e){}}}
+setInterval(()=>{if(tab=="hoy")todLayer()},60000);
+
+/* Cuaderno de frases */
+function cfList(){const r=rdS(),n=r.n||{};return Object.entries(n).filter(([k,x])=>x&&x.t&&x.t.trim()).flatMap(([k,x])=>x.t.split("\n").filter(t=>t.trim()).map((t,j)=>({k,j,t:t.trim(),b:x.b||""}))).sort((a,c)=>a.k<c.k?1:a.k>c.k?-1:c.j-a.j)}
+function cfDate(k){const d=new Date(k+"T12:00:00");return d.getDate()+" "+MESES[d.getMonth()].toLowerCase().slice(0,3)}
+function cfCard(){const L=cfList();return`<div class="c cfc" onclick="cfOpen()"><div class="row"><div style="flex:1;min-width:0"><b>Cuaderno de frases</b><div class="mu sm">${L.length?L.length+" frase"+(L.length>1?"s":"")+" guardada"+(L.length>1?"s":""):"Guarda las frases que te gusten al leer."}</div>${L.length?`<div class="cfq">«${esc(L[0].t.length>80?L[0].t.slice(0,78)+"…":L[0].t)}»</div>`:""}</div>${ic("chev",16)}</div></div>`}
+function cfOpen(){const L=cfList(),r=rdL();
+$("mod").innerHTML=`<div class="sh cfm"><b style="font-size:18px">Cuaderno de frases</b><div class="mu sm" style="margin:2px 0 10px">Toca una frase para compartirla.</div><textarea id="cft" rows="2" placeholder="Escribe una frase nueva…"></textarea><input id="cfb" placeholder="Libro" value="${esc(r.bk||"")}"><button class="b" style="width:100%" onclick="cfAdd()">Guardar frase</button>
+<div class="cfl">${L.length?L.map(x=>`<div class="cfi" onclick="cfShare('${x.k}',${x.j})"><div class="cft">«${esc(x.t)}»</div><div class="cfs">${x.b?esc(x.b)+" · ":""}${cfDate(x.k)}<button class="cfx" onclick="event.stopPropagation();cfDel('${x.k}',${x.j})" aria-label="Borrar">✕</button></div></div>`).join(""):`<div class="mu" style="text-align:center;padding:18px 0">Aún no hay frases. Cuando leas con jazz, al acabar puedes guardar una.</div>`}</div><button class="b g" style="width:100%;margin-top:8px" onclick="closeM()">Cerrar</button></div>`;$("mod").style.display="flex"}
+function cfGet(k,j){const x=(rdS().n||{})[k];if(!x)return null;const ls=x.t.split("\n").filter(t=>t.trim());return{ls,x,t:(ls[j]||"").trim()}}
+function cfAdd(){const t=$("cft").value.trim().replace(/\n+/g," ");if(!t)return toast("Escribe la frase");const b=$("cfb").value.trim(),r=rdS();r.n=r.n||{};const k=today(),o=r.n[k];r.n[k]={t:(o&&o.t?o.t+"\n":"")+t,b:b||(o&&o.b)||""};save();sfx("pop");cfOpen();render()}
+function cfDel(k,j){const g=cfGet(k,j);if(!g||!confirm("¿Borrar esta frase?"))return;g.ls.splice(j,1);if(g.ls.length)g.x.t=g.ls.join("\n");else delete rdS().n[k];save();cfOpen();render()}
+function cfWrap(ctx,t,maxW){const w=t.split(" "),L=[];let l="";w.forEach(x=>{const tr=l?l+" "+x:x;if(ctx.measureText(tr).width>maxW&&l){L.push(l);l=x}else l=tr});if(l)L.push(l);return L}
+async function cfPNG(k,j){const g=cfGet(k,j);if(!g)return null;const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+const gr=x.createRadialGradient(W*.3,0,50,W*.5,H*.4,H);gr.addColorStop(0,"#4a3218");gr.addColorStop(.5,"#21170e");gr.addColorStop(1,"#0f0b07");x.fillStyle=gr;x.fillRect(0,0,W,H);
+x.fillStyle="#f5c26b";x.font="bold 160px Georgia,serif";x.fillText("“",90,250);
+let fs=g.t.length>220?46:g.t.length>120?56:g.t.length>60?66:78,L;x.font=`${fs}px Georgia,serif`;L=cfWrap(x,g.t,W-200);while(L.length*fs*1.35>720&&fs>34){fs-=4;x.font=`${fs}px Georgia,serif`;L=cfWrap(x,g.t,W-200)}
+x.fillStyle="#f6ead8";const y0=290;L.forEach((l,i)=>x.fillText(l,100,y0+i*fs*1.35+fs));
+x.fillStyle="#f5c26b";x.fillRect(100,1110,80,5);x.fillStyle="#d8c2a4";x.font="600 40px system-ui,sans-serif";x.fillText(g.x.b||"Mi lectura",100,1175);x.fillStyle="#9c8a72";x.font="34px system-ui,sans-serif";x.fillText(cfDate(k)+" · Orvik",100,1228);
+try{const im=new Image(),sv=ermiDress("gafas",200);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"'));await im.decode();x.imageSmoothingEnabled=false;x.drawImage(im,W-300,H-330,200,200*im.height/Math.max(1,im.width))}catch(e){}
+return await new Promise(ok=>c.toBlob(ok,"image/png"))}
+async function cfShare(k,j){try{const b=await cfPNG(k,j);if(!b)return;const f=new File([b],"orvik-frase.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name=="AbortError")return}}
+const u=URL.createObjectURL(f);$("mod").innerHTML=`<div class="sh" style="text-align:center"><b>Tu frase</b><img src="${u}" style="width:100%;max-width:280px;border-radius:14px;margin:10px auto;display:block"><div class="mu sm" style="margin-bottom:10px">Mantén el dedo en la imagen para guardarla, o descárgala.</div><a class="b" href="${u}" download="orvik-frase.png">Descargar</a> <button class="b g" onclick="cfOpen()">Volver</button></div>`;$("mod").style.display="flex"}catch(e){toast("No se pudo crear la imagen")}}
+{const _vl=vLee;vLee=function(){const h=_vl(),c=rjCard();return h.startsWith(c)?c+cfCard()+h.slice(c.length):cfCard()+h}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
