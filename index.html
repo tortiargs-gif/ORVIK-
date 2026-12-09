@@ -212,6 +212,9 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .wrd{display:flex;align-items:center;gap:6px;margin-top:10px}.wrd i{width:22px;height:8px;border-radius:4px;background:var(--c2)}.wrd i.on{background:var(--ac)}.wrd span{margin-left:6px}
 .frb{margin-top:12px}.frb .wrl{letter-spacing:1px;text-transform:uppercase;font-size:10px;font-weight:700;margin-bottom:6px}
 .frl{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--bd)}.frl span{font-weight:800;color:var(--ac);min-width:20px;text-align:right}.frl p{margin:0;font-family:Georgia,serif;font-size:14px;line-height:1.35}
+.chips.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips.seg::-webkit-scrollbar{display:none}
+.chips.seg>.chip{flex:1 0 auto;padding:6px 9px;font-size:13px;justify-content:center;white-space:nowrap}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -278,16 +281,16 @@ const svgG=(g,z,vb)=>{const v=vb||[0,0,g.w,g.h];return`<svg viewBox="${v.join(" 
 /* ===== personaje 32x48 ===== */
 const CC={};
 function drawWp(g,d,col,t){
-if(d=="sword"){const b=col||"#e5e7eb";R_(g,28,15,2,19,b);R_(g,28,15,1,19,shade(b,35));R_(g,26,33,6,2,t>=3?"#facc15":"#92400e");R_(g,28,35,2,3,"#78350f");if(t>=3)[[27,13],[30,17],[27,20],[30,24]].forEach(([x,y])=>R_(g,x,y,1,1,"#fde047"))}
-if(d=="staff"){R_(g,28,17,2,28,col||"#92400e");E_(g,29,14.5,2.8,2.8,t>=3?"#f472b6":t==2?"#86efac":"#34d399");R_(g,28,13,1,1,"#fff")}
-if(d=="wand"){R_(g,28,19,2,26,col||"#6d28d9");R_(g,28,13,2,6,"#facc15");R_(g,26,15,6,2,"#facc15");if(t>=3)[[26,12],[31,13],[26,19]].forEach(([x,y])=>R_(g,x,y,1,1,"#e0e7ff"))}
-if(d=="stick"){R_(g,28,19,2,27,col||"#78350f");R_(g,27,17,4,3,"#a16207")}
-if(d=="bow"){const w=col||"#a16207";R_(g,29,15,1,2,w);R_(g,30,17,1,13,w);R_(g,29,30,1,2,w);R_(g,28,16,1,15,"#e5e7eb");R_(g,25,23,5,1,"#78350f");R_(g,24,22,1,3,"#9ca3af")}}
+if(d=="sword"){const b=col||"#e5e7eb";R_(g,27,14,2,19,b);R_(g,27,14,1,19,shade(b,35));R_(g,25,32,6,2,t>=3?"#facc15":"#92400e");R_(g,27,34,2,4,"#78350f");if(t>=3)[[26,13],[29,17],[26,21],[29,25]].forEach(([x,y])=>R_(g,x,y,1,1,"#fde047"))}
+if(d=="staff"){R_(g,27,17,2,28,col||"#92400e");E_(g,28,14.5,2.8,2.8,t>=3?"#f472b6":t==2?"#86efac":"#34d399");R_(g,27,13,1,1,"#fff")}
+if(d=="wand"){R_(g,27,21,2,16,col||"#6d28d9");R_(g,27,15,2,6,"#facc15");R_(g,25,17,6,2,"#facc15");if(t>=3)[[25,14],[30,15],[25,21]].forEach(([x,y])=>R_(g,x,y,1,1,"#e0e7ff"))}
+if(d=="stick"){R_(g,27,19,2,27,col||"#78350f");R_(g,26,17,4,3,"#a16207")}
+if(d=="bow"){const w=col||"#a16207";R_(g,29,17,1,2,w);R_(g,30,19,1,13,w);R_(g,29,32,1,2,w);R_(g,28,18,1,15,"#e5e7eb")}}
 function drawSd(g,d,col,t){
-if(d=="shield"){E_(g,3.5,31,3.6,4.8,col);E_(g,3.5,31,2.2,3.3,shade(col,25));R_(g,3,29,1,4,t>=3?"#ef4444":"#facc15");R_(g,2,30,3,1,t>=3?"#ef4444":"#facc15")}
-if(d=="book"){R_(g,1,28,6,8,col);R_(g,1,28,1,8,shade(col,-30));R_(g,3,30,3,1,"#fde68a");R_(g,3,32,3,1,"#fde68a")}
-if(d=="orb"){E_(g,3.5,31,3,3,col);R_(g,2,29,2,1,"#fff");R_(g,2,34,3,1,"#78350f")}
-if(d=="compass"){E_(g,3.5,31,3,3,col);E_(g,3.5,31,2,2,"#f8fafc");R_(g,3,30,1,2,"#ef4444")}}
+if(d=="shield"){E_(g,6,31,3.6,4.8,col);E_(g,6,31,2.2,3.3,shade(col,25));R_(g,5,29,1,4,t>=3?"#ef4444":"#facc15");R_(g,4,30,3,1,t>=3?"#ef4444":"#facc15")}
+if(d=="book"){R_(g,3,30,6,8,col);R_(g,3,30,1,8,shade(col,-30));R_(g,5,32,3,1,"#fde68a");R_(g,5,34,3,1,"#fde68a")}
+if(d=="orb"){E_(g,5.5,32,3,3,col);R_(g,4,30,2,1,"#fff")}
+if(d=="compass"){E_(g,5.5,32,3,3,col);E_(g,5.5,32,2,2,"#f8fafc");R_(g,5,31,1,2,"#ef4444")}}
 /* ===== personaje chibi 32x48: caras (mo) y pose de victoria (po) ===== */
 function drawChar0(eq,lk,cls,ng,mo,po){const g=G(32,48),it=id=>ITEM[id]||{},top=it(eq.top),bot=it(eq.bot),sh=it(eq.shoes),hat=it(eq.hat),ac=it(eq.acc),hr=eq.hair&&eq.hair!="hr_base"&&ITEM[eq.hair];
 const skin=SKIN[lk.sk]||SKIN[0],sk2=shade(skin,-28),hs=hr?hr.hs:lk.hs,hcol=hr?HC[hr.hc][1]:(HC[lk.hc]||HC.castano)[1],hd=shade(hcol,-35),hl=shade(hcol,30),tc=top.col||"#9aa3ad",t2=shade(tc,-28),bc=bot.col||"#374151",sc=sh.col||"#f1f5f9",td=top.det,bd=bot.det,hdt=hat.det,ad=ac.det,win=po=="win",K="#1b1b22",MO="#a8554f";mo=mo||"normal";
@@ -309,7 +312,7 @@ if(sh.det=="boots"||sh.det=="snow"){R_(g,11,41,4,2,sc);R_(g,17,41,4,2,sc)}
 if(sh.det=="snow"){R_(g,11,41,4,1,"#f8fafc");R_(g,17,41,4,1,"#f8fafc")}
 /* torso y brazos */
 SH(g,10,25,12,11,tc);R_(g,11,27,1,7,shade(tc,16));R_(g,20,27,1,8,t2);if(!["coat","robe","cape","suit"].includes(td)){R_(g,10,35,12,1,shade(bc,-38));R_(g,15,35,2,1,"#d6d3d1")}
-if(!win){SH(g,7,26,3,8,tc);SH(g,22,26,3,8,tc);R_(g,7,34,3,2,skin);R_(g,22,34,3,2,skin);R_(g,7,35,3,1,sk2);R_(g,22,35,3,1,sk2);R_(g,9,27,1,7,t2);R_(g,24,27,1,7,t2);if(td=="tee"){R_(g,7,29,3,5,skin);R_(g,22,29,3,5,skin)}}
+if(!win){SH(g,7,26,3,8,tc);SH(g,22,26,3,8,tc);R_(g,7,34,3,2,skin);R_(g,22,34,3,2,skin);R_(g,7,35,3,1,sk2);R_(g,22,35,3,1,sk2);if(!ng){R_(g,25,34,4,2,skin);R_(g,25,35,4,1,sk2)}R_(g,9,27,1,7,t2);R_(g,24,27,1,7,t2);if(td=="tee"){R_(g,7,29,3,5,skin);R_(g,22,29,3,5,skin)}}
 else{R_(g,7,25,3,2,tc);R_(g,22,25,3,2,tc)}
 if(td=="tee")R_(g,13,25,6,1,t2);
 if(td=="sweater"){R_(g,10,28,12,1,"#f8fafc");[11,14,17,20].forEach(x=>R_(g,x,29,1,1,"#f8fafc"));R_(g,10,32,12,1,"#16a34a");R_(g,15,30,2,1,"#facc15")}
@@ -890,7 +893,7 @@ function todoDel(i){const f=S.frq.mi[i]||"";if(f[0]=="o"){const a=f.slice(2).spl
 function vTodo(){const d=D(today()),a=S.mi.map((t,i)=>[t,i]).filter(([t,i])=>shown("mi",i,today())),pool=S.mi.map((t,i)=>i).filter(i=>!shown("mi",i,today())).slice(-8).reverse();
 return`<div class="row" style="gap:8px"><input id="tdn" placeholder="¿Qué quieres hacer hoy?" style="margin:0" onkeydown="if(event.key=='Enter')todoAdd()"><button class="b" onclick="todoAdd()">Añadir</button></div><div class="row" style="margin:6px 0 10px"><button class="chip ${tdRep?"on":""}" onclick="tdRep=!tdRep;this.classList.toggle('on')">Repetir cada día</button></div>${a.map(([t,i])=>`<div class="row" style="gap:6px"><button class="it ${d.mi.includes(t)?"on":""}" style="flex:1;margin:0 0 8px" onclick="tg('mi',${i})"><div class="bx">${d.mi.includes(t)?ic("check",14):""}</div><span>${esc(t)}</span>${lbl("mi",i,t)}</button>${d.mi.includes(t)?"":`<button class="chip" style="margin-bottom:8px;padding:6px 9px" title="Modo foco" onclick="fcOpen(${i})">${ic("clock",15)}</button>`}<button class="chip" style="margin-bottom:8px" onclick="todoDel(${i})">×</button></div>`).join("")||empty("Tu to-do de hoy está vacío. Escribe lo que quieres hacer.")}${pool.length?`<div class="mu sm" style="margin-top:6px">Repetir de otros días</div><div class="chips">${pool.map(i=>`<button class="chip" onclick="todoAdd(S.mi[${i}])">${esc(S.mi[i])}</button>`).join("")}</div>`:""}`}
 function freeCard(){const s=stats();return`<div class="c row">${S.free[today()]?`<span style="flex:1">Hoy es día libre: no cuenta como fallo</span><button class="b g" onclick="fd()">Quitar</button>`:`<span style="flex:1">${s.av?"Tienes "+s.av+" día(s) libre(s)":"Día libre bloqueado"}<div class="mu sm">Se gana con tareas ultra, metas o logros</div></span><button class="b ${s.av?"":"g"}" onclick="fd()">Usar hoy</button>`}</div>`}
-const chp=(cur,l,fn)=>`<div class="chips" style="margin-bottom:10px">${l.map(([k,n])=>`<button class="chip ${cur==k?"on":""}" onclick="${fn}('${k}')">${n}</button>`).join("")}</div>`;
+const chp=(cur,l,fn)=>`<div class="chips seg" style="margin-bottom:10px">${l.map(([k,n])=>`<button class="chip ${cur==k?"on":""}" onclick="${fn}('${k}')">${n}</button>`).join("")}</div>`;
 function setPg(k){pgp=k;render()}
 function vProg(){return `<button class="it yrRow" onclick="mesOpen()"><div style="flex:1"><b>Tu mes</b><div class="mu sm">Resumen de este mes y los anteriores</div></div>${ic("cal",18)}</button>`+`<button class="it yrRow" onclick="yrOpen()"><div style="flex:1"><b>Tu año en Orvik ${today().slice(0,4)}</b><div class="mu sm">Tu resumen del año en diapositivas</div></div>${ic("star",18)}</button>`+chp(pgp,[["hist","Calendario"],["pat","Patrones"],["wk","Semana"],["car","Cartas"]],"setPg")+(pgp=="hist"?vHist():pgp=="pat"?vPat():pgp=="car"?vCartas():vWk())}
 /* ===== test con Vik: conversación corta con efecto de escribir ===== */
@@ -1457,7 +1460,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="
 const MBASE=location.protocol=="file:"?"https://tortiargs-gif.github.io/ORVIK-/":"";
 TRK.length=0;TRK.push({n:"Café jazz",u:"m/cafe.mp3",j:1},{n:"Jazz y lluvia",u:"m/lluvia.mp3",j:1},{n:"Bossa tranquila",u:"m/bossa.mp3",j:1},{n:"Lo-fi estudio",u:"m/lofi1.mp3"},{n:"Lo-fi atardecer",u:"m/lofi2.mp3"});
 blobURL=function(i){return MBASE+(TRK[i]||TRK[0]).u};
-waPlay=async function(i,loud){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("sin WebAudio");AC=AC||new C();if(AC.state=="suspended")await AC.resume();const r=await fetch(blobURL(i));if(!r.ok)throw new Error("HTTP "+r.status);const ab=await r.arrayBuffer();const buf=await new Promise((ok,ko)=>AC.decodeAudioData(ab,ok,ko));if(!S.set.mu||(S.set.tr||0)!=i)return;if(WA){try{WA.s.stop()}catch(e){}}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.loop=true;g.gain.value=Math.min(1,Math.max(.05,+S.set.vol||.5));s.connect(g);g.connect(AC.destination);s.start();WA={s,g,i};MD="sonando (modo 2)";if(AU)AU.pause()}catch(e){MD="error: "+(e&&(e.name||e.message)||"desconocido");if(loud)toast(navigator.onLine===false?"La música necesita internet la primera vez":"La música no se puede reproducir aquí")}};
+waPlay=async function(i,loud){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("sin WebAudio");AC=AC||new C();if(AC.state=="suspended")await AC.resume();const r=await fetch(blobURL(i));if(!r.ok)throw new Error("HTTP "+r.status);const ab=await r.arrayBuffer();const buf=await new Promise((ok,ko)=>AC.decodeAudioData(ab,ok,ko));if(!S.set.mu||(S.set.tr||0)!=i)return;if(WA){try{WA.s.stop()}catch(e){}}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.loop=false;s.onended=()=>{if(WA&&WA.s===s){WA=null;musNext()}};g.gain.value=Math.min(1,Math.max(.05,+S.set.vol||.5));s.connect(g);g.connect(AC.destination);s.start();WA={s,g,i};MD="sonando (modo 2)";if(AU)AU.pause()}catch(e){MD="error: "+(e&&(e.name||e.message)||"desconocido");if(loud)toast(navigator.onLine===false?"La música necesita internet la primera vez":"La música no se puede reproducir aquí")}};
 {const _sm=startMusic;startMusic=function(l){if(S&&S.set&&(+S.set.tr||0)>=TRK.length)S.set.tr=0;return _sm(l)}}
 /* bajar el volumen poco a poco en vez de cortar */
 function musFade(cb){const a=AU,w=WA;let k=0;const v0=a?a.volume:0,g0=w?w.g.gain.value:0;const iv=setInterval(()=>{k++;const f=Math.max(0,1-k/12);try{if(a)a.volume=v0*f;if(w)w.g.gain.value=g0*f}catch(e){}if(k>=12){clearInterval(iv);cb&&cb()}},90)}
@@ -1513,7 +1516,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="21";let updT=0;
+const ORV_V="22";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1586,6 +1589,10 @@ function frMes(m){const L=Object.keys(S.days).filter(k=>k.startsWith(m)&&(S.days
 function frHtml(m,lim){const L=frMes(m);if(!L.length)return"";const sh=lim?L.slice(-lim).reverse():L;return`<div class="frb"><div class="mu sm wrl">${lim?"Tus días en una frase":"Tu mes en frases"}</div>${sh.map(([k,t])=>`<div class="frl"><span>${+k.slice(8)}</span><p>${esc(t)}</p></div>`).join("")}${lim&&L.length>lim?`<button class="chip" onclick="mesOpen('${m}')">Ver las ${L.length}</button>`:""}</div>`}
 {const _mh=mesHtml;mesHtml=function(m){return _mh(m)+frHtml(m)}}
 {const _vd=vDiario;vDiario=function(){const h=frHtml(today().slice(0,7),5);return _vd()+(h?`<div class="c">${h}</div>`:"")}}
+
+/* ===== ronda 22: la música sigue con la siguiente canción ===== */
+function musNext(){if(!S.set.mu)return;const c=+S.set.tr||0,j=!!(TRK[c]||{}).j,L=TRK.map((t,i)=>i).filter(i=>!!TRK[i].j==j),n=L[(L.indexOf(c)+1)%L.length];S.set.tr=n;if(RJ)S.set.rjt=n;save();startMusic();if(RJ)rjShow();else if(tab=="perfil"&&fS=="aj")render()}
+{const _sm=startMusic;startMusic=function(l){const r=_sm(l);if(AU){AU.loop=false;AU.onended=()=>{if(S.set.mu)musNext()}}return r}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
