@@ -191,6 +191,10 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .chat{animation:cbin .35s ease}@keyframes cbin{from{opacity:0;transform:translateY(6px)}}
 .chat .cme{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}.chat .cx{opacity:.6}
 @media (prefers-reduced-motion:reduce){.rjn,.rjq i,.rjl,.chat,#rj.on{animation:none}}
+.scn .cj{transform-box:fill-box;transform-origin:center bottom;animation:brz 4s ease-in-out infinite}
+@keyframes brz{50%{transform:scaleY(.982)}}
+.scn .cj.pjj{animation:wav .6s ease}@keyframes wav{30%{transform:rotate(-2deg)}70%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.scn .cj{animation:none}}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -635,7 +639,7 @@ function vPerfil(){const q=stats(),cn=CL[S.p.cls]||CL.guerrero;
 const sub={stats:["Estadísticas y clase",vStats],metas:["Metas",metas],prog:["Progreso",vProg],soc:["Amigos",vSoc],aj:["Ajustes y guardado",()=>vAj()+"<h2>Sonido</h2>"+sxCard()+"<h2>Recordatorio</h2>"+remCard()+"<h2>Guardado</h2>"+vSave()+`<h2>Empezar de nuevo</h2><button class="it" onclick="redo()"><div style="flex:1"><b>Rehacer el test</b><div class="mu sm">Cambia tu aspecto y tus datos</div></div>${ic("chev",16)}</button>`]}[fS];
 if(sub)return`<div class="row" style="margin-bottom:6px"><button class="ib" onclick="fS='';render()">${ic("back",18)}</button><h1 style="margin:0">${sub[0]}</h1></div>${sub[1]()}`;
 const row=(k,n,d)=>`<button class="it" onclick="fS='${k}';render()"><div style="flex:1"><b>${n}</b><div class="mu sm">${d}</div></div>${ic("chev",16)}</button>`;
-return`${vikPeek()}<div class="c" style="text-align:center;position:relative;z-index:1"><div id="psc">${sceneSVG(160,{tap:1})}</div><h1 style="margin-top:8px">${esc(S.p.name||"Sin nombre")}</h1><div class="mu">${cn.n} · Nivel ${q.lv} · ${q.xp} XP · ${q.coins} Copos</div><div class="mu sm" style="margin-top:2px">Hoy está ${MOODN[charMood()]}. Tócalo.</div><div class="row" style="justify-content:center;margin-top:10px"><button class="b g" onclick="shareCard()">Compartir tarjeta</button></div>${petCard()}</div>
+return`<div class="c" style="text-align:center;position:relative;z-index:1"><div id="psc">${sceneSVG(160,{tap:1})}</div><h1 style="margin-top:8px">${esc(S.p.name||"Sin nombre")}</h1><div class="mu">${cn.n} · Nivel ${q.lv} · ${q.xp} XP · ${q.coins} Copos</div><div class="mu sm" style="margin-top:2px">Hoy está ${MOODN[charMood()]}. Tócalo.</div><div class="row" style="justify-content:center;margin-top:10px"><button class="b g" onclick="shareCard()">Compartir tarjeta</button></div>${petCard()}</div>
 ${metaCard()}${shareRow()}${yrSeason()?`<button class="it yrRow" onclick="yrOpen()"><div style="flex:1"><b>Tu año en Orvik ${today().slice(0,4)}</b><div class="mu sm">Tu resumen del año, listo para compartir</div></div>${ic("star",18)}</button>`:""}${row("stats","Estadísticas y clase","Características con efectos reales")}${row("soc","Amigos","Añade amigos con su código y mira su perfil")}${row("prog","Progreso","Calendario, patrones, semana y cartas de Vik")}${row("aj","Ajustes y guardado","Tema, reglas, música, IA, copia, PIN y rehacer el test")}`}
 /* ===== inicio y cargar ===== */
 function tap(){ttl=1;startMusic(1);render()}
@@ -1492,7 +1496,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="18";let updT=0;
+const ORV_V="19";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
