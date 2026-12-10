@@ -255,6 +255,8 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .hmg{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:10px}
 .hmx{aspect-ratio:1;border-radius:6px;min-height:0;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:11px;padding:0}
 .hmx.on{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}.hmx.td{border:2px solid var(--ac);color:var(--tx)}.hmx.fu{opacity:.35}
+.bub.vq{cursor:pointer;font-style:italic}.bub.vq small{display:block;font-style:normal;color:var(--mu);font-size:11px;margin-top:4px}
+.wrc{margin-top:18px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -610,8 +612,8 @@ try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d
 /* ===== HOY ===== */
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
 return`<h1>${hr<13?"Buenos días":hr<20?"Buenas tardes":"Buenas noches"}${S.p.name?", "+esc(S.p.name):""}</h1><div class="mu">${DF[tIdx()]}</div>${vikHead()}
-${hoyStrip()}${chestCard()}${mesCard()}${nnCard()}
-<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2></div>${vTodo()}${badCard()}${injCard()}${bkCard()}${wkCard()}${motiv()}
+${nnCard()}
+<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2></div>${vTodo()}
 `}
 
 /* ===== PLAN ===== */
@@ -931,7 +933,7 @@ const f=S.frq.mi[i]||"";if(tdRep)S.frq.mi[i]="";else if(f===""){return toast("Ya
 function todoFor(t,k){let i=S.mi.indexOf(t);if(i<0){S.mi.push(t);S.lvl.mi.push(1);S.cps.mi.push(null);S.stt.mi.push(guess(t));S.frq.mi.push("o:"+k);return}const f=S.frq.mi[i]||"";if(f==="")return;if(f[0]=="o"){if(!f.slice(2).split(",").includes(k))S.frq.mi[i]=f+","+k}else S.frq.mi[i]="o:"+k}
 function todoDel(i){const f=S.frq.mi[i]||"";if(f[0]=="o"){const a=f.slice(2).split(",").filter(x=>x&&x!=today());S.frq.mi[i]="o:"+a.join(",")}else S.frq.mi[i]="o:";const d=D(today());d.mi=d.mi.filter(x=>x!=S.mi[i]);save();render()}
 function vTodo(){const d=D(today()),a=S.mi.map((t,i)=>[t,i]).filter(([t,i])=>shown("mi",i,today())),pool=S.mi.map((t,i)=>i).filter(i=>!shown("mi",i,today())).slice(-8).reverse();
-return`<div class="row" style="gap:8px"><input id="tdn" placeholder="¿Qué quieres hacer hoy?" style="margin:0" onkeydown="if(event.key=='Enter')todoAdd()"><button class="b" onclick="todoAdd()">Añadir</button></div><div class="row" style="margin:6px 0 10px"><button class="chip ${tdRep?"on":""}" onclick="tdRep=!tdRep;this.classList.toggle('on')">Repetir cada día</button></div>${a.map(([t,i])=>`<div class="row" style="gap:6px"><button class="it ${d.mi.includes(t)?"on":""}" style="flex:1;margin:0 0 8px" onclick="tg('mi',${i})"><div class="bx">${d.mi.includes(t)?ic("check",14):""}</div><span>${esc(t)}</span>${lbl("mi",i,t)}</button>${d.mi.includes(t)?"":`<button class="chip" style="margin-bottom:8px;padding:6px 9px" title="Modo foco" onclick="fcOpen(${i})">${ic("clock",15)}</button>`}<button class="chip" style="margin-bottom:8px" onclick="todoDel(${i})">×</button></div>`).join("")||empty("Tu to-do de hoy está vacío. Escribe lo que quieres hacer.")}${pool.length?`<div class="mu sm" style="margin-top:6px">Repetir de otros días</div><div class="chips">${pool.map(i=>`<button class="chip" onclick="todoAdd(S.mi[${i}])">${esc(S.mi[i])}</button>`).join("")}</div>`:""}`}
+return`<div class="row" style="gap:8px"><input id="tdn" placeholder="¿Qué quieres hacer hoy?" style="margin:0" onkeydown="if(event.key=='Enter')todoAdd()"><button class="b" onclick="todoAdd()">Añadir</button></div><div style="height:10px"></div>${a.map(([t,i])=>`<div class="row" style="gap:6px"><button class="it ${d.mi.includes(t)?"on":""}" style="flex:1;margin:0 0 8px" onclick="tg('mi',${i})"><div class="bx">${d.mi.includes(t)?ic("check",14):""}</div><span>${esc(t)}</span>${lbl("mi",i,t)}</button>${d.mi.includes(t)?"":`<button class="chip" style="margin-bottom:8px;padding:6px 9px" title="Modo foco" onclick="fcOpen(${i})">${ic("clock",15)}</button>`}<button class="chip" style="margin-bottom:8px" onclick="todoDel(${i})">×</button></div>`).join("")||empty("Tu to-do de hoy está vacío. Escribe lo que quieres hacer.")}`}
 function freeCard(){const s=stats();return`<div class="c row">${S.free[today()]?`<span style="flex:1">Hoy es día libre: no cuenta como fallo</span><button class="b g" onclick="fd()">Quitar</button>`:`<span style="flex:1">${s.av?"Tienes "+s.av+(s.av==1?" día libre":" días libres"):"Día libre bloqueado"}<div class="mu sm">Se gana con tareas ultra, metas o logros</div></span><button class="b ${s.av?"":"g"}" onclick="fd()">Usar hoy</button>`}</div>`}
 const chp=(cur,l,fn)=>`<div class="chips seg" style="margin-bottom:10px">${l.map(([k,n])=>`<button class="chip ${cur==k?"on":""}" onclick="${fn}('${k}')">${n}</button>`).join("")}</div>`;
 function setPg(k){pgp=k;render()}
@@ -1556,7 +1558,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="25";let updT=0;
+const ORV_V="26";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1750,7 +1752,7 @@ function hmTg(d){const h=hmS();if(d>+today().slice(8))return;if(h.d[d])delete h.
 function hmClaim(){const h=hmS();if(h.rw)return;h.rw=1;S.bonusC=(S.bonusC||0)+30;S.hmW=(S.hmW||0)+1;save();sfx("win");toast("+30 Copos. ¡Qué constancia!",1);render()}
 A("cal","Constancia","Consigue el premio del hábito del mes",q=>S.hmW||0,1,8);
 {const _mh=mesHtml;mesHtml=function(m){const x=m==today().slice(0,7)&&S.hm&&S.hm.t?{t:S.hm.t,n:Object.keys(S.hm.d||{}).length}:(S.hmH||{})[m];return _mh(m)+(x?`<div class="frb"><div class="mu sm wrl">Hábito del mes</div><b>${esc(x.t)}</b> · ${x.n} días</div>`:"")}}
-{const _vt=vTodo;vTodo=function(){return _vt()+hmCard()+duoCard()}}
+{const _vt=vTodo;vTodo=function(){return _vt()}}
 
 /* ---------- Perfil: fuera Amigos, dentro Racha en pareja ---------- */
 {const _vp=vPerfil;vPerfil=function(){if(fS=="duo"){setTimeout(()=>duoSync(),50);return`<div class="row" style="margin-bottom:6px"><button class="ib" onclick="fS='';render()">${ic("back",18)}</button><h1 style="margin:0">Racha en pareja</h1></div>${vDuo()}`}
@@ -1773,6 +1775,11 @@ function hmPick(){const sg=[...new Set(S.ha.slice(0,4).concat(HMS))].slice(0,8),
 $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Hábito de ${mn}</b><div class="mu sm" style="margin:4px 0 12px">Solo uno. Si llegas a 20 días, ganas 30 Copos.</div><div class="chips">${sg.map(t=>`<button class="chip" onclick="hmSet(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:6px"><input id="hmi" placeholder="O escribe el tuyo" style="margin:0"><button class="b" onclick="hmSet($('hmi').value)">Elegir</button></div><button class="b g" style="width:100%;margin-top:8px" onclick="closeM()">Ahora no</button></div>`;$("mod").style.display="flex"}
 {const _hs=hmSet;hmSet=function(t){if(String(t||"").trim())closeM();return _hs(t)}}
 {const _r=render;render=function(){if(fS=="stats"||fS=="soc")fS="";return _r.apply(this,arguments)}}
+
+/* ---------- v26: Hoy limpio (Vik + to-do + reto); Vik dice las frases ---------- */
+{const _vh=vikHead;vikHead=function(){let h=_vh();if(tab!="hoy"||chatR||chatNow())return h;const q=QT[qi%QT.length];
+return h.replace(/<div class="bub" id="vkb"([^>]*)>[^<]*<\/div>/,(m,a)=>`<div class="bub vq" id="vkb"${a} onclick="qi=(qi+1)%QT.length;render()">“${esc(q[0])}”<small>${esc(q[1])} · toca para otra</small></div>`)}}
+{const _hd=vHab;vHab=function(){return hmCard()+_hd()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
