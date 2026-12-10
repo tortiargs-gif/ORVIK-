@@ -241,6 +241,20 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .mrq{display:block;font-size:18px;margin-top:10px}.mrqt{font-family:Georgia,serif;font-size:17px;line-height:1.4;margin:12px 0;padding:12px 14px;border-left:4px solid var(--ac);background:var(--c2);border-radius:10px}.mrqt span{display:block;font-family:system-ui;font-size:12px;color:var(--mu);margin-top:6px}
 .mtop{font-size:13px;margin:0 0 8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
 @media (prefers-reduced-motion:reduce){#fx *{animation:none!important}}
+.duo{border-color:color-mix(in srgb,#fb923c 45%,var(--bd))}.dav{text-align:center;font-size:12px}.dav span{display:block;color:var(--mu);margin-top:2px}
+.dfl{text-align:center;cursor:pointer}.dfl span{font-size:30px;display:block;line-height:1}.dfl b{display:block;font-size:24px;color:#fb923c}.dfl small{color:var(--mu);font-size:11px}
+.duoc{font:800 24px/1.2 ui-monospace,monospace;letter-spacing:2px;text-align:center;padding:14px;border:2px dashed var(--bd);border-radius:12px;margin-bottom:10px}
+.vkb{overflow:hidden}.vbv{flex:none;width:58px}.vbq{display:inline-block;margin-top:8px;padding:7px 10px;border-radius:12px 12px 12px 3px;background:var(--c2);font-size:13px}
+.vbsh{display:flex;align-items:flex-end;gap:3px;min-height:76px;margin-top:10px;padding:0 6px;overflow-x:auto;scrollbar-width:none}.vbsh::-webkit-scrollbar{display:none}
+.vbs{flex:none;width:20px;border:0;border-radius:3px 3px 0 0;position:relative;padding:0;box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.12)}
+.vbs span{position:absolute;inset:4px 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 1px #0006}
+.vbs.ghost{background:transparent;border:2px dashed var(--bd);display:flex;align-items:flex-end;overflow:hidden}.vbs.ghost i{display:block;width:100%;opacity:.8}
+.vbwood{height:9px;margin:0 -2px;border-radius:3px;background:linear-gradient(#8b5a2b,#6b4220);box-shadow:0 3px 0 #4a2e15}
+.hmc .wrl,.wrl{letter-spacing:1px;text-transform:uppercase;font-size:10px;font-weight:700;margin-bottom:2px}
+.hmn{text-align:right}.hmn b{font-size:24px;color:var(--ac)}.hmn span{color:var(--mu);font-size:13px}
+.hmg{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:10px}
+.hmx{aspect-ratio:1;border-radius:6px;min-height:0;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:11px;padding:0}
+.hmx.on{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}.hmx.td{border:2px solid var(--ac);color:var(--tx)}.hmx.fu{opacity:.35}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1542,7 +1556,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="23";let updT=0;
+const ORV_V="24";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1673,6 +1687,77 @@ $("mod").innerHTML=`<div class="sh"><div class="row" style="align-items:flex-end
 function mrPick(){const n=$("mrn"),t=(mrTop||(n?n.value:"")).trim();if(t){if(!S.mi.includes(t)||!shown("mi",S.mi.indexOf(t),today()))todoAdd(t);D(today()).top=t;save()}mrOpen(3)}
 function mrFin(){if(S.mr!=today()){S.mr=today();S.bonusC=(S.bonusC||0)+3}save();closeM();sfx("win");toast(pick1(["¡Buen comienzo! +3 Copos","Día empezado. +3 Copos","Vamos allá. +3 Copos"]));render()}
 {const _vt=vTodo;vTodo=function(){const d=D(today()),t=d.top;return(mrCard())+(t&&!d.mi.includes(t)&&S.mi.includes(t)?`<div class="mtop">⭐ Lo más importante hoy: <b>${esc(t)}</b></div>`:"")+_vt()}}
+
+/* ===== ronda 24: racha en pareja, rincón de libros de Vik, hábito del mes; fuera Amigos ===== */
+
+/* ---------- Racha en pareja (por la nube) ---------- */
+let duoP=null,duoT=0,duoBusy=0,duoErr="";
+const duoN=c=>{c=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.startsWith("DUO"))c=c.slice(3);return c.length==8?"DUO-"+c.slice(0,4)+"-"+c.slice(4):""};
+function duoNew(){const b=crypto.getRandomValues(new Uint8Array(8));let s="";b.forEach(x=>s+=CLA[x%32]);return"DUO-"+s.slice(0,4)+"-"+s.slice(4)}
+async function duoKey(code){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:new TextEncoder().encode("orvik-duo|"+code),iterations:60000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+function duoDays(){const L=[],x=new Date(today()+"T12:00:00");for(let i=0;i<120;i++){const k=key(x),d=S.days[k];if(d&&cnt(d))L.push(k);x.setDate(x.getDate()-1)}return L}
+async function duoPut(){const u=S.duo;if(!u||!cCfg())return false;const k=await duoKey(u.c),iv=crypto.getRandomValues(new Uint8Array(12));
+const o={n:S.p.name||"Tu pareja",d:duoDays(),lk:S.p.look,eq:S.eq,cls:S.p.cls,ch:u.ch||0,ts:Date.now()};
+const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(o)));
+return(await cRpc("orvik_put",{p_code:u.c+"-"+u.me,p_data:"d1."+cB64(iv)+"."+cB64(ct),p_wk:u.w}))===true}
+async function duoGet(code,slot){const r=await cRpc("orvik_get",{p_code:code+"-"+slot});if(!r||typeof r!="string"||!r.startsWith("d1."))return null;const[,a,b]=r.split(".");const k=await duoKey(code);
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:cUb64(a)},k,cUb64(b))))}
+async function duoSync(force){const u=S.duo;if(!u||duoBusy||!cCfg())return;if(!force&&Date.now()-duoT<60000)return;duoBusy=1;duoT=Date.now();
+try{await duoPut();const p=await duoGet(u.c,u.me=="A"?"B":"A");duoErr="";if(p){const had=!!duoP;duoP=p;u.pn=p.n;u.pl=p;if(p.ch&&p.ch>(u.chs||0)&&Date.now()-p.ch<864e5){u.chs=p.ch;setTimeout(()=>{toast(p.n+" te anima: ¡Vamos, tú puedes!",1);try{sfx("ach")}catch(e){}},400)}save();if(!had||tab=="hoy"||fS=="duo")render()}}
+catch(e){duoErr=navigator.onLine===false?"Sin internet":"No se pudo conectar"}finally{duoBusy=0}}
+function duoPart(){return duoP||(S.duo&&S.duo.pl)||null}
+function duoStreak(){const p=duoPart();if(!p)return{n:0,me:0,pa:0};const A=new Set(duoDays()),B=new Set(p.d||[]),t=today();let n=0;const x=new Date(t+"T12:00:00");
+if(!(A.has(t)&&B.has(t)))x.setDate(x.getDate()-1);while(A.has(key(x))&&B.has(key(x))){n++;x.setDate(x.getDate()-1)}return{n,me:A.has(t),pa:B.has(t)}}
+async function duoCreate(){if(!cCfg())return toast("La nube no está disponible");const c=duoNew(),w=cB64(crypto.getRandomValues(new Uint8Array(24)));S.duo={c,me:"A",w,since:today()};save();
+try{if(!await duoPut()){S.duo=null;save();return toast("No se pudo crear. Prueba otra vez")}}catch(e){S.duo=null;save();return toast(navigator.onLine===false?"Necesitas internet":"No se pudo conectar")}sfx("on");render();duoShare()}
+async function duoJoin(){const c=duoN($("duoc")&&$("duoc").value);if(!c)return toast("El código es así: DUO-XXXX-XXXX");if(!cCfg())return toast("La nube no está disponible");
+try{const a=await duoGet(c,"A");if(!a)return toast("No existe esa pareja");const w=cB64(crypto.getRandomValues(new Uint8Array(24)));S.duo={c,me:"B",w,since:today(),pn:a.n,pl:a};
+if(!await duoPut()){S.duo=null;return toast("Esa pareja ya está completa")}duoP=a;save();sfx("win");toast("¡Ya sois pareja con "+a.n+"!",1);render()}catch(e){S.duo=null;toast(navigator.onLine===false?"Necesitas internet":"No se pudo conectar")}}
+function duoShare(){const c=S.duo&&S.duo.c;if(!c)return;const t=`¿Hacemos racha en pareja en Orvik? Mi código: ${c}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(c).then(()=>toast("Código copiado"),()=>toast(c))}catch(e){toast(c)}}}
+async function duoCheer(){const u=S.duo;if(!u)return;if(u.chd==today())return toast("Ya le animaste hoy");u.ch=Date.now();u.chd=today();save();sfx("pop");toast("Ánimo enviado a "+(u.pn||"tu pareja"));try{await duoPut()}catch(e){}render()}
+function duoLeave(){if(!confirm("¿Salir de la racha en pareja?"))return;S.duo=null;duoP=null;save();render()}
+function duoAv(p,mo){try{return charSVG(72,p.eq||{},{lk:p.lk,cls:p.cls,mo})}catch(e){return ermiDress("normal",48)}}
+function duoCard(){if(!S.duo)return"";const p=duoPart(),s=duoStreak();if(!p)return`<div class="c duo" onclick="tab='perfil';fS='duo';render()"><b>Racha en pareja</b><div class="mu sm">Esperando a que tu pareja se una con tu código: ${esc(S.duo.c)}</div></div>`;
+return`<div class="c duo"><div class="row" style="justify-content:space-around;align-items:flex-end"><div class="dav">${duoAv({eq:S.eq,lk:S.p.look,cls:S.p.cls},s.me?"feliz":"normal")}<span>Tú ${s.me?"✓":"…"}</span></div><div class="dfl" onclick="tab='perfil';fS='duo';render()"><span>🔥</span><b>${s.n}</b><small>en pareja</small></div><div class="dav">${duoAv(p,s.pa?"feliz":"normal")}<span>${esc(p.n)} ${s.pa?"✓":"…"}</span></div></div>
+<div class="mu sm" style="text-align:center;margin-top:6px">${s.me&&s.pa?"Hoy los dos habéis cumplido. ¡Racha a salvo!":!s.me&&!s.pa?"Hoy aún falta que los dos hagáis al menos una tarea.":!s.me?"Te toca: haz una tarea y salváis la racha.":"Falta "+esc(p.n)+"."}</div>${s.me&&!s.pa&&S.duo.chd!=today()?`<button class="b g" style="width:100%;margin-top:8px" onclick="duoCheer()">Mandar ánimo a ${esc(p.n)}</button>`:""}</div>`}
+function vDuo(){const u=S.duo;if(!u)return`<div class="c"><b>¿Qué es?</b><div class="mu" style="margin:6px 0 12px">Compartes una llama con un amigo. Sube cada día que <b>los dos</b> hacéis al menos una tarea. Solo se comparte tu nombre, tu personaje y qué días hiciste algo; nunca tus tareas.</div><button class="b" style="width:100%" onclick="duoCreate()">Crear pareja y pasar el código</button></div>
+<div class="c"><b>Me han pasado un código</b><input id="duoc" placeholder="DUO-XXXX-XXXX" autocapitalize="characters" style="margin-top:8px"><button class="b g" style="width:100%" onclick="duoJoin()">Unirme</button></div>`;
+const p=duoPart(),s=duoStreak();
+return`${p?duoCard():`<div class="c"><b>Esperando a tu pareja</b><div class="mu" style="margin:6px 0 10px">Pásale este código. Cuando lo meta en Perfil → Racha en pareja → Unirme, empezáis.</div><div class="duoc">${esc(u.c)}</div><button class="b" style="width:100%" onclick="duoShare()">Compartir código</button></div>`}
+<div class="c"><div class="row"><div style="flex:1"><b>Vuestro código</b><div class="mu sm">${esc(u.c)} · desde el ${esc(u.since||"")}</div></div><button class="chip" onclick="duoSync(1)">Actualizar</button></div>${duoErr?`<div class="mu sm" style="margin-top:6px">${esc(duoErr)}</div>`:""}</div>
+<button class="b g" style="width:100%" onclick="duoLeave()">Salir de la pareja</button>`}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S&&S.duo)duoSync(1)});
+
+
+/* ---------- Rincón de libros de Vik ---------- */
+function vkBooks(){const r=rdL(),fin=r.fin.map((b,i)=>[b,i]).sort((a,c)=>(a[0].d||"")<(c[0].d||"")?-1:1),last=fin.slice(-14),s=rdStats();
+let dd=0;{const x=new Date(today()+"T12:00:00");while(dd<30&&!(rdS().d[key(x)]>0)){dd++;x.setDate(x.getDate()-1)}}
+const mo=dd==0?"feliz":dd==1?"normal":"triste",msg=!r.fin.length&&!r.bk?"Mi estantería está vacía. ¿Me traes un libro?":dd==0?pick1(["¡Ñam! Hoy hemos leído. Qué rico.","Barriga llena de páginas. Gracias."]):dd==1?"Tengo un poquito de hambre de libros…":"¡Tengo mucha hambre de libros! ¿Leemos un rato?";
+const sp=last.map(([b,i])=>`<button class="vbs" style="background:${spCol(b.t)};height:${Math.round(46+Math.min(26,(b.p||200)/18))}px" title="${esc(b.t)}" onclick="lbBook(${i})"><span>${esc(b.t)}</span></button>`).join("");
+const cur=r.bk?`<div class="vbs ghost" title="${esc(r.bk)}" style="height:60px"><i style="height:${r.tot?Math.round(Math.min(1,(r.pg||0)/r.tot)*100):30}%;background:${spCol(r.bk)}"></i></div>`:"";
+return`<div class="c vkb"><div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><b>El rincón de Vik</b><div class="mu sm">Vik se ha comido ${r.fin.length} libro${r.fin.length==1?"":"s"}${r.bk?" · ahora: «"+esc(r.bk)+"»":""}</div><div class="vbq">${esc(msg)}</div></div><div class="vbv">${ermiDress(dd==0?"gafas":mo,58)}</div></div><div class="vbsh">${sp}${cur}${!sp&&!cur?`<div class="mu sm" style="padding:0 6px 6px">Aquí irán tus libros terminados.</div>`:""}</div><div class="vbwood"></div>${dd>=1&&!RJ?`<button class="b g" style="width:100%;margin-top:10px" onclick="rjOpen()">Darle de comer: leer con jazz</button>`:""}</div>`}
+{const _vl=vLee;vLee=function(){const h=_vl(),c=rjCard()+cfCard();return h.startsWith(c)?c+vkBooks()+h.slice(c.length):vkBooks()+h}}
+
+/* ---------- Hábito del mes ---------- */
+const HMS=["Leer 10 minutos","Beber 2 litros de agua","Caminar 20 minutos","Dormir antes de las 00:00","Sin móvil en la cama","Estirar 10 minutos","Meditar 5 minutos","Escribir en el diario"];
+function hmS(){const m=today().slice(0,7);let h=S.hm;if(!h||h.m!=m){if(h&&h.t){S.hmH=S.hmH||{};S.hmH[h.m]={t:h.t,n:Object.keys(h.d||{}).length}}h=S.hm={m,t:"",d:{},rw:0}}return h}
+function hmCard(){const h=hmS(),m=h.m,[y,mm]=m.split("-").map(Number),N=new Date(y,mm,0).getDate(),td=+today().slice(8),mn=MESES[mm-1].toLowerCase();
+if(!h.t){const sg=[...new Set(S.ha.slice(0,4).concat(HMS))].slice(0,8);return`<div class="c hmc"><div class="mu sm wrl">Hábito del mes</div><b>¿En qué hábito te centras en ${mn}?</b><div class="mu sm" style="margin:4px 0 10px">Solo uno. Lo marcas cada día y ves cómo se llena el mes.</div><div class="chips">${sg.map(t=>`<button class="chip" onclick="hmSet(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:4px"><input id="hmi" placeholder="O escribe el tuyo" style="margin:0"><button class="b" onclick="hmSet($('hmi').value)">Elegir</button></div></div>`}
+const n=Object.keys(h.d).length,goal=Math.min(20,N),cells=Array.from({length:N},(_,i)=>{const d=i+1,on=h.d[d],c=d==td?"td":d>td?"fu":"";return`<button class="hmx ${on?"on":""} ${c}" ${d>td?"disabled":""} onclick="hmTg(${d})">${d}</button>`}).join("");
+return`<div class="c hmc"><div class="row"><div style="flex:1;min-width:0"><div class="mu sm wrl">Hábito de ${mn}</div><b>${esc(h.t)}</b></div><div class="hmn"><b>${n}</b><span>/${N}</span></div></div><div class="hmg">${cells}</div><div class="mu sm" style="margin-top:8px">${h.rw?"¡Premio conseguido! Sigue hasta el final del mes.":n>=goal?"":`Llega a ${goal} días y ganas 30 Copos.`}${h.d[td]?" Hoy ✓":" Toca el "+td+" cuando lo hagas."}</div>${n>=goal&&!h.rw?`<button class="b" style="width:100%;margin-top:8px" onclick="hmClaim()">Recoger 30 Copos</button>`:""}</div>`}
+function hmSet(t){t=String(t||"").trim().slice(0,60);if(!t)return toast("Escribe un hábito");const h=hmS();h.t=t;save();sfx("on");toast("Hábito del mes: "+t);render()}
+function hmTg(d){const h=hmS();if(d>+today().slice(8))return;if(h.d[d])delete h.d[d];else{h.d[d]=1;sfx("on")}save();render()}
+function hmClaim(){const h=hmS();if(h.rw)return;h.rw=1;S.bonusC=(S.bonusC||0)+30;S.hmW=(S.hmW||0)+1;save();sfx("win");toast("+30 Copos. ¡Qué constancia!",1);render()}
+A("cal","Constancia","Consigue el premio del hábito del mes",q=>S.hmW||0,1,8);
+{const _mh=mesHtml;mesHtml=function(m){const x=m==today().slice(0,7)&&S.hm&&S.hm.t?{t:S.hm.t,n:Object.keys(S.hm.d||{}).length}:(S.hmH||{})[m];return _mh(m)+(x?`<div class="frb"><div class="mu sm wrl">Hábito del mes</div><b>${esc(x.t)}</b> · ${x.n} días</div>`:"")}}
+{const _vt=vTodo;vTodo=function(){return _vt()+hmCard()+duoCard()}}
+
+/* ---------- Perfil: fuera Amigos, dentro Racha en pareja ---------- */
+{const _vp=vPerfil;vPerfil=function(){if(fS=="duo"){setTimeout(()=>duoSync(),50);return`<div class="row" style="margin-bottom:6px"><button class="ib" onclick="fS='';render()">${ic("back",18)}</button><h1 style="margin:0">Racha en pareja</h1></div>${vDuo()}`}
+if(fS=="soc")fS="";let h=_vp();if(fS)return h;const s=S.duo&&duoPart()?duoStreak().n:0;
+return h.replace(/<button class="it" onclick="fS='soc';render\(\)">[\s\S]*?<\/button>/,`<button class="it" onclick="fS='duo';render()"><div style="flex:1"><b>Racha en pareja</b><div class="mu sm">${S.duo?(duoPart()?"🔥 "+s+" con "+esc(duoPart().n):"Esperando a tu pareja"):"Comparte una llama con un amigo"}</div></div>${ic("chev",16)}</button>`)}}
+{const _r=render;render=function(){_r();if(scr=="app"&&S.duo&&tab=="hoy")duoSync()}}
+{const _cs=cloudSoon;cloudSoon=function(){_cs();if(S.duo){clearTimeout(duoSync.t);duoSync.t=setTimeout(()=>{duoT=0;duoSync()},8000)}}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
