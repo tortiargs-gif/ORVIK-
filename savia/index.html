@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Savia</title>
 <meta name="theme-color" content="#2f7d4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Savia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Savia es una app de finanzas personales en español. Cada día te dice cuánto puedes gastar hoy según tu presupuesto del mes, los días que quedan y los pagos fijos que aún te faltan. Apuntas gastos, ingresos y ahorro con un botón; cada gasto se traduce a horas de tu trabajo. Los caprichos se valoran días después con la pregunta ¿valió la pena?, y lo que te apetece comprar va a una lista de espera de 48 horas antes de decidir. Los pagos fijos y suscripciones se apuntan solos el día que toca y muestran lo que cuestan al año. Las metas de ahorro son árboles que crecen con cada euro, con plazo y ritmo estimado. Hay límites por categoría, informe mensual con gráfico de seis meses, gasto por categoría, arrepentimiento y antojos resistidos. Al abrirla, una portada deja seguir, crear o cargar una partida. Estilo verde con acento coral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -249,6 +256,7 @@ function vStart(){const sl=meta.slots.slice().sort((a,b)=>b.upd-a.upd),last=sl.f
   ${last?`<button class="b" data-act="cont" data-id="${last.id}">Seguir con ${esc(last.name)}<small>${last.n} movimientos · ${ago(last.upd)}</small></button>`:''}
   <button class="${last?'b2':'b'}" data-act="smode" data-v="new">Nueva partida</button>
   <button class="b2" data-act="smode" data-v="load">Cargar partida</button>
+  ${canInstall()?`<button class="b2" data-act="install" style="background:var(--lf2)">📲 Instalar Savia como app</button>`:''}
   ${startMode==='new'?`<form id="newf" class="card" style="margin-top:6px"><label class="l" for="nn" style="margin-top:0">¿Cómo te llamas?</label><input class="in" id="nn" maxlength="30" placeholder="Tu nombre" autocomplete="given-name">
     <label class="l" for="ni">¿Cuánto te entra al mes? <span class="xs">(opcional)</span></label><input class="in" id="ni" inputmode="decimal" placeholder="Por ejemplo 1.400">
     <label class="l" for="nb">¿Cuánto quieres gastar al mes? <span class="xs">(opcional)</span></label><input class="in" id="nb" inputmode="decimal" placeholder="Sin contar lo que quieres ahorrar">
@@ -362,17 +370,29 @@ function vSet(){const th=meta.theme||'auto';
   <details style="margin-top:8px"><summary class="sm">No lo sé: calcularlo</summary><div class="two" style="margin-top:6px"><input class="in" id="cs" inputmode="decimal" placeholder="Sueldo neto al mes"><input class="in" id="ch" inputmode="decimal" placeholder="Horas a la semana"></div><button class="b2" data-act="calc" style="margin-top:8px">Calcular</button></details>
   <label class="l">Aspecto</label><div class="chips">${[['auto','Como el móvil'],['light','Claro'],['dark','Oscuro']].map(t=>`<button class="chip${th===t[0]?' on':''}" data-act="theme" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
   <label class="l">Copia de seguridad</label><p class="xs mu">Copia el código y guárdalo. Con él recuperas tu partida en cualquier móvil.</p><button class="b2" data-act="exp">Copiar código</button><textarea class="in" id="bk" readonly style="margin-top:8px;display:none"></textarea>
-  <button class="b2" data-act="home" style="margin-top:18px">Volver a la portada</button>`}
+  ${canInstall()?'<button class="b2" data-act="install" style="margin-top:18px;background:var(--lf2)">📲 Instalar Savia como app</button>':''}<button class="b2" data-act="home" style="margin-top:${canInstall()?8:18}px">Volver a la portada</button>`}
 function vGoal(id){const g=gOf(id);if(!g)return '<p>Esta meta ya no existe.</p>';const L=sortM(S.mov.filter(x=>x.k==='a'&&x.g===id));
   return `<h3>${esc(g.n)}</h3><div style="text-align:center">${tree(Math.min(1,gSaved(id)/g.t),110)}</div><label class="l" for="egn">Nombre</label><input class="in" id="egn" data-gid="${id}" maxlength="40" value="${esc(g.n)}">
   <label class="l" for="egt">Cuánto necesitas</label><input class="in" id="egt" data-gid="${id}" inputmode="decimal" value="${g.t}">
   <label class="l">Aportes</label>${L.length?L.map(rowM).join(''):'<p class="sm mu">Aún ninguno.</p>'}<button class="b2" data-act="gdel" data-id="${id}" style="margin-top:14px">Quitar meta</button><p class="xs mu" style="margin-top:6px">Lo que tenía ahorrado pasa a la hucha.</p>`}
 function vToMeta(id){const x=S.mov.find(y=>y.id===id);if(!x)return '';return `<h3>¡Bien resistido!</h3><p>Son <b>${eur(x.a)}</b> que siguen contigo. ¿Los mandas a una meta para que crezca?</p><div class="chips" style="margin-bottom:14px">${S.goals.map(g=>`<button class="chip" data-act="tometa2" data-id="${id}" data-v="${g.id}">🌱 ${esc(g.n)}</button>`).join('')}</div><button class="b2" data-act="close">No, solo apuntarlo</button>`}
-function renderSheet(){if(!sheet)return;const p=$('#pn');p.innerHTML='<div class="grab"></div>'+(sheet==='add'?vAdd():sheet==='set'?vSet():sheet.indexOf('goal:')===0?vGoal(sheet.slice(5)):sheet.indexOf('tometa:')===0?vToMeta(sheet.slice(7)):'')}
+function renderSheet(){if(!sheet)return;const p=$('#pn');p.innerHTML='<div class="grab"></div>'+(sheet==='add'?vAdd():sheet==='set'?vSet():sheet==='install'?vInstall():sheet.indexOf('goal:')===0?vGoal(sheet.slice(5)):sheet.indexOf('tometa:')===0?vToMeta(sheet.slice(7)):'')}
 function openSheet(m){sheet=m;renderSheet();$('#sh').className='op';document.body.style.overflow='hidden';$('#pn').scrollTop=0}
 function closeSheet(){sheet=null;$('#sh').className='';document.body.style.overflow=''}
 function openAdd(mode,o){add=Object.assign({mode:mode||'g',a:'',t:'',c:mode==='i'?'nomina':'comida',need:true,g:'',d:today(),id:null},o||{});openSheet('add');if(!add.id)setTimeout(()=>{const a=$('#aa');if(a)a.focus()},260)}
 function syncAdd(){const a=$('#aa'),t=$('#at'),d=$('#ad');if(a)add.a=a.value;if(t)add.t=t.value;if(d&&d.value)add.d=d.value}
+
+/* ---------- instalar como app ---------- */
+let bip=null;
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canInstall=()=>!standalone()&&(!!bip||isIOS()||location.protocol==='https:');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;render();if(sheet)renderSheet()});
+window.addEventListener('appinstalled',()=>{bip=null;toast('¡Savia instalada! Ya la tienes en tu pantalla de inicio');render()});
+function vInstall(){const ios=isIOS();return `<h3>Instalar Savia</h3><p class="mu">Así la tienes en la pantalla de inicio con su icono, se abre a pantalla completa y funciona sin internet.</p>
+  ${ios?`<div class="card tip" style="box-shadow:none"><p style="margin:0 0 6px"><b>En iPhone (Safari):</b></p><p class="sm" style="margin:0">1. Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).<br>2. Elige <b>Añadir a pantalla de inicio</b>.<br>3. Toca <b>Añadir</b>.</p></div>`
+  :`<div class="card tip" style="box-shadow:none"><p style="margin:0 0 6px"><b>En Android (Chrome):</b></p><p class="sm" style="margin:0">1. Toca los <b>tres puntos</b> arriba a la derecha.<br>2. Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.<br>3. Confirma con <b>Instalar</b>.</p></div>`}
+  <p class="xs mu">Si no te sale la opción, abre Savia desde su enlace de GitHub Pages en Chrome o Safari (no dentro de otra app).</p><button class="b2" data-act="close">Entendido</button>`}
 
 /* ---------- pintar ---------- */
 function applyTheme(){const t=meta.theme||'auto';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}
@@ -398,6 +418,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
   if(a==='sdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro?';b.className='bs n';return}try{localStorage.removeItem(SK(id))}catch(x){}meta.slots=meta.slots.filter(x=>x.id!==id);if(meta.last===id)meta.last=null;wr(MK,meta);render();toast('Partida borrada');return}
   if(a==='lcode'){const c=($('#lc').value||'').trim();if(!c){toast('Pega primero el código');return}let o;try{o=dec(c)}catch(x){toast('Ese código no es válido');return}
     if(!o||typeof o!=='object'){toast('Ese código no es válido');return}newSlot(o.v===2?norm(o):o.cash?fromOld(o):norm(o));toast('Partida cargada');return}
+  if(a==='install'){if(bip){const e2=bip;bip=null;e2.prompt();e2.userChoice.then(c=>{if(c.outcome!=='accepted')toast('Cuando quieras, lo tienes aquí');render()}).catch(()=>{})}else openSheet('install');return}
   if(!S)return;
   switch(a){
   case 'add':openAdd(v||'g',v==='a'&&id?{g:id}:null);return;
@@ -457,6 +478,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&screen==='app'&&S&&!sheet){if(applyFixed())save();render()}});
 render();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 }
 </script>
 </body>
