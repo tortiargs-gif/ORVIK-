@@ -262,6 +262,8 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .hdby b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdby span{font-size:11px;color:var(--mu)}.hdby.on{box-shadow:0 0 0 2px var(--tc);background:color-mix(in srgb,var(--tc) 35%,var(--c1,#16171b))}
 .hdmy{position:absolute;left:52px;right:0;font-size:11px;color:var(--mu);transform:translateY(-120%);font-weight:600}.hdmy.dn{transform:translateY(6px)}
 .hdny{position:absolute;left:44px;right:0;height:0;border-top:2px solid #ef4444;z-index:2}.hdny i{position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ef4444}.hdny span{position:absolute;right:0;top:-18px;font-size:10px;font-weight:700;color:#ef4444}
+.hdgr{position:absolute;left:0;right:0;bottom:0;height:16px;cursor:ns-resize;touch-action:none}.hdgr:after{content:"";position:absolute;left:50%;bottom:4px;width:34px;height:4px;margin-left:-17px;border-radius:3px;background:color-mix(in srgb,var(--tc) 70%,#fff)}
+.hdby{cursor:pointer}.hdy{cursor:copy}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1561,7 +1563,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="28";let updT=0;
+const ORV_V="29";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1814,6 +1816,47 @@ function ajHor(){return`<h2>Mi horario</h2><div class="c"><b>Mi día</b><div cla
 ].forEach(([id,sl,n,c,d,pr])=>{if(!ITEM[id])mk(id,sl,n,30,c,d,"*","",0,pr)});
 {const _st=setT;setT=function(k){if(k=="mercado"||k=="odds")k="ropa";return _st(k)}}
 if(typeof tS!="undefined"&&(tS=="mercado"||tS=="odds"))tS="ropa";
+
+/* ---------- v29: horario editable tocando y arrastrando; calendario (.ics) ---------- */
+const hdDy=()=>DN[rd];
+function hdBlocks(){const L2=S.sc7[hdDy()]||[],sl=hdSl();const b=L2.map((x,i)=>({s:tmM(x[0]),e0:x[1]?tmM(x[1]):null,n:x[2],i})).filter(x=>x.n).sort((a,c)=>a.s-c.s);
+b.forEach((x,k)=>{const nx=k+1<b.length?b[k+1].s:Math.max(x.s+30,sl);x.e=x.e0!=null&&x.e0>x.s?x.e0:nx});return b}
+function hdSl(){const wk=tmM(S.set.wk||"07:45"),s0=tmM(S.set.sl||"23:30");return s0<=wk?s0+1440:s0}
+const HDP=1.5;let hdSt=0;
+vDia=function(L2,isT){const wk=tmM(S.set.wk||"07:45"),sl=hdSl(),b=hdBlocks();
+const st=Math.min(wk,b.length?b[0].s:wk),en=Math.max(sl,b.length?Math.max(...b.map(x=>x.e)):sl),P=HDP,H=Math.round((en-st)*P);hdSt=st;
+const n=new Date(),now=n.getHours()*60+n.getMinutes();
+let hrs="";for(let h=Math.ceil(st/60)*60;h<=en;h+=60)hrs+=`<div class="hdhy" style="top:${Math.round((h-st)*P)}px"><span>${tmS(h)}</span></div>`;
+const bl=b.map(x=>{const hh=Math.max(26,Math.round((x.e-x.s)*P)-3),on=isT&&now>=x.s&&now<x.e;
+return`<div class="hdby ${on?"on":""}" data-i="${x.i}" style="top:${Math.round((x.s-st)*P)}px;height:${hh}px;--tc:${tlCol(x.n)}" onclick="hdEd(${x.i})"><b>${esc(x.n)}</b><span>${tmS(x.s)} – ${tmS(x.e)}</span><div class="hdgr" onpointerdown="hdDrag(event,${x.i})" onclick="event.stopPropagation()"></div></div>`}).join("");
+const mk=(m,t,c)=>`<div class="hdmy ${c||""}" style="top:${Math.round((m-st)*P)}px">${t}</div>`;
+const nl=isT&&now>=st&&now<=en?`<div class="hdny" style="top:${Math.round((now-st)*P)}px"><i></i><span>${tmS(now)}</span></div>`:"";
+return`<div class="mu sm" style="margin:-2px 0 0">Toca un bloque para cambiarlo, arrastra su borde de abajo para alargarlo o toca un hueco para añadir.</div><div class="hdy" style="height:${H+30}px" onclick="hdAddAt(event)">${hrs}${mk(wk,"☀️ Me levanto · "+tmS(wk))}${mk(sl,"🌙 A dormir · "+tmS(sl),"dn")}${bl}${nl}</div>`};
+function hdAddAt(ev){if(ev.target.closest(".hdby"))return;const r=ev.currentTarget.getBoundingClientRect(),m=Math.round((hdSt+(ev.clientY-r.top)/HDP)/15)*15;const nx=hdBlocks().find(y=>y.s>m),L=S.sc7[hdDy()];L.push([tmS(m),tmS(Math.max(m+15,Math.min(m+60,nx?nx.s:m+60))),""]);hdEd(L.length-1,1)}
+function hdEd(i,nw){const L=S.sc7[hdDy()],x=L[i];if(!x)return;const b=hdBlocks().find(y=>y.i==i),e=b?b.e:x[1]?tmM(x[1]):tmM(x[0])+60;
+$("mod").innerHTML=`<div class="sh"><b style="font-size:17px">${nw?"Nuevo bloque":"Cambiar bloque"}</b><input id="hdn" value="${esc(x[2])}" placeholder="¿Qué haces? (Clase, Gimnasio…)" style="margin-top:10px"><div class="row" style="gap:10px"><label class="mu sm" style="flex:1">Empieza<input type="time" id="hds" value="${x[0]}" style="margin:4px 0 0"></label><label class="mu sm" style="flex:1">Termina<input type="time" id="hde" value="${tmS(e)}" style="margin:4px 0 0"></label></div><div class="mu sm" style="margin:10px 0 4px">Duración rápida</div><div class="chips">${[15,30,45,60,90,120].map(d=>`<button class="chip" onclick="$('hde').value=tmS(tmM($('hds').value)+${d})">${d<60?d+" min":d/60+" h"}</button>`).join("")}</div><button class="b" style="width:100%;margin-top:10px" onclick="hdSave(${i})">Guardar</button><div class="row" style="gap:8px;margin-top:6px"><button class="b g" style="flex:1" onclick="hdCancel(${i},${nw?1:0})">Cancelar</button>${nw?"":`<button class="b g" style="flex:1" onclick="hdDel(${i})">Borrar</button>`}</div></div>`;$("mod").style.display="flex";setTimeout(()=>{if(nw)$("hdn").focus()},50)}
+function hdSave(i){const L=S.sc7[hdDy()],n=$("hdn").value.trim();if(!n)return toast("Ponle un nombre");const s=$("hds").value||"08:00";let e=$("hde").value;if(e&&tmM(e)<=tmM(s))e=tmS(tmM(s)+30);L[i]=[s,e||"",n];L.sort((a,b)=>a[0]<b[0]?-1:1);save();closeM();sfx("on");render()}
+function hdCancel(i,nw){if(nw){const L=S.sc7[hdDy()];if(L[i]&&!L[i][2])L.splice(i,1)}closeM();render()}
+function hdDel(i){S.sc7[hdDy()].splice(i,1);save();closeM();toast("Bloque borrado");render()}
+function hdDrag(ev,i){ev.preventDefault();ev.stopPropagation();const el=ev.target.closest(".hdby"),b=hdBlocks().find(y=>y.i==i);if(!el||!b)return;const y0=ev.clientY,h0=el.offsetHeight;let ne=b.e;const lab=el.querySelector("span");
+const mv=e=>{ne=Math.max(b.s+15,Math.round((b.e+(e.clientY-y0)/HDP)/5)*5);el.style.height=Math.max(26,Math.round((ne-b.s)*HDP)-3)+"px";el.style.zIndex=3;lab.textContent=tmS(b.s)+" – "+tmS(ne)};
+const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);const L=S.sc7[hdDy()];L[i][1]=tmS(ne);const nx=hdBlocks().find(y=>y.s>=b.s&&y.i!=i&&y.s<ne);if(nx){const x=L[nx.i];const oe=nx.e;x[0]=tmS(ne);if(x[1]&&tmM(x[1])<=ne+10)x[1]=tmS(Math.max(oe,ne+15))}L.sort((a,c)=>a[0]<c[0]?-1:1);save();render()};
+addEventListener("pointermove",mv);addEventListener("pointerup",up)}
+/* calendario: exportar e importar .ics */
+function icsOut(){const pad=n=>String(n).padStart(2,"0"),BY=["MO","TU","WE","TH","FR","SA","SU"],t0=new Date(),now=t0.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";let ev=[];
+DN.forEach((d,di)=>{const x=new Date(today()+"T12:00:00");x.setDate(x.getDate()+((di-tIdx()+7)%7));const ds=x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate());rd=di;
+hdBlocks().forEach(b=>{const e=Math.min(b.e,1439);ev.push(["BEGIN:VEVENT","UID:orvik-"+di+"-"+b.s+"-"+ev.length+"@orvik","DTSTAMP:"+now,"DTSTART:"+ds+"T"+pad(Math.floor(b.s/60)%24)+pad(b.s%60)+"00","DTEND:"+ds+"T"+pad(Math.floor(e/60))+pad(e%60)+"00","RRULE:FREQ=WEEKLY;BYDAY="+BY[di],"SUMMARY:"+b.n.replace(/[,;\\]/g," "),"END:VEVENT"].join("\r\n"))})});rd=tIdx();
+if(!ev.length)return toast("Tu horario está vacío");const f=new File(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Orvik//ES\r\nCALSCALE:GREGORIAN\r\n"+ev.join("\r\n")+"\r\nEND:VCALENDAR\r\n"],"horario-orvik.ics",{type:"text/calendar"});
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"Mi horario"}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click()}toast("Ábrelo y dale a Añadir todo")}
+function icsIn(fl){const f=fl&&fl[0];if(!f)return;f.text().then(t=>{t=t.replace(/\r?\n[ \t]/g,"");let sk=0;const BY={MO:0,TU:1,WE:2,TH:3,FR:4,SA:5,SU:6},ws=new Date(today()+"T00:00:00");ws.setDate(ws.getDate()-tIdx());const we=new Date(ws);we.setDate(we.getDate()+7);let n=0;
+t.split("BEGIN:VEVENT").slice(1).forEach(v=>{const g=k=>{const m=v.match(new RegExp("\\n"+k+"[^:\\n]*:([^\\n\\r]*)"));return m?m[1].trim():""},sm=g("SUMMARY").replace(/\\,/g,",").replace(/\\n/g," ").slice(0,60),s=g("DTSTART"),e=g("DTEND"),rr=g("RRULE");if(!sm||!/T\d{4}/.test(s))return;
+const pt=z=>{const m=z.match(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/);if(!m)return null;let d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);if(/Z$/.test(z))d=new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]));return d};
+const a=pt(s),b=pt(e)||new Date(a.getTime()+36e5);if(!a)return;let days=[];
+if(/FREQ=WEEKLY/.test(rr)){const m=rr.match(/BYDAY=([A-Z,0-9-]+)/);days=m?m[1].split(",").map(x=>BY[x.slice(-2)]).filter(x=>x!=null):[(a.getDay()+6)%7]}else if(/FREQ=DAILY/.test(rr))days=[0,1,2,3,4,5,6];else{sk++;return}
+const hs=tmS(a.getHours()*60+a.getMinutes()),he=tmS(b.getHours()*60+b.getMinutes());
+days.forEach(di=>{const L=S.sc7[DN[di]];if(!L.some(x=>x[0]==hs&&x[2]==sm)){L.push([hs,he,sm]);n++}})});
+DN.forEach(d=>S.sc7[d].sort((a,b)=>a[0]<b[0]?-1:1));save();toast(n?"Añadidos "+n+" bloques a tu horario"+(sk?" (los eventos sueltos no se añaden)":""):"No encontré eventos que se repitan cada semana");render()}).catch(()=>toast("No pude leer ese archivo"))}
+{const _ah=ajHor;ajHor=function(){return _ah().replace('<div class="c"><b>Mi rutina adjunta</b>',`<div class="c"><b>Tu calendario</b><div class="mu sm" style="margin:4px 0 10px">Pasa tu horario al calendario del móvil (se repite cada semana) o trae los eventos que se repiten cada semana (clases, entrenos…) desde Google Calendar o el calendario del iPhone.</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="b" onclick="icsOut()">Pasar al calendario</button><label class="b g" style="display:inline-block">Traer del calendario<input type="file" accept=".ics,text/calendar" style="display:none" onchange="icsIn(this.files)"></label></div><div class="mu sm" style="margin-top:8px">Para traerlo: en Google Calendar (web) → Configuración → Importar y exportar → Exportar, y abre aquí el archivo .ics.</div></div><div class="c"><b>Mi rutina adjunta</b>`)}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
