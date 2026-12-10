@@ -257,6 +257,11 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .hmx.on{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}.hmx.td{border:2px solid var(--ac);color:var(--tx)}.hmx.fu{opacity:.35}
 .bub.vq{cursor:pointer;font-style:italic}.bub.vq small{display:block;font-style:normal;color:var(--mu);font-size:11px;margin-top:4px}
 .wrc{margin-top:18px}
+.hdy{position:relative;margin:26px 0 16px 0}.hdhy{position:absolute;left:0;right:0;border-top:1px solid var(--bd);height:0}.hdhy span{position:absolute;left:0;top:-8px;font-size:11px;color:var(--mu);background:var(--bg);padding-right:6px}
+.hdby{position:absolute;left:52px;right:0;border-radius:10px;padding:6px 10px;background:color-mix(in srgb,var(--tc) 22%,var(--c1,#16171b));border-left:4px solid var(--tc);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.hdby b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdby span{font-size:11px;color:var(--mu)}.hdby.on{box-shadow:0 0 0 2px var(--tc);background:color-mix(in srgb,var(--tc) 35%,var(--c1,#16171b))}
+.hdmy{position:absolute;left:52px;right:0;font-size:11px;color:var(--mu);transform:translateY(-120%);font-weight:600}.hdmy.dn{transform:translateY(6px)}
+.hdny{position:absolute;left:44px;right:0;height:0;border-top:2px solid #ef4444;z-index:2}.hdny i{position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ef4444}.hdny span{position:absolute;right:0;top:-18px;font-size:10px;font-weight:700;color:#ef4444}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -624,9 +629,7 @@ function vPlan(){if(gr)return vGrRun();const dy=DN[rd],L2=S.sc7[dy],isT=rd==tIdx
 let body="";
 if(pS=="hor"){body=freeCard()+`<div class="row"><h2 style="flex:1;margin-top:6px">${DF[rd]}${isT?" · hoy":""}</h2>${eb("sc","Editar horario")}</div>
 ${E.sc?L2.map((x,i)=>`<div class="c"><div class="row"><input type="time" value="${x[0]}" oninput="S.sc7['${dy}'][${i}][0]=this.value;save()" style="width:110px;margin:0"><input value="${esc(x[2])}" oninput="S.sc7['${dy}'][${i}][2]=this.value;save()" style="margin:0"><button class="chip" onclick="S.sc7['${dy}'].splice(${i},1);save();render()">Borrar</button></div></div>`).join("")+`<button class="b g" onclick="S.sc7['${dy}'].push(['12:00','','Nuevo bloque']);save();render()">Añadir bloque</button><div class="mu" style="margin:12px 0 6px">Copiar este día a:</div><div class="chips dch">${DN.map((x,i)=>`<button class="chip" ${i==rd?"disabled":""} onclick="cpd('${x}')">${x}</button>`).join("")}</div>`
-:L2.map((x,i)=>`<div class="c row ${i==ci&&isT?"now":""}" style="padding:10px"><b style="width:50px">${x[0]}</b><span>${esc(x[2])}</span></div>`).join("")||'<div class="c mu">Este día no tiene horario. Pulsa Editar horario.</div>'}
-<h2>Mi rutina adjunta</h2>${fList()}<div class="c"><div class="mu" style="margin-bottom:8px">Sube fotos o PDF de tu horario para tenerlos a mano.</div><label class="b g" style="display:inline-block">Adjuntar archivos<input type="file" multiple accept="image/*,.pdf,.txt" style="display:none" onchange="addFiles(this.files)"></label> ${aiOn()?`<button class="b" onclick="aiRead()">Leer con IA</button>`:`<span class="mu sm">La IA se activa en Ajustes</span>`}${S.files.length?`<div class="mu sm" style="margin-top:10px">Mostrar cada archivo en:</div>${S.files.map(f=>`<div class="row" style="margin-top:6px"><span class="sm" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</span><select style="width:110px;margin:0" onchange="S.files.find(x=>x.id=='${f.id}').d=+this.value;save();render()"><option value="-1" ${f.d==-1?"selected":""}>Todos</option>${DN.map((x,i)=>`<option value="${i}" ${f.d==i?"selected":""}>${x}</option>`).join("")}</select></div>`).join("")}`:""}</div>
-<div class="c"><b>Repartir una rutina por días</b><div class="mu" style="margin:6px 0">Pega tu rutina con el día y la hora de cada cosa y la reparto de lunes a domingo.</div><textarea id="imp" rows="5" placeholder="Lunes&#10;07:45 Levantarse&#10;08:30 Clase&#10;&#10;Martes&#10;…"></textarea><button class="b" onclick="imp()">Repartir por días</button></div>`}
+:vDia(L2,isT)}`}
 if(pS=="em"){const ta=(k,t)=>`<div class="c"><b>${t}</b><textarea rows="5" placeholder="Escribe aquí…" oninput="S.${k}=this.value;save()" style="margin-top:8px">${esc(S[k])}</textarea></div>`;body=`<div class="c"><b>Entrenamiento del ${DF[rd].toLowerCase()}${isT?" (hoy)":""}</b><textarea rows="6" placeholder="Escribe tu rutina de este día…" oninput="S.rut['${dy}']=this.value;save()" style="margin-top:8px">${esc(S.rut[dy]||"")}</textarea></div>${ta("ov","Progresión")}${ta("sal","Hábitos de salud y rendimiento")}`}
 if(pS=="em")body+="<h2>Rutinas guiadas</h2>"+vGr()+"<h2>Lesiones y notas</h2>"+vLes();if(pS=="lee")body=vLee();if(pS=="hd")body=vHab()+vDiario()+"<h2>Dejar hábitos</h2>"+vBad();
 return`<h1>Plan</h1>${tabs(pS,[["hor","Horario"],["hd","Hábitos y diario"],["lee","Lectura"],["em","Entreno"]],"setP")}${["hor","em"].includes(pS)?dChips():""}${body}`}
@@ -1558,7 +1561,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="26";let updT=0;
+const ORV_V="27";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1780,6 +1783,25 @@ $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Hábito de ${mn}</
 {const _vh=vikHead;vikHead=function(){let h=_vh();if(tab!="hoy"||chatR||chatNow())return h;const q=QT[qi%QT.length];
 return h.replace(/<div class="bub" id="vkb"([^>]*)>[^<]*<\/div>/,(m,a)=>`<div class="bub vq" id="vkb"${a} onclick="qi=(qi+1)%QT.length;render()">“${esc(q[0])}”<small>${esc(q[1])} · toca para otra</small></div>`)}}
 {const _hd=vHab;vHab=function(){return hmCard()+_hd()}}
+
+/* ---------- v27: horario del día en grande; adjuntos y repartir en Ajustes ---------- */
+const tmM=t=>{const[h,m]=String(t||"0:0").split(":");return(+h||0)*60+(+m||0)},tmS=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const TLC=[[/clase|insti|cole|uni|estudi|deberes|examen|repas/i,"#3b82f6"],[/gym|gimnas|entren|deporte|correr|fútbol|futbol|basket|pádel|padel|nadar|andar|camin/i,"#22c55e"],[/desayun|comer|comida|almuerz|merienda|cena/i,"#f97316"],[/leer|lectura|libro/i,"#a855f7"],[/dormir|siesta|descans|relax/i,"#64748b"],[/trabaj|curro/i,"#0ea5e9"],[/ducha|vestir|levant|aseo/i,"#14b8a6"]];
+const tlCol=n=>{for(const[r,c]of TLC)if(r.test(n))return c;return"#eab308"};
+function vDia(L2,isT){const wk=tmM(S.set.wk||"07:45"),sl0=tmM(S.set.sl||"23:30"),sl=sl0<=wk?sl0+1440:sl0;
+const b=L2.map(x=>[tmM(x[0]),x[2]]).filter(x=>x[1]).sort((a,c)=>a[0]-c[0]);
+const st=Math.min(wk,b.length?b[0][0]:wk),en=Math.max(sl,b.length?b[b.length-1][0]+30:sl),P=1.5,H=Math.round((en-st)*P);
+const n=new Date(),now=n.getHours()*60+n.getMinutes();
+let hrs="";for(let h=Math.ceil(st/60)*60;h<=en;h+=60)hrs+=`<div class="hdhy" style="top:${Math.round((h-st)*P)}px"><span>${tmS(h)}</span></div>`;
+const bl=b.map(([s,t],i)=>{const e=i+1<b.length?b[i+1][0]:Math.max(s+30,sl),hh=Math.max(30,Math.round((e-s)*P)-3),c=tlCol(t),on=isT&&now>=s&&now<e;
+return`<div class="hdby ${on?"on":""}" style="top:${Math.round((s-st)*P)}px;height:${hh}px;--tc:${c}"><b>${esc(t)}</b><span>${tmS(s)} – ${tmS(e)}</span></div>`}).join("");
+const mk=(m,t,c)=>`<div class="hdmy ${c||""}" style="top:${Math.round((m-st)*P)}px">${t}</div>`;
+const nl=isT&&now>=st&&now<=en?`<div class="hdny" id="hdny" style="top:${Math.round((now-st)*P)}px"><i></i><span>${tmS(now)}</span></div>`:"";
+return`<div class="hdy" style="height:${H+30}px">${hrs}${mk(wk,"☀️ Me levanto · "+tmS(wk))}${mk(sl,"🌙 A dormir · "+tmS(sl),"dn")}${bl}${nl}</div>${b.length?"":`<div class="mu sm" style="text-align:center;margin-top:-6px">Aún no hay nada este día. Pulsa Editar horario.</div>`}`}
+function ajHor(){return`<h2>Mi horario</h2><div class="c"><b>Mi día</b><div class="mu sm" style="margin:4px 0 8px">El horario se dibuja desde que te levantas hasta que te acuestas.</div><div class="row" style="gap:10px"><label style="flex:1" class="mu sm">Me levanto<input type="time" value="${S.set.wk||"07:45"}" onchange="S.set.wk=this.value;save()" style="margin:4px 0 0"></label><label style="flex:1" class="mu sm">Me acuesto<input type="time" value="${S.set.sl||"23:30"}" onchange="S.set.sl=this.value;save()" style="margin:4px 0 0"></label></div></div>
+<div class="c"><b>Mi rutina adjunta</b>${S.files.length?`<div style="margin-top:8px">${fList(1)}</div>`:""}<div class="mu" style="margin:6px 0 8px">Sube fotos o PDF de tu horario para tenerlos a mano.</div><label class="b g" style="display:inline-block">Adjuntar archivos<input type="file" multiple accept="image/*,.pdf,.txt" style="display:none" onchange="addFiles(this.files)"></label> ${aiOn()?`<button class="b" onclick="aiRead()">Leer con IA</button>`:`<span class="mu sm">La IA se activa más abajo</span>`}</div>
+<div class="c"><b>Repartir una rutina por días</b><div class="mu" style="margin:6px 0">Pega tu rutina con el día y la hora de cada cosa y la reparto de lunes a domingo.</div><textarea id="imp" rows="5" placeholder="Lunes&#10;07:45 Levantarse&#10;08:30 Clase&#10;&#10;Martes&#10;…"></textarea><button class="b" onclick="imp()">Repartir por días</button></div>`}
+{const _va=vAj;vAj=function(){return ajHor()+_va()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
