@@ -1563,7 +1563,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="31";let updT=0;
+const ORV_V="32";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1881,6 +1881,24 @@ function ocrOk(){const n=applyRut($("ocrt").value);if(!n)return toast("No encont
 async function schedRead(){if(aiOn())return aiRead();toast("Leyendo tu horario…");try{const o=await srvRead();const n=schedApply(o);if(n){toast("Horario listo: "+n+" bloques");render();return}}catch(e){}return ocrRead()}
 /* el test y la tarjeta de Horario ya no piden clave */
 picsCard=function(){if(!hasPics())return"";if(DN.some(d=>(S.sc7[d]||[]).length))return"";return`<div class="c" style="border-color:var(--ac)"><b>Tu horario está en tus fotos</b><div class="mu sm" style="margin:4px 0 10px">Lo leo y pongo cada cosa en su día y su hora.</div><button class="b" style="width:100%" onclick="schedRead()">Leer mis fotos</button></div>`};
+
+/* ---------- v32: preguntas de Vik con sentido (usan tus tareas de verdad) ---------- */
+chatList=function(){const h=new Date().getHours(),d=D(today()),r=rdL(),rs=rdStats(),wd=new Date().getDay(),L=[];
+const pend=S.mi.map((t,i)=>[t,i]).filter(([t,i])=>shown("mi",i,today())&&!d.mi.includes(t)),cut=t=>t.length>26?t.slice(0,25)+"…":t;
+// 1. Lo más importante del día, con tus tareas
+if(pend.length>=2&&!(d.top&&S.mi.includes(d.top))&&h<19)L.push({id:"top",q:"¿Qué es lo más importante que tienes hoy?",a:pend.slice(0,3).map(([t,i])=>[cut(t),"Hecho. Te la dejo marcada arriba con ⭐. Empieza por ahí.",()=>{d.top=t}])});
+// 2. Por la tarde, si queda mucho: empujón con modo foco
+if(h>=15&&h<21&&pend.length)L.push({id:"foco",q:`Te ${pend.length==1?"queda 1 tarea":"quedan "+pend.length+" tareas"}. ¿Hacemos una con el modo foco?`,a:[["Sí, vamos","¡Eso! Siéntate, que me pongo a tu lado.",()=>{const tp=pend.find(x=>x[0]==d.top)||pend[0];setTimeout(()=>fcOpen(tp[1]),700)}],["Ahora no","Vale. Cuando quieras, toca el relojito de la tarea."]]});
+// 3. Lectura
+if(h>=19&&!rs.ok)L.push({id:"noche",q:"¿Un rato de lectura con jazz antes de dormir?",a:[["Vamos","Pongo la música. Tú pon el libro.",()=>setTimeout(rjOpen,600)],["Hoy no","Vale. Mañana te lo vuelvo a ofrecer."]]});
+if(r.bk)L.push({id:"libro",q:`¿Qué tal va «${cut(r.bk)}»?`,a:[["Me encanta","¡Qué bien! Los buenos libros se leen solos."],["Va lento","Normal. Prueba 10 minutos con jazz, engancha más.",()=>setTimeout(rjOpen,600)],["Lo dejé","Pasa. Retomarlo con 5 minutos ya cuenta."]]});
+else L.push({id:"leer",q:"¿Estás leyendo algo ahora?",a:[["Sí","¡Apúntalo en Lectura y te lo sigo!",()=>setTimeout(()=>{pS="lee";go("plan")},900)],["Aún no","Cuando quieras. Uno corto para empezar va genial."]]});
+// 4. Sin tareas: ayudar a empezar
+if(!S.mi.some((t,i)=>shown("mi",i,today())))L.push({id:"vacio",q:"Tu to-do está vacío. ¿Apuntamos algo para hoy?",a:[["Sí","Escríbelo arriba y dale a Añadir.",()=>setTimeout(()=>{const e=$("tdn");if(e)e.focus()},400)],["Hoy descanso","Descansar también suma. Disfruta."]]});
+// 5. Todo hecho
+if(pend.length==0&&d.mi.length>0)L.push({id:"hecho",q:"¡Lo has hecho todo! ¿Cómo te sientes?",a:[["Genial","Te lo has ganado. Disfruta el resto del día."],["Cansado","Normal. Hoy toca descansar, sin culpa."]]});
+if(wd==5||wd==6)L.push({id:"finde",q:"¿Plan para el finde?",a:[["Descansar","Descansar también suma. Sin culpa."],["Hacer cosas","¡Eso! Pero deja un rato para ti."],["Leer","Mi plan favorito. Te pongo jazz cuando quieras.",()=>setTimeout(rjOpen,600)]]});
+return L};
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
