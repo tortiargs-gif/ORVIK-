@@ -265,6 +265,7 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .hdgr{position:absolute;left:0;right:0;bottom:0;height:16px;cursor:ns-resize;touch-action:none}.hdgr:after{content:"";position:absolute;left:50%;bottom:4px;width:34px;height:4px;margin-left:-17px;border-radius:3px;background:color-mix(in srgb,var(--tc) 70%,#fff)}
 .hdby{cursor:pointer}.hdy{cursor:copy}
 .frg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.frg div{background:var(--c2);border-radius:10px;padding:8px 4px;text-align:center}.frg b{display:block;font-size:16px}.frg span{font-size:11px;color:var(--mu)}
+.tmb{display:block;font-size:11px;font-weight:700;color:var(--ac);margin-top:2px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -605,7 +606,7 @@ const NAV=[["hoy","home","Hoy"],["plan","clock","Plan"],["juego","game","Juego"]
 /* ===== tareas ===== */
 
 function cyc(k,i){const t=S[k][i],d=D(today()),c=lvDay(d,k,t);d.ov=d.ov||{};d.ov[k+"|"+t]=(c+1)%4;save();render()}
-function tg(k,i){const l=D(today())[k],t=S[k][i],j=l.indexOf(t);if(j<0){l.push(t);if(lvDay(D(today()),k,t)==3)toast("Ultra: +5 Copos y +1 día libre")}else l.splice(j,1);save();render()}
+function tg(k,i){const l=D(today())[k],t=S[k][i],j=l.indexOf(t);if(j<0){l.push(t);if(lvDay(D(today()),k,t)==3)toast("Ultra: +5 Copos")}else l.splice(j,1);save();render()}
 const stN=()=>S.ch;
 function L(k){const d=D(today()),a=S[k];
 if(E[k])return a.map((t,i)=>`<div class="c"><input value="${esc(t)}" oninput="S.${k}[${i}]=this.value;save()"><div class="row" style="flex-wrap:wrap"><select onchange="S.lvl.${k}[${i}]=+this.value;save()" style="width:auto;margin:0">${LN.map((n,j)=>`<option value="${j}" ${S.lvl[k][i]==j?"selected":""}>${n}</option>`).join("")}</select><select onchange="S.stt.${k}[${i}]=+this.value;save()" style="width:auto;margin:0">${stN().map((n,j)=>`<option value="${j}" ${S.stt[k][i]==j?"selected":""}>${esc(n)}</option>`).join("")}</select><select onchange="setFq('${k}',${i},this.value)" style="width:auto;margin:0">${FQ.map(f=>`<option value="${f[0]}" ${(S.frq[k][i]||"")==f[0]?"selected":""}>${f[1]}</option>`).join("")}</select><input type="number" min="0" placeholder="Copos" value="${S.cps[k][i]??""}" onchange="S.cps.${k}[${i}]=this.value===''?null:+this.value;save()" style="width:80px;margin:0"><span style="flex:1"></span><button class="b g" onclick="dt('${k}',${i})">Borrar</button></div></div>`).join("")+`<div class="c"><input id="n${k}" placeholder="Nueva tarea"><div class="row"><select id="l${k}" style="width:auto;margin:0">${LN.map((n,j)=>`<option value="${j}">${n}</option>`).join("")}</select><span style="flex:1"></span><button class="b" onclick="addt('${k}')">Añadir</button></div></div>`;
@@ -1564,7 +1565,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="33";let updT=0;
+const ORV_V="34";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1694,7 +1695,7 @@ if(mrS==3){const qt=QT[Math.floor(Math.random()*QT.length)];b=`<b class="mrq">Un
 $("mod").innerHTML=`<div class="sh"><div class="row" style="align-items:flex-end;gap:8px"><div style="width:64px">${ermiDress(mrS==3?"fiesta":"feliz",64)}</div>${dots}</div>${b}${mrS>1?`<button class="b g" style="width:100%;margin-top:6px" onclick="mrOpen(${mrS-1})">Atrás</button>`:`<button class="b g" style="width:100%" onclick="closeM()">Luego</button>`}</div>`;$("mod").style.display="flex"}
 function mrPick(){const n=$("mrn"),t=(mrTop||(n?n.value:"")).trim();if(t){if(!S.mi.includes(t)||!shown("mi",S.mi.indexOf(t),today()))todoAdd(t);D(today()).top=t;save()}mrOpen(3)}
 function mrFin(){if(S.mr!=today()){S.mr=today();S.bonusC=(S.bonusC||0)+3}save();closeM();sfx("win");toast(pick1(["¡Buen comienzo! +3 Copos","Día empezado. +3 Copos","Vamos allá. +3 Copos"]));render()}
-{const _vt=vTodo;vTodo=function(){const d=D(today()),t=d.top;return(mrCard())+(t&&!d.mi.includes(t)&&S.mi.includes(t)?`<div class="mtop">⭐ Lo más importante hoy: <b>${esc(t)}</b></div>`:"")+_vt()}}
+{const _vt=vTodo;vTodo=function(){const d=D(today()),t=d.top;return(mrCard())+""+_vt()}}
 
 /* ===== ronda 24: racha en pareja, rincón de libros de Vik, hábito del mes; fuera Amigos ===== */
 
@@ -1906,6 +1907,20 @@ const frWeek=()=>{const x=new Date(today()+"T12:00:00");for(let i=1;i<7;i++){x.s
 fd=function(){const t=today();if(S.free[t]){delete S.free[t];save();render();return}const s=stats();if(s.av<=0)return toast("Aún no tienes días libres. Mira abajo cómo se ganan");if(frWeek())return toast("Solo puedes usar 1 día libre por semana");S.free[t]=1;save();toast("Día libre activado");render()};
 freeCard=function(){const s=stats(),u=s.ultra%10,g=s.gk%2,a=s.ach%10;if(S.free[today()])return`<div class="c row"><span style="flex:1">Hoy es día libre: no cuenta como fallo</span><button class="b g" onclick="fd()">Quitar</button></div>`;
 return`<div class="c"><div class="row"><span style="flex:1"><b>${s.av?"Tienes "+s.av+(s.av==1?" día libre":" días libres"):"Sin días libres"}</b><div class="mu sm">Máximo 2 guardados · 1 por semana</div></span><button class="b ${s.av&&!frWeek()?"":"g"}" onclick="fd()">Usar hoy</button></div><div class="mu sm" style="margin-top:8px">Ganas 1 al llegar a cualquiera de estas:</div><div class="frg"><div><b>${u}/10</b><span>tareas ultra</span></div><div><b>${g}/2</b><span>metas cumplidas</span></div><div><b>${a}/10</b><span>logros</span></div></div></div>`};
+
+/* ---------- v34: la tarea elegida ayer va dentro del to-do; hábito del mes de leer se marca solo ---------- */
+function tmEnsure(){const tm=S.tm;if(!tm||tm.d!=today()||!tm.t)return;let i=S.mi.indexOf(tm.t);if(i<0){S.mi.push(tm.t);S.lvl.mi.push(1);S.cps.mi.push(null);S.stt.mi.push(guess(tm.t));S.frq.mi.push("o:"+today());save();return}
+if(!shown("mi",i,today())){const f=S.frq.mi[i]||"";S.frq.mi[i]=f[0]=="o"?f+","+today():"o:"+today();save()}}
+{const _n=nnCard;nnCard=function(){const tm=S.tm;if(tm&&tm.d==today()){S.tm=null;try{return _n()}finally{S.tm=tm}}return _n()}}
+{const _vt=vTodo;vTodo=function(){tmEnsure();let h=_vt();const d=D(today()),tag=(t,l)=>{const s="<span>"+esc(t)+"</span>",j=h.indexOf(s);if(j>=0)h=h.slice(0,j)+`<span>${esc(t)}<small class="tmb">${l}</small></span>`+h.slice(j+s.length)};
+const tm=S.tm&&S.tm.d==today()?S.tm.t:"";if(tm)tag(tm,"⭐ Elegida ayer");if(d.top&&d.top!=tm)tag(d.top,"⭐ Lo más importante");return h}}
+{const _tg=tg;tg=function(k,i){const t=S[k][i],was=D(today())[k].includes(t);_tg(k,i);if(k=="mi"&&!was&&S.tm&&S.tm.d==today()&&S.tm.t==t&&!S.tm.ok){S.tm.ok=1;S.bonusC+=6;save();toast("Tarea elegida ayer: +6 Copos");render()}}}
+/* hábito del mes conectado: leer → registro de lectura; si se llama igual que un hábito o tarea, se marca con ellos */
+function hmLink(h){const t=(h.t||"").toLowerCase().trim();if(/\b(leer|lectura|libro)/.test(t)){const n=+(t.match(/(\d+)\s*min/)||[])[1]||rdS().meta;return{why:"Se marca solo cuando apuntas "+n+" min de lectura.",ok:k=>(rdS().d[k]||0)>=n}}
+const hi=S.ha.findIndex(x=>x.toLowerCase().trim()==t),mi=S.mi.findIndex(x=>x.toLowerCase().trim()==t);if(hi>=0||mi>=0){const n=hi>=0?S.ha[hi]:S.mi[mi];return{why:"Se marca solo cuando marcas «"+n+"».",ok:k=>{const d=S.days[k];return!!d&&(d.ha.includes(n)||d.mi.includes(n))}}}return null}
+{const _hs=hmS;hmS=function(){const h=_hs();if(h&&h.t){const L=hmLink(h);if(L){const td=+today().slice(8);for(let i=1;i<=td;i++){const k=h.m+"-"+String(i).padStart(2,"0");if(L.ok(k))h.d[i]=1;else delete h.d[i]}}}return h}}
+{const _ht=hmTg;hmTg=function(d){const h=hmS(),L=hmLink(h);if(L)return toast(L.why);return _ht(d)}}
+{const _hc=hmCard;hmCard=function(){let x=_hc();const h=hmS(),L=h.t&&hmLink(h);if(L)x=x.replace(/ Toca el \d+ cuando lo hagas\./,"").replace(/(<div class="mu sm" style="margin-top:8px">)/,`$1${esc(L.why)} `);return x}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
