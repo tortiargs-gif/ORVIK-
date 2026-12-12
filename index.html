@@ -282,6 +282,11 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 #todl .tdhz{position:absolute;left:-10%;right:-10%;top:215px;height:120px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(20,15,30,.0),rgba(10,10,15,.85) 60%,var(--bg) 100%)}
 #todl i{opacity:.85}
 html[data-th="claro"] #todl,body.claro #todl{opacity:.6}
+#todl.tod-m .tdsun{top:calc(env(safe-area-inset-top,0px) + 66px)}
+#todl.tod-d .tdsun{top:calc(env(safe-area-inset-top,0px) + 58px)}
+#todl.tod-t .tdsun{top:calc(env(safe-area-inset-top,0px) + 60px)}
+#todl.tod-n .tdsun{top:calc(env(safe-area-inset-top,0px) + 74px);right:9%;width:46px;height:46px;background:transparent;box-shadow:none;border-radius:50%;box-shadow:inset -12px 6px 0 1px #f1f5ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.45));transform:rotate(-20deg)}
+#todl.tod-n .tdsun:after{display:none}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -636,7 +641,7 @@ function mic(){const Rc=window.SpeechRecognition||window.webkitSpeechRecognition
 try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d.note?" ":"")+e.results[0][0].transcript;save();render()};r.onerror=e=>{const m={"not-allowed":"Permiso del micrófono denegado. Actívalo en el navegador o usa el micrófono del teclado","service-not-allowed":"El dictado no funciona en esta página. Usa el micrófono del teclado","no-speech":"No te he oído, prueba otra vez","network":"Sin conexión para el dictado"};toast(m[e.error]||"Micrófono no disponible");if(ta)ta.focus()};r.start();toast("Te escucho…")}catch(e){toast("Usa el micrófono de tu teclado");if(ta)ta.focus()}}
 /* ===== HOY ===== */
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
-return`<h1>${hr<13?"Buenos días":hr<20?"Buenas tardes":"Buenas noches"}${S.p.name?", "+esc(S.p.name):""}</h1><div class="mu">${DF[tIdx()]}</div>${vikHead()}
+return`<h1>${hr<6||hr>=21?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?", "+esc(S.p.name):""}</h1><div class="mu">${DF[tIdx()]}</div>${vikHead()}
 ${nnCard()}
 <div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2></div>${vTodo()}
 `}
@@ -881,7 +886,7 @@ return`<main>${hd("Última cosa: elige UNA tarea para mañana. Si la cumples, ga
 const VPS=[["mot","Motivador"],["tra","Tranquilo"],["sar","Sarcástico"]];
 function setVp(v){S.vp=v;save();render()}
 
-function vikSay(){const s=stats(),d=D(today()),h=new Date().getHours(),du=Math.max(1,dueCnt(today())),f=d.mi.length/du,n=S.p.name||"",o={s:s.streak,n,g:h<13?"Buenos días":h<20?"Buenas tardes":"Buenas noches"};
+function vikSay(){const s=stats(),d=D(today()),h=new Date().getHours(),du=Math.max(1,dueCnt(today())),f=d.mi.length/du,n=S.p.name||"",o={s:s.streak,n,g:h<6||h>=21?"Buenas noches":h<13?"Buenos días":"Buenas tardes"};
 if(h>=23||h<6)return["sueno",ph("sueno",o)];
 if(d.mi.length>0&&f>=1)return["fiesta",ph("completo",o)];
 const y=new Date();y.setDate(y.getDate()-1);const yk=key(y),yd=S.days[yk];
@@ -1581,7 +1586,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="37";let updT=0;
+const ORV_V="38";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
