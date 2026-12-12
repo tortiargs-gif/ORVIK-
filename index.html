@@ -268,6 +268,20 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .tmb{display:block;font-size:11px;font-weight:700;color:var(--ac);margin-top:2px}
 .vkfr{display:flex;justify-content:flex-start;margin:-4px 0 12px}.vkfr .chip{font-size:12px;padding:5px 10px}
 .dfl span svg{width:28px;height:32px}
+#todl{height:380px;overflow:hidden}
+#todl.tod-m{background:linear-gradient(180deg,rgba(255,170,120,.38),rgba(255,200,150,.18) 45%,transparent)}
+#todl.tod-d{background:linear-gradient(180deg,rgba(90,170,255,.34),rgba(140,200,255,.12) 50%,transparent)}
+#todl.tod-t{background:linear-gradient(180deg,rgba(160,70,170,.36),rgba(255,110,60,.30) 40%,rgba(255,150,80,.10) 70%,transparent)}
+#todl.tod-n{background:linear-gradient(180deg,rgba(30,40,120,.55),rgba(40,50,140,.20) 60%,transparent)}
+#todl .tdsun{position:absolute;border-radius:50%;transition:all 1.5s}
+#todl.tod-m .tdsun{right:16%;top:46px;width:96px;height:96px;background:radial-gradient(circle,#ffd9a0 0 40%,rgba(255,190,120,.5) 55%,transparent 70%)}
+#todl.tod-d .tdsun{right:8%;top:24px;width:110px;height:110px;background:radial-gradient(circle,#fff6c8 0 32%,rgba(255,230,140,.45) 50%,transparent 70%)}
+#todl.tod-t .tdsun{right:4%;top:40px;width:120px;height:120px;background:radial-gradient(circle,#ff9a5a 0 34%,rgba(255,120,70,.5) 52%,transparent 70%)}
+#todl.tod-n .tdsun{right:10%;top:30px;width:56px;height:56px;background:#f1f5ff;box-shadow:0 0 30px 8px rgba(200,215,255,.25)}
+#todl.tod-n .tdsun:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 40%,rgba(30,40,110,.9) 0 38%,transparent 39%)}
+#todl .tdhz{position:absolute;left:-10%;right:-10%;top:215px;height:120px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(20,15,30,.0),rgba(10,10,15,.85) 60%,var(--bg) 100%)}
+#todl i{opacity:.85}
+html[data-th="claro"] #todl,body.claro #todl{opacity:.6}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1567,7 +1581,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="36";let updT=0;
+const ORV_V="37";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1926,6 +1940,11 @@ const hi=S.ha.findIndex(x=>x.toLowerCase().trim()==t),mi=S.mi.findIndex(x=>x.toL
 
 /* ---------- v35: vuelve la amistad con Vik debajo de él ---------- */
 {const _vh=vikHead;vikHead=function(){const h=_vh();if(tab!="hoy")return h;return h+`<div class="vkfr"><button class="chip ${vkOpen?"on":""}" onclick="vkOpen=!vkOpen;render()">Amistad con Vik · nivel ${vkLv()}</button></div>${vkOpen?`<div class="c" id="vkc">${vkCardIn()}</div>`:""}`}}
+
+/* ---------- v37: luz del día que se nota ---------- */
+todLayer=function(){let e=$("todl");if(!e){e=document.createElement("div");e.id="todl";document.body.prepend(e)}const k=tab=="hoy"&&scr=="app"?todK():"";if(e.dataset.k===k)return;e.dataset.k=k;e.className=k?"tod-"+k:"";
+const st=k=="n"?Array.from({length:26},(_,i)=>`<i style="left:${(i*37+7)%100}%;top:${(i*23+5)%70}%;animation-delay:${(i%5)*.8}s;${i%4==0?"width:3px;height:3px":""}"></i>`).join(""):"";
+e.innerHTML=k?`<b class="tdsun"></b>${st}`:""};
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
