@@ -266,6 +266,7 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 .hdby{cursor:pointer}.hdy{cursor:copy}
 .frg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.frg div{background:var(--c2);border-radius:10px;padding:8px 4px;text-align:center}.frg b{display:block;font-size:16px}.frg span{font-size:11px;color:var(--mu)}
 .tmb{display:block;font-size:11px;font-weight:700;color:var(--ac);margin-top:2px}
+.vkfr{display:flex;justify-content:flex-start;margin:-4px 0 12px}.vkfr .chip{font-size:12px;padding:5px 10px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -811,7 +812,7 @@ if(m=="sueno"){eyes(x=>R_(g,x,10,2,1,K));R_(g,22,0,3,1,"#9ca3af");R_(g,23,1,1,1,
 if(m=="gafas"){R_(g,7,9,5,3,K);R_(g,14,9,5,3,K);R_(g,12,9,2,1,K);R_(g,8,9,1,1,"#64748b");R_(g,15,9,1,1,"#64748b")}
 if(m=="fiesta"){[[1,2,"#f472b6"],[24,6,"#38bdf8"],[2,9,"#4ade80"],[24,13,"#facc15"],[0,16,"#fb923c"],[25,1,"#a78bfa"]].forEach(([x,y,c])=>R_(g,x,y,1,1,c))}
 return g})());return svgG(ERMC[m],z)}
-const empty=(m,p)=>`<div class="c" style="text-align:center">${ermiM(p||"normal",92)}<div class="mu" style="margin-top:6px">${m}</div></div>`;
+const empty=(m,p)=>`<div class="c" style="text-align:center"><div class="mu" style="margin-top:6px">${m}</div></div>`;
 const hv=(t,p)=>`<div class="row" style="align-items:center"><h1 style="flex:1;margin:0">${t}</h1>${ermiM(p,52)}</div>`;
 function toast(t,v){const e=$("toast"),big=v||/^(Logro|Nivel|Reto|Sesión|Rutina|Evento|Un escudo|Jefe|Genial|Nueva clase|Compra)/.test(t);e.innerHTML=big?`<span style="display:flex;gap:10px;align-items:center;text-align:left">${ermiM("feliz",34)}<span>${esc(t)}</span></span>`:esc(t);e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2800)}
 /* tarjeta para compartir */
@@ -1032,11 +1033,11 @@ function vkCardIn(){const v=vkS(),l=vkLv(),p=v.xp%VKL;return`<div class="row"><b
 function vkRef(){const c=$("vkc");if(c)c.innerHTML=vkCardIn()}
 let vkTo=0,vkHits=[],vkOpen=0;
 function vkMimo(){const v=vkS(),now=Date.now();vkHits=vkHits.filter(t=>now-t<1600);vkHits.push(now);if(vkHits.length>=5){vkHits=[];return["fiesta",pick1(VKF)]}if(v.t<VKMAX){v.t++;vkAdd(1);v.ms="";save();return[pick1(["feliz","guino","feliz"]),pick1(VKP[S.vp]||VKP.mot)]}return["feliz",pick1(VKZ)]}
-function vkPet(){const h=$("vkh"),b=$("vkb"),im=$("vki");if(!h)return;const[f,m]=vkMimo();if(b)b.textContent=m;if(im)im.innerHTML=ermiDress(f,132);h.classList.remove("vkj");void h.offsetWidth;h.classList.add("vkj");vkHearts(h,f);
-clearTimeout(vkTo);vkTo=setTimeout(()=>{const i=$("vki"),bb=$("vkb");if(i){const[p,t]=vikSay();i.innerHTML=ermiDress(p,132);if(bb)bb.textContent=t}},3200);vkRef();hsRef()}
+function vkPet(){const h=$("vkh"),b=$("vkb"),im=$("vki");if(!h)return;const[f,m]=vkMimo();if(b)b.textContent=m;if(im)im.innerHTML=ermiDress(f,tab=="hoy"?92:132);h.classList.remove("vkj");void h.offsetWidth;h.classList.add("vkj");vkHearts(h,f);
+clearTimeout(vkTo);vkTo=setTimeout(()=>{const i=$("vki"),bb=$("vkb");if(i){if(tab=="hoy")render();else{const[p,t]=vikSay();i.innerHTML=ermiDress(p,132);if(bb)bb.textContent=t}}},3200);vkRef();hsRef()}
 function vkCookie(){const v=vkS();if(v.fd==today())return;if(stats().coins<5)return toast("Te faltan Copos");S.spent+=5;v.fd=today();vkAdd(4);save();toast("Ñam. A Vik le encanta (+4 de cariño)");render()}
 function vikHead(){const v=vkS();let[p,m]=vikSay();if(p=="fiesta"&&v.ck!=today()){v.ck=today();vkAdd(3);save()}if(v.ms==today()&&!v.t){p="feliz";m="¡Has vuelto! Te eché de menos. Dame un mimo y seguimos."}else if(p=="normal"&&new Date().getHours()>=20){const s=rdStats();if(!s.ok&&s.streak>=2){p="gafas";m="Llevas "+s.streak+" días seguidos leyendo. ¿Unos minutos antes de dormir?"}}
-return`<div class="row" style="align-items:flex-end;margin:12px 0 4px;gap:6px"><div id="vkh" class="vkh" onclick="vkPet()" title="Dale un mimo a Vik"><div id="vki">${ermiDress(p,tab=="hoy"?92:132)}</div></div><div class="bub" id="vkb" style="margin-bottom:18px">${esc(m)}</div></div>${vkOpen?`<div class="c" id="vkc">${vkCardIn()}</div>`:""}`}
+return`<div class="row" style="align-items:flex-end;margin:12px 0 4px;gap:6px"><div id="vkh" class="vkh" onclick="vkPet()" title="Dale un mimo a Vik"><div id="vki">${ermiDress(p,tab=="hoy"?92:132)}</div></div><div class="bub" id="vkb" style="margin-bottom:18px">${esc(m)}</div></div>`}
 /* minijuego: Copos al vuelo */
 let VG=null;
 function vgSprite(){ermiM("feliz",1);const g=ERMC.feliz,c=document.createElement("canvas");c.width=g.w;c.height=g.h;const x=c.getContext("2d");for(let j=0;j<g.h;j++)for(let i=0;i<g.w;i++)if(g.a[j][i]){x.fillStyle=g.a[j][i];x.fillRect(i,j,1,1)}return c}
@@ -1141,7 +1142,7 @@ L.push({mot:"La semana que viene, a por más. ¡Yo voy contigo!",tra:"Sin prisa,
 return{k:a[0].k,e:a[6].k,L}}
 function letterOpen(c){if(!c){c=vkLetter();S.cartas=S.cartas||{};S.cartas[c.k]=c;S.wkSeen=today();save()}const f=k=>new Date(k+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 $("mod").innerHTML=`<div class="sh"><div class="carta"><div class="row" style="align-items:flex-start"><div style="flex:1"><div class="sm" style="opacity:.6">Del ${f(c.k)} al ${f(c.e)}</div><b style="font-size:20px">Una carta de Vik</b></div>${ermiDress("feliz",64)}</div>${c.L.map(t=>`<p>${esc(t)}</p>`).join("")}<p style="text-align:right;font-style:italic">— Vik</p></div><div class="row" style="gap:8px;margin-top:10px"><button class="b" style="flex:1" onclick="closeM();tab='perfil';fS='prog';pgp='wk';render()">Ver resumen</button><button class="b g" onclick="closeM();render()">Cerrar</button></div></div>`;$("mod").style.display="flex"}
-function vCartas(){const c=Object.values(S.cartas||{}).sort((a,b)=>b.k<a.k?-1:1);return c.length?c.map(x=>`<button class="it" onclick='letterOpen(S.cartas["${x.k}"])'>${ermiDress("feliz",34)}<div style="flex:1"><b>Semana del ${new Date(x.k+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</b><div class="mu sm">${esc(x.L[1]||"")}</div></div>${ic("chev",16)}</button>`).join(""):empty("Cada domingo Vik te escribe una carta con lo mejor de tu semana. Aquí se guardan.","normal")}
+function vCartas(){const c=Object.values(S.cartas||{}).sort((a,b)=>b.k<a.k?-1:1);return c.length?c.map(x=>`<button class="it" onclick='letterOpen(S.cartas["${x.k}"])'><div style="flex:1"><b>Semana del ${new Date(x.k+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</b><div class="mu sm">${esc(x.L[1]||"")}</div></div>${ic("chev",16)}</button>`).join(""):empty("Cada domingo Vik te escribe una carta con lo mejor de tu semana. Aquí se guardan.","normal")}
 
 /* ===== tienda de clase: armas, segunda mano y conjunto ===== */
 const GEAR={guerrero:{on:"Escudos",ob:"fail",ov:[1,2,4],W:[["Espada de madera","sword","#c08a4a"],["Espada de hierro","sword","#e5e7eb"],["Espada de llamas","sword","#fb923c"]],O:[["Escudo de madera","shield","#a16207"],["Escudo de hierro","shield","#9ca3af"],["Escudo real","shield","#facc15"]]},
@@ -1415,7 +1416,7 @@ function mesVerdict(D){const r=D.nd?D.act/D.nd:0;return!D.act?"Mes en blanco. Ho
 function mesHtml(m){const D=mesData(m),P=mesData(prevM(m)),
 diff=P.tasks?Math.round((D.tasks-P.tasks)/P.tasks*100):null,g=S.goals.filter(x=>!x.ok&&x.d&&x.d>=today()).sort((a,b)=>a.d<b.d?-1:1)[0],
 t=(n,l)=>`<div class="mesT"><b>${n}</b><span>${l}</span></div>`;
-return`<div class="mesH"><div style="flex:1"><div class="mu sm">${D.cur?"Tu mes hasta hoy":"Tu resumen"}</div><b style="font-size:22px">${mName(m)}</b></div>${ermiDress(D.act/Math.max(1,D.nd)>=.5?"feliz":"guino",70)}</div>
+return`<div class="mesH"><div style="flex:1"><div class="mu sm">${D.cur?"Tu mes hasta hoy":"Tu resumen"}</div><b style="font-size:22px">${mName(m)}</b></div></div>
 <div class="mesG">${t(D.act+"/"+D.nd,"días activos")}${t(D.tasks,"tareas y hábitos")}${t(D.perf,D.perf==1?"día perfecto":"días perfectos")}${t(D.bs,"mejor racha")}</div>
 ${diff!==null?`<div class="mesL">${diff>=0?"▲":"▼"} ${Math.abs(diff)} % ${diff>=0?"más":"menos"} que en ${mName(P.m).toLowerCase()}</div>`:""}
 ${D.rm?`<div class="mesL">${ic("book",14)} ${hm(D.rm)} de lectura${D.bk?" · "+D.bk+" libro"+(D.bk>1?"s":"")+" terminado"+(D.bk>1?"s":""):""}</div>`:""}
@@ -1517,7 +1518,7 @@ function musFade(cb){const a=AU,w=WA;let k=0;const v0=a?a.volume:0,g0=w?w.g.gain
 /* ===== Leer con jazz ===== */
 let RJ=null,rjSel=null,rjWL=null;
 const RJM=[10,15,20,30,45,60];
-function rjCard(){const s=rdStats(),r=rdL();return`<div class="c rjc" onclick="rjOpen()"><div class="rjg"></div><div class="row" style="gap:12px;position:relative"><div class="rjv">${ermiDress("gafas",64)}</div><div style="flex:1;min-width:0"><b style="font-size:16px">Leer con jazz</b><div class="mu sm">${r.bk?"Sigue con «"+esc(r.bk)+"».":"Pon el tiempo. Vik pone la música."}${s.hoy?" Hoy llevas "+hm(s.hoy)+".":""}</div></div><span class="rjn">♪</span></div></div>`}
+function rjCard(){const s=rdStats(),r=rdL();return`<div class="c rjc" onclick="rjOpen()"><div class="rjg"></div><div class="row" style="gap:12px;position:relative"><div style="flex:1;min-width:0"><b style="font-size:16px">Leer con jazz</b><div class="mu sm">${r.bk?"Sigue con «"+esc(r.bk)+"».":"Pon el tiempo. Vik pone la música."}${s.hoy?" Hoy llevas "+hm(s.hoy)+".":""}</div></div><span class="rjn">♪</span></div></div>`}
 function rjOpen(){if(RJ)return rjShow();const z=S.set,m=z.rjm||20;rjSel=rjSel==null?(z.rjt==null?0:z.rjt):rjSel;
 $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Leer con jazz</b><div class="mu sm" style="margin:4px 0 12px">Elige cuánto rato. Al acabar, se apunta solo en tu lectura.</div><div class="chips">${RJM.map(x=>`<button class="chip ${x==m?"on":""}" onclick="S.set.rjm=${x};save();rjOpen()">${x} min</button>`).join("")}</div><div class="mu sm" style="margin:10px 0 4px">Música</div><div class="chips">${TRK.map((t,i)=>t.j?`<button class="chip ${rjSel==i?"on":""}" onclick="rjSel=${i};rjOpen()">${t.n}</button>`:"").join("")}<button class="chip ${rjSel==-1?"on":""}" onclick="rjSel=-1;rjOpen()">Silencio</button></div><button class="b" style="width:100%;margin-top:12px" onclick="rjGo()">Empezar a leer</button><button class="b g" style="width:100%;margin-top:6px" onclick="closeM()">Ahora no</button></div>`;$("mod").style.display="flex"}
 function rjGo(){const m=S.set.rjm||20;S.set.rjt=rjSel;RJ={s:Date.now(),end:Date.now()+m*6e4,m,pz:0,mu:S.set.mu,tr:S.set.tr||0,iv:setInterval(rjTick,500)};save();closeM();
@@ -1565,7 +1566,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="34";let updT=0;
+const ORV_V="35";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1687,7 +1688,7 @@ document.addEventListener("visibilitychange",()=>{if(!FC||FC.done)return;if(docu
 
 /* ===== Rutina de mañana ===== */
 let mrS=1,mrTop="";
-function mrCard(){const h=new Date().getHours();if(h<5||h>=13||S.mr==today())return"";return`<div class="c mrc" onclick="mrOpen()"><div class="row" style="gap:12px"><div style="width:56px;flex:none">${ermiDress("feliz",56)}</div><div style="flex:1"><b>Empieza el día con Vik</b><div class="mu sm">3 pasos rápidos · +3 Copos</div></div>${ic("chev",16)}</div></div>`}
+function mrCard(){const h=new Date().getHours();if(h<5||h>=13||S.mr==today())return"";return`<div class="c mrc" onclick="mrOpen()"><div class="row" style="gap:12px"><div style="flex:1"><b>Empieza el día con Vik</b><div class="mu sm">3 pasos rápidos · +3 Copos</div></div>${ic("chev",16)}</div></div>`}
 function mrOpen(s){mrS=s||1;const d=D(today()),dots=`<div class="mrd">${[1,2,3].map(i=>`<i class="${i<=mrS?"on":""}"></i>`).join("")}</div>`;let b="";
 if(mrS==1)b=`<b class="mrq">¿Qué tal te has levantado?</b><div class="mood" style="margin:12px 0">${[0,1,2,3,4].map(i=>`<button class="${d.mood==i?"on":""}" onclick="D(today()).mood=${i};save();mrOpen(2)">${face(i)}</button>`).join("")}</div>`;
 if(mrS==2){const L=S.mi.filter((t,i)=>shown("mi",i,today())&&!d.mi.includes(t));b=`<b class="mrq">${d.mood>=0&&d.mood<=1?"Vale, hoy vamos suave.":"¡Bien!"} ¿Qué es lo más importante hoy?</b><div class="mu sm" style="margin:4px 0 10px">Si solo hicieras una cosa, que sea esta.</div>${L.slice(0,6).map(t=>`<button class="it ${mrTop==t?"on":""}" onclick="mrTop=this.dataset.t;mrOpen(2)" data-t="${esc(t)}"><div class="bx">${mrTop==t?ic("check",14):""}</div><span>${esc(t)}</span></button>`).join("")}<input id="mrn" placeholder="${L.length?"O escribe otra…":"Escribe tu tarea…"}" oninput="mrTop=''"><button class="b" style="width:100%" onclick="mrPick()">Siguiente</button>`}
@@ -1776,7 +1777,7 @@ const msg=!n&&!r.bk?"Tu estantería está vacía. Apunta abajo, en Biblioteca, e
 const mo=!ever?"feliz":dd==0?"gafas":dd==1?"normal":"triste";
 const sp=last.map(([b,i])=>`<button class="vbs" style="background:${spCol(b.t)};height:${Math.round(46+Math.min(26,(b.p||200)/18))}px" title="${esc(b.t)}" onclick="lbBook(${i})"><span>${esc(b.t)}</span></button>`).join("");
 const cur=r.bk?`<div class="vbs ghost" title="${esc(r.bk)}" style="height:60px"><i style="height:${pc||30}%;background:${spCol(r.bk)}"></i></div>`:"";
-return`<div class="c vkb"><div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><b>Tu estantería</b><div class="mu sm">${n} libro${n==1?"":"s"} terminado${n==1?"":"s"}${r.bk?" · leyendo «"+esc(r.bk)+"»"+(pc?" ("+pc+"%)":""):""}</div><div class="vbq">${esc(msg)}</div></div><div class="vbv">${ermiDress(mo,58)}</div></div><div class="vbsh">${sp}${cur}${!sp&&!cur?`<div class="mu sm" style="padding:0 6px 6px">Aquí irán tus libros terminados.</div>`:""}</div><div class="vbwood"></div>${sp?`<div class="mu sm" style="margin-top:8px">Toca un libro para ver tus notas y frases.</div>`:""}</div>`};
+return`<div class="c vkb"><div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><b>Tu estantería</b><div class="mu sm">${n} libro${n==1?"":"s"} terminado${n==1?"":"s"}${r.bk?" · leyendo «"+esc(r.bk)+"»"+(pc?" ("+pc+"%)":""):""}</div><div class="vbq">${esc(msg)}</div></div></div><div class="vbsh">${sp}${cur}${!sp&&!cur?`<div class="mu sm" style="padding:0 6px 6px">Aquí irán tus libros terminados.</div>`:""}</div><div class="vbwood"></div>${sp?`<div class="mu sm" style="margin-top:8px">Toca un libro para ver tus notas y frases.</div>`:""}</div>`};
 {const _hc=hmCard;hmCard=function(){const h=hmS();if(h.t)return _hc();const mn=MESES[+h.m.slice(5)-1].toLowerCase();return`<div class="c hmc"><div class="row" style="gap:10px"><div style="flex:1;min-width:0"><div class="mu sm wrl">Hábito del mes</div><b>Elige uno para ${mn}</b><div class="mu sm">Lo marcas cada día y ves cómo se llena el mes.</div></div><button class="b" onclick="hmPick()">Elegir</button></div></div>`}}
 function hmPick(){const sg=[...new Set(S.ha.slice(0,4).concat(HMS))].slice(0,8),mn=MESES[+hmS().m.slice(5)-1].toLowerCase();
 $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Hábito de ${mn}</b><div class="mu sm" style="margin:4px 0 12px">Solo uno. Si llegas a 20 días, ganas 30 Copos.</div><div class="chips">${sg.map(t=>`<button class="chip" onclick="hmSet(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:6px"><input id="hmi" placeholder="O escribe el tuyo" style="margin:0"><button class="b" onclick="hmSet($('hmi').value)">Elegir</button></div><button class="b g" style="width:100%;margin-top:8px" onclick="closeM()">Ahora no</button></div>`;$("mod").style.display="flex"}
@@ -1921,6 +1922,9 @@ const hi=S.ha.findIndex(x=>x.toLowerCase().trim()==t),mi=S.mi.findIndex(x=>x.toL
 {const _hs=hmS;hmS=function(){const h=_hs();if(h&&h.t){const L=hmLink(h);if(L){const td=+today().slice(8);for(let i=1;i<=td;i++){const k=h.m+"-"+String(i).padStart(2,"0");if(L.ok(k))h.d[i]=1;else delete h.d[i]}}}return h}}
 {const _ht=hmTg;hmTg=function(d){const h=hmS(),L=hmLink(h);if(L)return toast(L.why);return _ht(d)}}
 {const _hc=hmCard;hmCard=function(){let x=_hc();const h=hmS(),L=h.t&&hmLink(h);if(L)x=x.replace(/ Toca el \d+ cuando lo hagas\./,"").replace(/(<div class="mu sm" style="margin-top:8px">)/,`$1${esc(L.why)} `);return x}}
+
+/* ---------- v35: vuelve la amistad con Vik debajo de él ---------- */
+{const _vh=vikHead;vikHead=function(){const h=_vh();if(tab!="hoy")return h;return h+`<div class="vkfr"><button class="chip ${vkOpen?"on":""}" onclick="vkOpen=!vkOpen;render()">❤ Amistad con Vik · nivel ${vkLv()} ${vkOpen?"▴":"▾"}</button></div>${vkOpen?`<div class="c" id="vkc">${vkCardIn()}</div>`:""}`}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
