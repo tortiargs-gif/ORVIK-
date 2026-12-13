@@ -1693,7 +1693,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="50";let updT=0;
+const ORV_V="51";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2196,11 +2196,15 @@ const bd=g.querySelector(".ajb");box[k].forEach(e=>bd.appendChild(e));app.append
 {const _r=render;render=function(){_r();if(scr=="app")try{ajGroup()}catch(e){}}}
 
 /* ---------- v50: Calendario del iPhone vía Atajo ---------- */
-const calDt=s=>{s=String(s||"").trim();let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})[ T,]+(\d{1,2})[:.](\d{2})/);if(m)return{d:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`,h:`${m[4].padStart(2,"0")}:${m[5]}`};
-m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})[ ,]+(\d{1,2})[:.](\d{2})/);if(m){const y=m[3].length==2?"20"+m[3]:m[3];return{d:`${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`,h:`${m[4].padStart(2,"0")}:${m[5]}`}}
-m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?{d:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`,h:"00:00"}:null};
+const calDt=s=>{s=String(s||"").trim();const pm=t=>{const x=s.slice(s.indexOf(t)+t.length,s.indexOf(t)+t.length+8);return /p\.?\s?m/i.test(x)},hh=(h,mm,t)=>{h=+h;if(pm(t)&&h<12)h+=12;if(/a\.?\s?m/i.test(s.slice(s.indexOf(t)+t.length,s.indexOf(t)+t.length+8))&&h==12)h=0;return String(h).padStart(2,"0")+":"+mm};
+let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})[ T,]+(\d{1,2})[:.](\d{2})/);if(m)return{d:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`,h:hh(m[4],m[5],m[0])};
+m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\D{1,12}?(\d{1,2})[:.](\d{2})/);if(m){const y=m[3].length==2?"20"+m[3]:m[3];return{d:`${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`,h:hh(m[4],m[5],m[0])}}
+const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];m=s.toLowerCase().match(/(\d{1,2})\s*(?:de\s*)?(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z.]*\s*(?:de\s*)?(\d{4})?\D{0,12}?(\d{1,2})[:.](\d{2})/);
+if(m){const y=m[3]||String(new Date().getFullYear());return{d:`${y}-${String(MS.indexOf(m[2])+1).padStart(2,"0")}-${m[1].padStart(2,"0")}`,h:hh(m[4],m[5],m[0])}}
+m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return{d:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`,h:"00:00"};
+m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=m[3].length==2?"20"+m[3]:m[3];return{d:`${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`,h:"00:00"}}return null};
 function calParse(t){t=String(t||"").replace(/\r/g,"");const i=t.indexOf("ORVIKCAL1");if(i<0)return null;const out={};let n=0;
-t.slice(i+9).split("\n").forEach(l=>{const p=l.split("|");if(p.length<3)return;const a=calDt(p[0]),b=calDt(p[1]),ti=p.slice(2).join("|").trim().slice(0,80);if(!a||!ti)return;
+t.slice(i+9).split("\n").forEach(l=>{const p=l.split("|");if(p.length<3)return;const a=calDt(p[0]),b=calDt(p[1]),ti=p.slice(2).join("|").trim().replace(/^(t[ií]tulo|title)\s*:\s*/i,"").slice(0,80);if(!a||!ti)return;
 const ad=a.h=="00:00"&&(!b||b.h=="00:00"||b.h=="23:59"||b.d!=a.d);const e=ad?["","",ti]:[a.h,b&&b.d==a.d&&b.h>a.h?b.h:"23:59",ti];(out[a.d]=out[a.d]||[]).push(e);n++});
 Object.values(out).forEach(l=>l.sort((x,y)=>x[0]<y[0]?-1:1));return{out,n}}
 function calApply(t){const r=calParse(t);if(!r)return 0;S.cal=r.out;S.calT=Date.now();save();render();toast(r.n?`${r.n} evento${r.n==1?"":"s"} del Calendario`:"Tu Calendario está vacío esta semana");return 1}
@@ -2221,7 +2225,7 @@ function calCard(){return`<div class="c" id="calsc"><b>Calendario del iPhone</b>
 <li>Abre la app <b>Atajos</b> y toca <b>+</b>. Llámalo «Orvik Calendario».</li>
 <li>Añade <b>Buscar eventos del calendario</b>. Toca «Añadir filtro» y pon: <i>Fecha de inicio · está en los próximos · 7 días</i>. Ordenar por <i>Fecha de inicio</i>.</li>
 <li>Añade <b>Repetir con cada</b> (con los «Eventos del calendario»).</li>
-<li>Dentro, añade <b>Texto</b> y escribe con las variables de «Elemento de repetición»: <i>Fecha de inicio</i> | <i>Fecha de finalización</i> | <i>Título</i>. Toca cada fecha → Formato <b>Personalizado</b> → <code>yyyy-MM-dd HH:mm</code>.</li>
+<li>Dentro, añade <b>Texto</b>. Borra lo que tenga y mete 3 variables separadas por <code>|</code>: toca «Ítem de repetición» → elige <i>Fecha de inicio</i>; escribe <code>|</code>; otra vez «Ítem de repetición» → <i>Fecha de finalización</i>; <code>|</code>; y «Ítem de repetición» → <i>Título</i>. No escribas fechas a mano.</li>
 <li>Debajo de «Fin de la repetición», añade <b>Combinar texto</b> (Resultados de la repetición) con <i>Nueva línea</i>.</li>
 <li>Añade <b>Texto</b>: escribe <code>ORVIKCAL1</code>, pulsa Intro y pon la variable «Texto combinado».</li>
 <li>Añade <b>Copiar al portapapeles</b>. ¡Listo!</li></ol>
