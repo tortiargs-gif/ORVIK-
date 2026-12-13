@@ -354,6 +354,26 @@ h1.hh{padding-right:56px}
 :root{--a2:rgba(255,255,255,.075)}
 :root[data-th="claro"]{--a2:color-mix(in srgb,var(--ac) 18%,transparent)}
 .yrRow{background:var(--cd);border-color:var(--bd)}.yrRow .ic{color:var(--ac)}
+/* temas claros */
+:root[data-th="gris"]{--a2:color-mix(in srgb,var(--ac) 18%,transparent)}
+:root:is([data-th="claro"],[data-th="gris"]) .pill.coinp{color:var(--tx);background:var(--cd);border-color:var(--bd)}
+:root:is([data-th="claro"],[data-th="gris"]) .coin{filter:drop-shadow(0 0 1px rgba(47,111,176,.5))}
+:root:is([data-th="claro"],[data-th="gris"]) .dt,:root:is([data-th="claro"],[data-th="gris"]) .tipl{color:var(--mu)}
+:root:is([data-th="claro"],[data-th="gris"]) nav .nvi{background:rgba(0,0,0,.06);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+:root:is([data-th="claro"],[data-th="gris"]) nav .on{color:var(--tx)}
+:root:is([data-th="claro"],[data-th="gris"]) nav{border-color:rgba(0,0,0,.08);box-shadow:0 10px 26px -10px rgba(0,0,0,.25)}
+:root:is([data-th="claro"],[data-th="gris"]) .tipa{color:var(--tx)}
+:root:is([data-th="claro"],[data-th="gris"]) .icb{background:rgba(0,0,0,.05)}
+:root:is([data-th="claro"],[data-th="gris"]) #vsnow{display:none}
+/* v46: cápsula de foco */
+#fcpill{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px) scale(.9);opacity:0;pointer-events:none;z-index:31;display:flex;align-items:center;gap:8px;max-width:calc(100% - 40px);padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:color-mix(in srgb,var(--cd) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--tx);font-size:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.3,1.3,.4,1),opacity .25s}
+#fcpill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#fcpill i{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 var(--ac);animation:fcp 1.6s infinite}
+#fcpill span{white-space:nowrap;flex:none}#fcpill b{font-variant-numeric:tabular-nums;color:var(--ac)}
+#fcpill small{color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+@keyframes fcp{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+:root:is([data-th="claro"],[data-th="gris"]) #fcpill b{color:var(--tx)}
+.fxmin{display:block;margin:14px auto 0;background:none;border:0;color:var(--mu);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1653,7 +1673,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="45";let updT=0;
+const ORV_V="46";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2115,6 +2135,16 @@ const TIPS=[["Desliza con el dedo a los lados para pasar de una pestaña a otra,
 function tipCard(){if(S.tipD==today())return"";const n=Math.floor(Date.now()/864e5)%TIPS.length,[t,a]=TIPS[n];
 return`<div class="c tip"><div class="row"><span class="tipl">¿Sabías que…?</span><button class="ib tipx" onclick="S.tipD=today();save();render()" aria-label="Cerrar">×</button></div><div class="tipt">${t}</div>${a?`<button class="tipa" onclick="${a}">Llévame ›</button>`:""}</div>`}
 {const _r=render;render=function(){_r();if(scr=="app")try{pfIcons()}catch(e){}}}
+
+/* ---------- v46: minimizar el modo foco + cápsula flotante (idea de Opal) ---------- */
+function fcPill(){let e=$("fcpill");const fx=$("fx"),show=FC&&!FC.done&&scr=="app"&&!(fx&&fx.classList.contains("on"));
+if(!show){if(e)e.classList.remove("on");return}
+if(!e){e=document.createElement("button");e.id="fcpill";e.onclick=()=>{if(FC){FC.min=0;fcView()}};document.body.appendChild(e)}
+const l=Math.max(0,Math.ceil((FC.end-Date.now())/1000));e.innerHTML=`<i></i><span>Foco · <b>${fmt2(l)}</b></span><small>${esc(FC.t)}</small>›`;e.classList.add("on")}
+setInterval(fcPill,500);
+function fcMin(){if(!FC)return;FC.min=1;const o=$("fx");if(o)o.className="";render();fcPill()}
+{const _v=fcView;fcView=function(){if(FC&&FC.min&&!FC.done){fcPill();return}if(FC)FC.min=0;_v();const o=$("fx");
+if(FC&&!FC.done&&!FC.sad&&o&&!o.querySelector(".fxmin"))o.querySelector(".fxb").insertAdjacentHTML("beforeend",`<button class="fxmin" onclick="fcMin()">Minimizar · seguir usando Orvik</button>`);fcPill()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
