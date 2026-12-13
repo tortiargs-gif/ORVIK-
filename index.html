@@ -1747,7 +1747,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="59";let updT=0;
+const ORV_V="60";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2331,6 +2331,15 @@ return`<div class="c mcc"><div class="row"><b style="flex:1">Calendario de ánim
 function pfGrid(){if(tab!="perfil"||fS)return;const app=$("app");if(!app||app.querySelector(".pfg"))return;const its=[...app.querySelectorAll("button.it")].filter(b=>/^(shareStreak|fS=)/.test(b.getAttribute("onclick")||""));if(its.length<3)return;
 const g=document.createElement("div");g.className="pfg";its[0].parentNode.insertBefore(g,its[0]);its.forEach(b=>{if(!b.querySelector(".icb")){const v=b.querySelector(":scope>svg:last-child");if(v){const sp=document.createElement("span");sp.className="icb";sp.appendChild(v);b.insertBefore(sp,b.firstChild)}}g.appendChild(b)})}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{pfGrid()}catch(e){}return x}}
+
+/* ===== v60: la carta de Vik no se pierde ===== */
+const lsOff=()=>(tIdx()+1)%7;
+function vkLetterAt(d){const _w=wkData;wkData=o=>_w(o+d/7);try{return vkLetter()}finally{wkData=_w}}
+function lastLetter(){const d=lsOff(),c=vkLetterAt(d);return c}
+function letterDue(){if(lsOff()>2)return null;const c=lastLetter();if((S.cartas||{})[c.k])return null;return c}
+wkCard=function(){const c=letterDue();if(!c)return"";return`<div class="c row"><span style="flex:1"><b>Vik te ha escrito una carta</b><div class="mu sm">Lo mejor de tu semana, contado por él</div></span><button class="b" onclick="letterOpen()">Leer</button></div>`};
+{const _lo=letterOpen;letterOpen=function(c){if(!c){c=lastLetter();S.cartas=S.cartas||{};S.cartas[c.k]=c;S.wkSeen=today();save()}return _lo(c)}}
+{const _vc=vCartas;vCartas=function(){const c=lastLetter();if(!(S.cartas||{})[c.k]&&wkData(lsOff()/7).some(x=>x.t>0)){S.cartas=S.cartas||{};S.cartas[c.k]=c;save()}return _vc()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
