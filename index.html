@@ -386,6 +386,7 @@ button.chip[onclick^="fcOpen"],button.chip[onclick^="todoDel"]{border-color:tran
 button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{background:var(--c2)}
 /* v50: calendario */
 .hdcal{left:auto;width:46%;right:0;z-index:2;background:rgba(143,208,255,.12);border:1px dashed rgba(143,208,255,.55);border-left:4px solid #8fd0ff}
+.calrf{position:absolute;top:4px;right:4px;z-index:3;width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c2) 85%,transparent);color:var(--mu);display:grid;place-items:center;padding:0;opacity:.75}.calrf:active{transform:rotate(-90deg);opacity:1}.calhh{display:flex;align-items:center}.calrf2{margin-left:auto;background:none;border:0;color:var(--mu);padding:2px;display:grid;place-items:center}
 .calbar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);margin:2px 0 10px}.calbar span{flex:1}
 .calbar button{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
 .calad{margin-bottom:8px}.calad .chip{border-style:dashed;border-color:rgba(143,208,255,.55)}
@@ -1693,7 +1694,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="52";let updT=0;
+const ORV_V="53";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2213,13 +2214,14 @@ $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Traer del Calendar
 const calFor=k=>(S.cal&&S.cal[k])||[];
 function rdKey(){const d=tdate();d.setDate(d.getDate()+((rd-tIdx()+7)%7));return key(d)}
 function calAgo(){if(!S.calT)return"";const m=Math.round((Date.now()-S.calT)/6e4);return m<2?"ahora mismo":m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`}
-function calBar(){return S.calT?`<div class="calbar">${ic("cal",14)}<span>Calendario del iPhone · ${calAgo()}</span><button onclick="calImport()">Actualizar</button></div>`:`<div class="calbar">${ic("cal",14)}<span>¿Usas el Calendario del iPhone?</span><button onclick="ajOpen.hor=1;tab='perfil';fS='aj';render();setTimeout(()=>{const e=$('calsc');e&&e.scrollIntoView({block:'center'})},50)">Conectar</button></div>`}
+const RFI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+function calBar(){return""}
 {const _vd=vDia;vDia=function(L2,isT){const ad=calFor(rdKey()).filter(e=>!e[0]);return calBar()+(ad.length?`<div class="chips calad">${ad.map(e=>`<span class="chip">${esc(e[2])} · todo el día</span>`).join("")}</div>`:"")+_vd(L2,isT)}}
-function calOverlay(){if(tab!="plan"||pS!="hor")return;const y=document.querySelector("#app .hdy");if(!y||y.querySelector(".hdcal"))return;const H=y.offsetHeight;
+function calOverlay(){if(tab!="plan"||pS!="hor")return;const y=document.querySelector("#app .hdy");if(!y||y.querySelector(".hdcal,.calrf"))return;const H=y.offsetHeight;
 calFor(rdKey()).filter(e=>e[0]).forEach(e=>{const s=tmM(e[0]);let f=tmM(e[1]);if(f<=s)f=s+30;let top=(s-hdSt)*HDP,h=Math.max(24,(f-s)*HDP-3);if(top+h<0||top>H)return;if(top<0){h+=top;top=0}
-const d=document.createElement("div");d.className="hdby hdcal";d.style.cssText=`top:${Math.round(top)}px;height:${Math.round(h)}px`;d.innerHTML=`<b>${esc(e[2])}</b><span>${e[0]} – ${e[1]} · Calendario</span>`;d.onclick=ev=>{ev.stopPropagation();toast("Viene de tu Calendario del iPhone")};y.appendChild(d)})}
+const d=document.createElement("div");d.className="hdby hdcal";d.style.cssText=`top:${Math.round(top)}px;height:${Math.round(h)}px`;d.innerHTML=`<b>${esc(e[2])}</b><span>${e[0]} – ${e[1]} · Calendario</span>`;d.onclick=ev=>{ev.stopPropagation();toast("Viene de tu Calendario del iPhone")};y.appendChild(d)});if(S.calT){const r=document.createElement("button");r.className="calrf";r.setAttribute("aria-label","Actualizar calendario");r.innerHTML=RFI;r.onclick=ev=>{ev.stopPropagation();calImport()};y.appendChild(r)}}
 function calHoy(){const k=key(tdate()),n=new Date(),now=n.getHours()*60+n.getMinutes(),l=calFor(k).filter(e=>!e[0]||tmM(e[1])>now);if(!l.length)return"";
-return`<h2>Tu calendario</h2><div class="c calh">${l.slice(0,5).map(e=>`<div class="row"><span class="calt">${e[0]?e[0]:"Todo el día"}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e[2])}</span></div>`).join("")}${l.length>5?`<div class="mu sm">y ${l.length-5} más</div>`:""}</div>`}
+return`<h2 class="calhh">Tu calendario<button class="calrf2" aria-label="Actualizar" onclick="calImport()">${RFI}</button></h2><div class="c calh">${l.slice(0,5).map(e=>`<div class="row"><span class="calt">${e[0]?e[0]:"Todo el día"}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e[2])}</span></div>`).join("")}${l.length>5?`<div class="mu sm">y ${l.length-5} más</div>`:""}</div>`}
 function calCard(){return`<div class="c" id="calsc"><b>Calendario del iPhone</b><div class="mu sm" style="margin:4px 0 10px">Un Atajo del iPhone copia tus eventos de los próximos 7 días y Orvik los pone en tu horario, solo en su día. ${S.calT?"Última vez: "+calAgo()+".":""}</div><button class="b" onclick="calImport()">Traer del Calendario</button>
 <details class="calhow"><summary>Cómo crear el Atajo (una sola vez)</summary><ol>
 <li>Abre la app <b>Atajos</b> y toca <b>+</b>. Llámalo «Orvik Calendario».</li>
