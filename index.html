@@ -1747,7 +1747,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="60";let updT=0;
+const ORV_V="61";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2305,7 +2305,7 @@ function jarSave(){const t=($("jart").value||"").trim();if(!t){toast("Escribe al
 let jarI=-1;
 function jarOpen(){const l=jarItems();if(!l.length)return;let i;do{i=Math.floor(Math.random()*l.length)}while(l.length>1&&i==jarI);jarI=i;const g=l[i];
 $("mod").innerHTML=`<div class="sh" style="text-align:center"><div style="display:grid;place-items:center">${ermiM("feliz",90)}</div><div class="mu sm" style="margin-top:6px">${new Date(g.k+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</div><div class="jarq">«${esc(g.t)}»</div><div class="row" style="gap:8px"><button class="b g" style="flex:1" onclick="closeM()">Cerrar</button>${l.length>1?`<button class="b" style="flex:1" onclick="jarOpen()">Otra</button>`:""}</div></div>`;$("mod").style.display="flex"}
-{const _v=vDiario;vDiario=function(){return jarCard()+_v()}}
+
 const SGO=[[3,"Primeros pasos"],[7,"Buen arranque"],[14,"Muy en serio"],[30,"Imparable"]];
 function sgCard(){const q=stats(),g=S.sg;
 if(!g)return`<div class="c sgc"><b>¿Cuántos días seguidos vas a cumplir?</b><div class="mu sm" style="margin:2px 0 10px">Ponte una meta de racha. Vik te la recordará.</div><div class="sgo">${SGO.map(o=>`<button onclick="sgSet(${o[0]})"><b>${o[0]} días</b><span>${o[1]}</span></button>`).join("")}</div></div>`;
@@ -2340,6 +2340,31 @@ function letterDue(){if(lsOff()>2)return null;const c=lastLetter();if((S.cartas|
 wkCard=function(){const c=letterDue();if(!c)return"";return`<div class="c row"><span style="flex:1"><b>Vik te ha escrito una carta</b><div class="mu sm">Lo mejor de tu semana, contado por él</div></span><button class="b" onclick="letterOpen()">Leer</button></div>`};
 {const _lo=letterOpen;letterOpen=function(c){if(!c){c=lastLetter();S.cartas=S.cartas||{};S.cartas[c.k]=c;S.wkSeen=today();save()}return _lo(c)}}
 {const _vc=vCartas;vCartas=function(){const c=lastLetter();if(!(S.cartas||{})[c.k]&&wkData(lsOff()/7).some(x=>x.t>0)){S.cartas=S.cartas||{};S.cartas[c.k]=c;save()}return _vc()}}
+
+/* ===== v61: carta de Vik con más datos y menos repetida ===== */
+vkLetter=function(){const a=wkData(0),b=wkData(1),sum=w=>w.reduce((x,y)=>x+y.t,0),tot=sum(a),prev=sum(b),pf=a.filter(x=>x.p),act=a.filter(x=>x.t>0).length;
+let sd=0;for(const ch of a[0].k)sd=(sd*31+ch.charCodeAt(0))%9973;const pk=l=>l[(sd=(sd*7+3)%9973)%l.length];
+const n=S.p.name||"amigo",p=S.vp||"mot",dn=k=>DF[(new Date(k+"T12:00:00").getDay()+6)%7].toLowerCase();
+let mi=0,ha=0;const cnH={},cnM={};a.forEach(x=>{if(!x.d)return;mi+=x.d.mi.length;ha+=x.d.ha.length;x.d.ha.forEach(t=>cnH[t]=(cnH[t]||0)+1);x.d.mi.forEach(t=>cnM[t]=(cnM[t]||0)+1)});
+const L=[];
+L.push(pk({mot:[`¡Hola, ${n}! Ya tengo tu semana contada.`,`¡${n}! Acabo de repasar tu semana y te la cuento.`,`Hola, ${n}. Esta carta va de ti y de estos siete días.`],tra:[`Hola, ${n}. Tranquilo, que esto es solo para mirar atrás un momento.`,`${n}, siéntate un rato. Te cuento cómo ha ido.`],sar:[`Querido ${n}: he revisado tu semana. Con lupa.`,`${n}, he hecho los deberes por ti: repasar tu semana.`]}[p]));
+if(!tot)L.push(p=="sar"?"Tareas marcadas: cero. Lo he contado dos veces, por si acaso.":"Esta semana no marcaste nada. No pasa nada, a veces toca parar. La siguiente empieza en blanco.");
+else{const cmp=!prev?"":tot>prev?` Son ${tot-prev} más que la semana anterior.`:tot<prev?pk([` Algo menos que la semana anterior (${prev}), y está bien.`,` La semana anterior hiciste ${prev}; esta ha sido más tranquila.`]):" Exactamente igual que la anterior. Constancia pura.";
+L.push(`Marcaste ${mi} to-do${mi==1?"":"s"} y ${ha} hábito${ha==1?"":"s"}, repartidos en ${act} de los 7 días.${cmp}`)}
+if(tot){const best=a.reduce((x,y)=>y.t>x.t?y:x,a[0]);
+if(pf.length>1)L.push(`${pf.length==2?"Dos días":pf.length+" días"} lo cumpliste todo: ${pf.map(x=>"el "+dn(x.k)).join(", ").replace(/, ([^,]*)$/," y $1")}.`);
+else L.push(pk([`El ${dn(best.k)} fue tu mejor día: ${best.t} cosas hechas.`,`Si tuviera que elegir un día, el ${dn(best.k)}. Ahí hiciste ${best.t}.`]));
+const wk=a.filter(x=>x.k!=a[6].k||x.t>0).reduce((x,y)=>y.t<x.t?y:x,a[0]);if(wk.t==0&&act>=3)L.push(pk([`El ${dn(wk.k)} se quedó en blanco. ¿Y si ese día dejas preparada una sola cosa fácil?`,`Tu día flojo fue el ${dn(wk.k)}. Un truco: pon algo de 2 minutos para ese día.`]))}
+const th=Object.entries(cnH).sort((x,y)=>y[1]-x[1])[0];if(th&&th[1]>=2)L.push(pk([`Tu hábito estrella: «${th[0]}», ${th[1]} de 7.`,`«${th[0]}» no ha fallado casi nunca: ${th[1]} veces.`]));
+const miss=(S.ha||[]).filter((t,i)=>!cnH[t]&&(typeof shown!="function"||a.some(x=>shown("ha",i,x.k))));if(tot&&miss.length)L.push(pk([`«${miss[0]}» se te resistió esta semana. ¿Lo cambias de hora o lo haces más pequeño?`,`Un aviso cariñoso: «${miss[0]}» no ha salido ni una vez.`]));
+const tm=Object.entries(cnM).sort((x,y)=>y[1]-x[1])[0];if(tm&&tm[1]>=3&&(!th||tm[0]!=th[0]))L.push(`Y «${tm[0]}» lo marcaste ${tm[1]} veces. Eso ya es costumbre.`);
+try{const r=rdS(),rm=a.reduce((s,x)=>s+(r.d[x.k]||0),0),bk=r.fin.filter(x=>x.d>=a[0].k&&x.d<=a[6].k).map(x=>x.t);if(rm)L.push(`Leíste ${hm(rm)}${bk.length?` y terminaste «${bk.join("», «")}»`:""}. ${pk(["Eso es mucho más que nada.","Página a página.","Me encanta."])}`)}catch(e){}
+const md=a.filter(x=>x.d&&x.d.mood>=0);if(md.length>=2){const hi=md.reduce((x,y)=>y.d.mood>x.d.mood?y:x,md[0]),av=md.reduce((s,x)=>s+x.d.mood,0)/md.length;
+L.push(av>=3?`Te noté con buen ánimo, sobre todo el ${dn(hi.k)}.`:av>=2?`Una semana tranquila de ánimo. El ${dn(hi.k)} fue el día que mejor te sentiste.`:`Ha sido una semana pesada. El ${dn(hi.k)} fue algo mejor; acuérdate de qué hiciste ese día.`)}
+const s=stats();if(S.sg&&s.streak>0)L.push(s.streak>=S.sg?`¡Y has cumplido tu meta de racha de ${S.sg}! Ponte una más grande.`:`Tu meta de racha va por ${s.streak} de ${S.sg}. Te faltan ${S.sg-s.streak}.`);else if(s.streak>=2&&s.streak!=act)L.push(`La racha sigue viva: ${s.streak} seguidos.`);
+L.push(pk({mot:["La semana que viene, a por más. ¡Yo voy contigo!","Nos vemos en la próxima carta. Hazme escribir una larga.","Sigue así. Yo me quedo aquí, animándote."],tra:["Sin prisa, pero sin parar. Hasta la próxima.","Poco a poco. Nos leemos el domingo."],sar:["La semana que viene, sorpréndeme. Bueno, inténtalo.","Hasta el domingo. Intenta que me cueste resumirte."]}[p]));
+return{k:a[0].k,e:a[6].k,L,v:2}};
+{const _vc=vCartas;vCartas=function(){try{const c=lastLetter(),o=(S.cartas||{})[c.k];if(o&&!o.v){S.cartas[c.k]=c;save()}}catch(e){}return _vc()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
