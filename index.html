@@ -328,6 +328,18 @@ h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;font-weight:700}
 .b:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--ac) 50%,#000)}
 .b.g:active{box-shadow:0 1px 0 var(--bd)}
 .pill.coinp{font-family:var(--mono);font-weight:700;letter-spacing:-.02em}
+/* v43: tarjeta amarilla del año */
+.yrc{position:relative;background:linear-gradient(160deg,#ffe066,var(--ac) 60%,#eab308);color:#111;border-radius:20px;padding:16px 18px 18px;margin:14px 0 16px;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--ac) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden}
+.yrc:after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.16) 50%,rgba(255,255,255,.35) 62%,#fff3b0);border-top-left-radius:10px}
+.yrh{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.75}
+.yrch{position:relative;text-decoration:underline;text-underline-offset:3px;letter-spacing:.08em;cursor:pointer}
+.yrch input{position:absolute;inset:0;opacity:0;width:100%;margin:0;padding:0}
+.yrn{font-size:64px;font-weight:900;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;margin-top:8px}
+.yrl{font-weight:700;font-size:15px;line-height:1.2;padding-bottom:6px;max-width:170px}
+.yrb{height:8px;border-radius:9px;background:rgba(0,0,0,.14);margin:14px 0 6px;overflow:hidden}.yrb i{display:block;height:100%;border-radius:9px;background:#111}
+.yrp{font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:.7}
+.yrq{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:12px;padding-right:22px;cursor:pointer}
+.yrv{margin-top:14px;border:0;border-radius:999px;background:#111;color:var(--ac);font-weight:700;padding:10px 16px;font-size:14px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -683,7 +695,7 @@ try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d
 /* ===== HOY ===== */
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
 return`<h1>${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?`, <span class="hl">${esc(S.p.name)}</span>`:""}</h1><div class="dt">${DF[tIdx()]} · ${fDate()}</div>${vikHead()}
-${nnCard()}
+${yrCard()}${nnCard()}
 <div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}
 `}
 
@@ -1627,7 +1639,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="42";let updT=0;
+const ORV_V="43";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2046,6 +2058,18 @@ el.style.transform="";el.style.opacity="";
 if(nb&&(Math.abs(dx)>45||v>.45)){swFrom=-dx*.9;go(nb)}else if(!RM&&el.animate)el.animate([{transform:`translateX(${dx}px)`},{transform:"none"}],{duration:260,easing:"cubic-bezier(.22,.9,.25,1)"})},{passive:true});
 addEventListener("touchcancel",()=>{if(ok&&lock){a().style.transform="";a().style.opacity=""}ok=0});
 })();
+
+/* ---------- v43: vuelve la cuenta atrás del año (tarjeta amarilla) ---------- */
+const YRQ=["Lo que hagas estos días también cuenta. Que se note.","No esperes a enero. Empieza hoy y llega con ventaja.","Cierra el año mejor de lo que lo empezaste.","Cada día que queda es una oportunidad, no una cuenta atrás.","El año no se acaba: se remata.","Pequeños pasos hoy, gran final de año.","El que empieza antes, llega antes.","Hazlo hoy y el yo de mañana te lo agradecerá.","No necesitas un año nuevo para ser una versión nueva.","Termina fuerte. Lo demás viene solo."];
+let yqi=null;
+function yrCard(){const y=new Date().getFullYear(),en=S.set.end||(y+"-12-31"),left=Math.max(0,-dAgo(en)),st=S.set.end?(S.p.start||today()):(y+"-01-01"),tot=Math.max(1,dAgo(st)-dAgo(en)),pr=Math.min(100,Math.max(0,dAgo(st)/tot*100)),yr=en==y+"-12-31";
+if(yqi==null)yqi=Math.floor(Date.now()/864e5)%YRQ.length;
+const sub=left?(yr?(left==1?"día para que se acabe el año":"días para que se acabe el año"):(left==1?"día para tu meta":"días para tu meta")):(yr?"¡Último día del año!":"Has llegado a tu fecha");
+return`<div class="yrc"><div class="yrh"><span>${yr?"Fin de "+y:"Cuenta atrás"}</span><label class="yrch">cambiar<input type="date" value="${en}" onchange="S.set.end=(this.value&&this.value!='${y}-12-31')?this.value:'';save();render()"></label></div>
+<div class="row" style="align-items:flex-end;gap:10px"><div class="yrn">${left}</div><div class="yrl">${sub}</div></div>
+<div class="yrb"><i style="width:${pr}%"></i></div><div class="yrp">${Math.round(pr)} % del ${yr?"año":"camino"} ya está hecho</div>
+<div class="yrq" onclick="yqi=(yqi+1)%YRQ.length;render()">${YRQ[yqi]}</div>
+${yr&&new Date().getMonth()==11?`<button class="yrv" onclick="yrOpen()">Ver tu año en Orvik ${y} ›</button>`:""}</div>`}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
