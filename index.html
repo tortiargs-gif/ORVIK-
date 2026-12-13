@@ -1693,7 +1693,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="51";let updT=0;
+const ORV_V="52";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2203,10 +2203,10 @@ const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic
 if(m){const y=m[3]||String(new Date().getFullYear());return{d:`${y}-${String(MS.indexOf(m[2])+1).padStart(2,"0")}-${m[1].padStart(2,"0")}`,h:hh(m[4],m[5],m[0])}}
 m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return{d:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`,h:"00:00"};
 m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=m[3].length==2?"20"+m[3]:m[3];return{d:`${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`,h:"00:00"}}return null};
-function calParse(t){t=String(t||"").replace(/\r/g,"");const i=t.indexOf("ORVIKCAL1");if(i<0)return null;const out={};let n=0;
-t.slice(i+9).split("\n").forEach(l=>{const p=l.split("|");if(p.length<3)return;const a=calDt(p[0]),b=calDt(p[1]),ti=p.slice(2).join("|").trim().replace(/^(t[ií]tulo|title)\s*:\s*/i,"").slice(0,80);if(!a||!ti)return;
+function calParse(t){t=String(t||"").replace(/\r/g,"").replace(/\|[ \t]*\n\s*/g,"|").replace(/\n\s*\|/g,"|");const i=t.indexOf("ORVIKCAL1");const out={};let n=0;
+(i<0?t:t.slice(i+9)).split("\n").forEach(l=>{const p=l.split("|");if(p.length<3)return;const a=calDt(p[0]),b=calDt(p[1]),ti=p.slice(2).join("|").trim().replace(/^(t[ií]tulo|title)\s*:\s*/i,"").slice(0,80);if(!a||!ti)return;
 const ad=a.h=="00:00"&&(!b||b.h=="00:00"||b.h=="23:59"||b.d!=a.d);const e=ad?["","",ti]:[a.h,b&&b.d==a.d&&b.h>a.h?b.h:"23:59",ti];(out[a.d]=out[a.d]||[]).push(e);n++});
-Object.values(out).forEach(l=>l.sort((x,y)=>x[0]<y[0]?-1:1));return{out,n}}
+Object.values(out).forEach(l=>l.sort((x,y)=>x[0]<y[0]?-1:1));if(i<0&&!n)return null;return{out,n}}
 function calApply(t){const r=calParse(t);if(!r)return 0;S.cal=r.out;S.calT=Date.now();save();render();toast(r.n?`${r.n} evento${r.n==1?"":"s"} del Calendario`:"Tu Calendario está vacío esta semana");return 1}
 async function calImport(){let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(t&&calApply(t))return;
 $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Traer del Calendario</b><div class="mu sm" style="margin:6px 0 10px">${t?"Lo que hay copiado no viene del Atajo de Orvik.":"No he podido leer lo copiado."} Ejecuta el Atajo y vuelve a tocar el botón, o pega aquí el texto:</div><textarea id="calta" rows="5" placeholder="ORVIKCAL1…"></textarea><div class="row" style="gap:8px;margin-top:10px"><button class="b g" style="flex:1" onclick="closeM()">Cancelar</button><button class="b" style="flex:1" onclick="if(calApply($('calta').value))closeM();else toast('Ese texto no viene del Atajo')">Traer</button></div><button class="tipa" style="margin-top:12px" onclick="closeM();ajOpen.hor=1;tab='perfil';fS='aj';render();setTimeout(()=>{const e=$('calsc');e&&e.scrollIntoView({block:'center'})},50)">¿Cómo creo el Atajo?</button></div>`;$("mod").style.display="flex"}
@@ -2226,9 +2226,8 @@ function calCard(){return`<div class="c" id="calsc"><b>Calendario del iPhone</b>
 <li>Añade <b>Buscar eventos del calendario</b>. Toca «Añadir filtro» y pon: <i>Fecha de inicio · está en los próximos · 7 días</i>. Ordenar por <i>Fecha de inicio</i>.</li>
 <li>Añade <b>Repetir con cada</b> (con los «Eventos del calendario»).</li>
 <li>Dentro, añade <b>Texto</b>. Borra lo que tenga y mete 3 variables separadas por <code>|</code>: toca «Ítem de repetición» → elige <i>Fecha de inicio</i>; escribe <code>|</code>; otra vez «Ítem de repetición» → <i>Fecha de finalización</i>; <code>|</code>; y «Ítem de repetición» → <i>Título</i>. No escribas fechas a mano.</li>
-<li>Debajo de «Fin de la repetición», añade <b>Combinar texto</b> (Resultados de la repetición) con <i>Nueva línea</i>.</li>
-<li>Añade <b>Texto</b>: escribe <code>ORVIKCAL1</code>, pulsa Intro y pon la variable «Texto combinado».</li>
-<li>Añade <b>Copiar al portapapeles</b>. ¡Listo!</li></ol>
+<li>Debajo de «Terminar repetición», añade <b>Combinar texto</b> (Resultado de la repetición) con <i>Nuevas líneas</i>.</li>
+<li>Añade la acción <b>Copiar al portapapeles</b> (búscala abajo en «Buscar»), con «Texto combinado». ¡Listo!</li></ol>
 <div class="mu sm">Para usarlo: ejecuta el Atajo (o dile a Siri «Orvik Calendario»), abre Orvik y toca <b>Actualizar</b> en el horario. Si usas Orvik en Safari, puedes añadir al final <b>Codificar URL</b> + <b>Abrir URL</b> con <code>${esc(location.origin+location.pathname)}#cal=</code> y la variable, y se actualiza solo.</div></details></div>`}
 {const _a=ajHor;ajHor=function(){return _a()+calCard()}}
 {const _r=render;render=function(){_r();if(scr=="app")try{calOverlay()}catch(e){}}}
