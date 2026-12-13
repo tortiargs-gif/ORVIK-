@@ -285,8 +285,6 @@ html[data-th="claro"] #todl,body.claro #todl{opacity:.6}
 #todl.tod-m .tdsun{top:calc(env(safe-area-inset-top,0px) + 66px)}
 #todl.tod-d .tdsun{top:calc(env(safe-area-inset-top,0px) + 58px)}
 #todl.tod-t .tdsun{top:calc(env(safe-area-inset-top,0px) + 60px)}
-#todl.tod-n .tdsun{top:calc(env(safe-area-inset-top,0px) + 74px);right:9%;width:46px;height:46px;background:transparent;box-shadow:none;border-radius:50%;box-shadow:inset -12px 6px 0 1px #f1f5ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.45));transform:rotate(-20deg)}
-#todl.tod-n .tdsun:after{display:none}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -572,7 +570,7 @@ const raw=rawFails(),fails=Math.max(0,raw-(Rr.heal?Math.floor(best/7):0)),lvMax=
 const q={gain,fails,lv,lvMax,lp:gain%Rr.up,up:Rr.up,down:Rr.down,tasks,hard,ultra,notes,mood,perf,hperf,best,streak,gk,proj:S.proj.length,p50:S.proj.filter(p=>p.p>=50).length,pdone:S.proj.filter(p=>p.p>=100).length,days:act.length,fr:Object.keys(S.free).length,inv:S.inv.length-FREE().length,sp:S.spent,pets,mounts:Object.keys(S.mounts).length,rare:Object.keys(S.pets).filter(k=>k.startsWith("q|")).length,bosses:Object.keys(S.boss).length,R:Rr};
 q.base=ACH.filter(a=>a.i!="trophy"&&a.v(q)>=a.t).length;
 q.unl=ACH.filter(a=>a.v(q)>=a.t);q.ach=q.unl.length;q.achC=q.unl.reduce((a,x)=>a+x.c,0);
-q.xp=Math.max(0,gain-fails);q.coins=Math.max(0,Math.floor((cop+(lv-1)*3+q.achC)*Rr.cop)+S.bonusC-S.spent);q.ultra=ultra;q.gk=gk;q.av=Math.min(2,Math.max(0,Math.floor(ultra/10)+Math.floor(gk/2)+Math.floor(q.ach/10)-q.fr));return QC=q}
+q.xp=Math.max(0,gain-fails);q.coins=Math.max(0,Math.floor((cop+(lv-1)*(window.LVC||3)+q.achC)*Rr.cop)+S.bonusC-S.spent);q.ultra=ultra;q.gk=gk;q.av=Math.min(2,Math.max(0,Math.floor(ultra/10)+Math.floor(gk/2)+Math.floor(q.ach/10)-q.fr));return QC=q}
 function giveRew(a){const x=a.x;if(!x)return;if(x.egg){const e=SPS[Math.floor(Math.random()*SPS.length)][0];S.eggs[e]=(S.eggs[e]||0)+1}if(x.pot){const p=PO[Math.floor(Math.random()*PO.length)][0];S.pots[p]=(S.pots[p]||0)+1}if(x.item&&!S.inv.includes(x.item))S.inv.push(x.item)}
 function checkAch(){if(!S.p.done)return;const q=stats(),ids=q.unl.map(a=>a.n);if(S.seen==null){S.seen=ids;save();return}const nw=q.unl.filter(a=>!S.seen.includes(a.n));if(nw.length){nw.forEach(giveRew);S.seen=ids;S.achN=(S.achN||[]).concat(nw.map(a=>a.n));save();achQ.push(...nw);clearTimeout(achT);achT=setTimeout(achShow,1200)}}
 let achQ=[],achT=0;
@@ -627,7 +625,7 @@ const NAV=[["hoy","home","Hoy"],["plan","clock","Plan"],["juego","game","Juego"]
 /* ===== tareas ===== */
 
 function cyc(k,i){const t=S[k][i],d=D(today()),c=lvDay(d,k,t);d.ov=d.ov||{};d.ov[k+"|"+t]=(c+1)%4;save();render()}
-function tg(k,i){const l=D(today())[k],t=S[k][i],j=l.indexOf(t);if(j<0){l.push(t);if(lvDay(D(today()),k,t)==3)toast("Ultra: +5 Copos")}else l.splice(j,1);save();render()}
+function tg(k,i){const l=D(today())[k],t=S[k][i],j=l.indexOf(t);if(j<0){l.push(t);if(lvDay(D(today()),k,t)==3)toast("Ultra: +2 Copos")}else l.splice(j,1);save();render()}
 const stN=()=>S.ch;
 function L(k){const d=D(today()),a=S[k];
 if(E[k])return a.map((t,i)=>`<div class="c"><input value="${esc(t)}" oninput="S.${k}[${i}]=this.value;save()"><div class="row" style="flex-wrap:wrap"><select onchange="S.lvl.${k}[${i}]=+this.value;save()" style="width:auto;margin:0">${LN.map((n,j)=>`<option value="${j}" ${S.lvl[k][i]==j?"selected":""}>${n}</option>`).join("")}</select><select onchange="S.stt.${k}[${i}]=+this.value;save()" style="width:auto;margin:0">${stN().map((n,j)=>`<option value="${j}" ${S.stt[k][i]==j?"selected":""}>${esc(n)}</option>`).join("")}</select><select onchange="setFq('${k}',${i},this.value)" style="width:auto;margin:0">${FQ.map(f=>`<option value="${f[0]}" ${(S.frq[k][i]||"")==f[0]?"selected":""}>${f[1]}</option>`).join("")}</select><input type="number" min="0" placeholder="Copos" value="${S.cps[k][i]??""}" onchange="S.cps.${k}[${i}]=this.value===''?null:+this.value;save()" style="width:80px;margin:0"><span style="flex:1"></span><button class="b g" onclick="dt('${k}',${i})">Borrar</button></div></div>`).join("")+`<div class="c"><input id="n${k}" placeholder="Nueva tarea"><div class="row"><select id="l${k}" style="width:auto;margin:0">${LN.map((n,j)=>`<option value="${j}">${n}</option>`).join("")}</select><span style="flex:1"></span><button class="b" onclick="addt('${k}')">Añadir</button></div></div>`;
@@ -868,9 +866,9 @@ function nnGo(s){nn=s;render();scrollTo(0,0)}
 function nnMood(i){D(today()).mood=i;nnMd=i;save();nnGo(2)}
 function nnPick(t){nnSel=t;render()}
 function nnFin(){const t=nnSel||($("nmc")?$("nmc").value.trim():"");const g=$("ngd")?$("ngd").value.trim():"";if(g){const d=D(today());d.note+=(d.note?"\n":"")+"Lo bueno de hoy: "+g}if(t)S.tm={d:tmrKey(),t,ok:0};S.nn=today();save();nn=0;toast("Buenas noches. Mañana te espera: "+(t||"tu día libre"),1);render();scrollTo(0,0)}
-function tmDone(){if(!S.tm||S.tm.ok)return;S.tm.ok=1;S.bonusC+=6;save();toast("Reto superado: +6 Copos");render()}
+function tmDone(){if(!S.tm||S.tm.ok)return;S.tm.ok=1;S.bonusC+=3;save();toast("Reto superado: +3 Copos");render()}
 function nnCard(){const h=new Date().getHours(),t=today();let o="";
-if(S.tm&&S.tm.d==t)o+=`<div class="c row" style="${S.tm.ok?"opacity:.6":"border-color:var(--ac)"}"><div style="flex:1"><div class="mu sm">La tarea que elegiste anoche · +6 Copos</div><b>${esc(S.tm.t)}</b></div>${S.tm.ok?`<span class="sm" style="color:var(--ac)">Hecha</span>`:`<button class="b" onclick="tmDone()">Hecha</button>`}</div>`;
+if(S.tm&&S.tm.d==t)o+=`<div class="c row" style="${S.tm.ok?"opacity:.6":"border-color:var(--ac)"}"><div style="flex:1"><div class="mu sm">La tarea que elegiste anoche · +3 Copos</div><b>${esc(S.tm.t)}</b></div>${S.tm.ok?`<span class="sm" style="color:var(--ac)">Hecha</span>`:`<button class="b" onclick="tmDone()">Hecha</button>`}</div>`;
 if(S.nn==t)o+=`<div class="c row"><span style="flex:1"><b>Día cerrado</b><div class="mu sm">${S.tm&&S.tm.d==tmrKey()?"Mañana: "+esc(S.tm.t):"Descansa bien"}</div></span><button class="chip" onclick="nnOpen()">Repetir</button></div>`;
 else if(h>=19||h<4)o+=`<div class="c row"><span style="flex:1"><b>Cierra tu día con Vik</b><div class="mu sm">Qué tal fue, un resumen y una tarea para mañana</div></span><button class="b" onclick="nnOpen()">Cerrar</button></div>`;
 return o}
@@ -943,7 +941,7 @@ const fmt2=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart
 function grStart(i){const r=grAll()[i];if(gr)clearInterval(gr.iv);gr={i,k:0,left:r.s[0][1]*60,iv:setInterval(grTick,1000)};render();scrollTo(0,0)}
 function grTick(){if(!gr)return;gr.left--;if(gr.left<=0)return grNext(1);const e=$("grt");if(e)e.textContent=fmt2(gr.left)}
 function grNext(auto){const r=grAll()[gr.i];gr.k++;if(gr.k>=r.s.length)return grEnd(1);gr.left=r.s[gr.k][1]*60;if(auto)toast("Siguiente: "+r.s[gr.k][0]);render()}
-function grEnd(ok){clearInterval(gr.iv);const r=grAll()[gr.i];if(ok){S.grd=S.grd||{};const k=today()+"|"+r.n;if(!S.grd[k]){S.grd[k]=1;S.bonusC+=4;toast("Rutina completada: +4 Copos",1)}else toast("Rutina completada",1)}gr=null;save();render()}
+function grEnd(ok){clearInterval(gr.iv);const r=grAll()[gr.i];if(ok){S.grd=S.grd||{};const k=today()+"|"+r.n;if(!S.grd[k]){S.grd[k]=1;S.bonusC+=2;toast("Rutina completada: +2 Copos",1)}else toast("Rutina completada",1)}gr=null;save();render()}
 function grAdd(){const n=$("gn").value.trim(),t=$("gl").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[,\-–]\s*(\d+)\s*(?:min)?$/i);return m?[m[1].trim(),Math.max(1,+m[2])]:[l,2]});if(!n||!t.length)return toast("Pon un nombre y al menos un paso");S.gr=S.gr||[];S.gr.push({n,s:t});save();render()}
 function grDel(i){const n=grP().length;if(i<n){S.grh=S.grh||[];S.grh.push(grP()[i].n)}else S.gr.splice(i-n,1);save();render()}
 function grRest(){S.grh=[];save();render()}
@@ -1047,7 +1045,7 @@ const pick1=a=>a[Math.floor(Math.random()*a.length)];
 const dAgo2=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
 function vkS(){const v=S.vk||(S.vk={xp:0,d:"",t:0,ck:"",fd:"",g:"",hs:0,ms:""});if(v.d!=today()){if(v.d&&dAgo2(v.d,today())>=2)v.ms=today();v.d=today();v.t=0}return v}
 const vkLv=()=>Math.floor(vkS().xp/VKL)+1;
-function vkRew(l){if(l%5==0)return{t:"un escudo y 40 Copos",f:()=>{S.sh=(S.sh||0)+1;S.bonusC+=40}};if(l%3==0)return{t:"un huevo de mascota",f:()=>{const g=SPS[Math.floor(Math.random()*SPS.length)][0];S.eggs[g]=(S.eggs[g]||0)+1}};return{t:(10+l*2)+" Copos",f:()=>{S.bonusC+=10+l*2}}}
+function vkRew(l){if(l%5==0)return{t:"un escudo y 20 Copos",f:()=>{S.sh=(S.sh||0)+1;S.bonusC+=20}};if(l%3==0)return{t:"un huevo de mascota",f:()=>{const g=SPS[Math.floor(Math.random()*SPS.length)][0];S.eggs[g]=(S.eggs[g]||0)+1}};return{t:(4+l)+" Copos",f:()=>{S.bonusC+=4+l}}}
 function vkAdd(n){const a=vkLv();vkS().xp+=n;const b=vkLv();for(let l=a+1;l<=b;l++)vkRew(l).f();if(b>a)setTimeout(()=>toast("Amistad con Vik nivel "+b+": "+vkRew(b).t,1),700)}
 function vkCardIn(){const v=vkS(),l=vkLv(),p=v.xp%VKL;return`<div class="row"><b style="flex:1">${ic("paw",16)} Amistad con Vik · nivel ${l}</b><span class="mu sm">mimos ${v.t}/${VKMAX}</span></div>${bar(p/VKL*100)}<div class="mu sm" style="margin-top:6px">${VKL-p} de cariño para el nivel ${l+1} · regalo: ${vkRew(l+1).t}</div><div class="mu sm">Toca a Vik para darle mimos. Completar tu día, leer, la galleta y el minijuego también suman.</div><div class="row" style="margin-top:10px;gap:8px"><button class="b" style="flex:1" onclick="vgOpen()">Jugar: Copos al vuelo</button><button class="b ${v.fd==today()?"g":""}" onclick="vkCookie()" ${v.fd==today()?"disabled":""}>${v.fd==today()?"Ya comió":"Galleta · 5C"}</button></div>`}
 function vkRef(){const c=$("vkc");if(c)c.innerHTML=vkCardIn()}
@@ -1197,7 +1195,7 @@ const SPC=["#b45309","#1d4ed8","#15803d","#b91c1c","#7c3aed","#0f766e","#be185d"
 const spCol=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return SPC[h%SPC.length]};
 const stars=(n,fn)=>`<span class="stars">${[1,2,3,4,5].map(i=>fn?`<button onclick="${fn}(${i})" class="${i<=n?"on":""}">★</button>`:`<i class="${i<=n?"on":""}">★</i>`).join("")}</span>`;
 function rdBook(){const r=rdL(),t=$("rbk").value.trim(),p=+$("rbp").value||0,a=$("rba")?$("rba").value.trim():"";if(!t)return toast("Escribe el título");r.bk=t;r.au=a;r.tot=p;r.pg=0;save();render()}
-function rdFin(){const r=rdL();if(!r.bk)return;const y=today().slice(0,4);r.fin.unshift({t:r.bk,a:r.au||"",d:today(),p:r.tot||0,st:0});r.bk="";r.au="";r.pg=0;r.tot=0;S.bonusC+=10;vkAdd(3);let m="Libro terminado: +10 Copos y +3 de cariño con Vik";const g=r.goal[y];if(g&&!r.gw[y]&&r.fin.filter(b=>(b.d||"").startsWith(y)).length>=g){r.gw[y]=1;S.bonusC+=30;m="Reto de lectura "+y+" cumplido: +30 Copos"}save();toast(m,1);lbS="read";render();setTimeout(()=>lbBook(0,1),60)}
+function rdFin(){const r=rdL();if(!r.bk)return;const y=today().slice(0,4);r.fin.unshift({t:r.bk,a:r.au||"",d:today(),p:r.tot||0,st:0});r.bk="";r.au="";r.pg=0;r.tot=0;S.bonusC+=5;vkAdd(3);let m="Libro terminado: +5 Copos y +3 de cariño con Vik";const g=r.goal[y];if(g&&!r.gw[y]&&r.fin.filter(b=>(b.d||"").startsWith(y)).length>=g){r.gw[y]=1;S.bonusC+=15;m="Reto de lectura "+y+" cumplido: +15 Copos"}save();toast(m,1);lbS="read";render();setTimeout(()=>lbBook(0,1),60)}
 function rdDrop(){const r=rdL();if(!confirm("¿Dejar este libro? Volverá a tu lista de Quiero leer."))return;r.want.unshift({t:r.bk,a:r.au||"",p:r.tot||0});r.bk="";r.au="";r.pg=0;r.tot=0;save();render()}
 function lbWant(){const r=rdL(),t=$("lwt").value.trim();if(!t)return toast("Escribe el título");r.want.push({t,a:$("lwa").value.trim(),p:+$("lwp").value||0});save();toast("Añadido a Quiero leer");render()}
 function lbStart(i){const r=rdL(),b=r.want[i];if(!b)return;if(r.bk)r.want.push({t:r.bk,a:r.au||"",p:r.tot||0});r.want.splice(i,1);r.bk=b.t;r.au=b.a||"";r.tot=b.p||0;r.pg=0;lbS="cur";save();toast("Empiezas "+b.t);render()}
@@ -1208,7 +1206,7 @@ function lbDel(){const r=rdL();if(!confirm("¿Quitar este libro de tu estanterí
 function lbBook(i,nw){lbI=i;const r=rdL(),b=r.fin[i];if(!b)return;const ns=Object.entries(r.n||{}).filter(([k,x])=>x.b==b.t).sort((a,c)=>a[0]<c[0]?1:-1);
 $("mod").innerHTML=`<div class="sh"><div class="row" style="gap:12px;align-items:flex-start"><div class="bkc" style="background:${spCol(b.t)}"><span>${esc(b.t)}</span></div><div style="flex:1"><div class="mu sm">${nw?"¡Terminado!":"Leído"} · ${new Date(b.d+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}</div><b style="font-size:18px;display:block;margin:2px 0">${esc(b.t)}</b>${b.a?`<div class="mu">${esc(b.a)}</div>`:""}${b.p?`<div class="mu sm">${b.p} páginas</div>`:""}</div></div><div class="mu" style="margin:14px 0 4px">${nw?"¿Qué te ha parecido?":"Tu valoración"}</div>${stars(b.st||0,"lbRate")}${ns.length?`<div class="mu sm" style="margin-top:12px">Tus notas de este libro</div>${ns.slice(0,5).map(([k,x])=>`<div class="c" style="margin:6px 0 0;padding:8px 10px">“${esc(x.t)}”</div>`).join("")}`:""}<div class="row" style="gap:8px;margin-top:14px">${nw?"":`<button class="b g" onclick="lbDel()">Quitar</button>`}<button class="b" style="flex:1" onclick="closeM()">${nw?"Guardar":"Cerrar"}</button></div></div>`;$("mod").style.display="flex"}
 function rdReto(){const r=rdL(),y=today().slice(0,4),g=r.goal[y]||0,L=r.fin.filter(b=>(b.d||"").startsWith(y)),n=L.length;
-if(!g||E.rg)return`<div class="c"><b>${ic("target",16)} Reto de lectura ${y}</b><div class="mu sm" style="margin:4px 0 8px">¿Cuántos libros quieres leer este año? Si lo cumples, ganas 30 Copos.</div><div class="chips">${[4,6,12,24,52].map(v=>`<button class="chip ${g==v?"on":""}" onclick="rdGoal(${v})">${v} libros</button>`).join("")}</div><div class="row" style="gap:8px"><input id="rgn" type="number" inputmode="numeric" min="1" placeholder="Otro número" style="margin:0"><button class="b g" onclick="rdGoal($('rgn').value)">Fijar</button></div></div>`;
+if(!g||E.rg)return`<div class="c"><b>${ic("target",16)} Reto de lectura ${y}</b><div class="mu sm" style="margin:4px 0 8px">¿Cuántos libros quieres leer este año? Si lo cumples, ganas 15 Copos.</div><div class="chips">${[4,6,12,24,52].map(v=>`<button class="chip ${g==v?"on":""}" onclick="rdGoal(${v})">${v} libros</button>`).join("")}</div><div class="row" style="gap:8px"><input id="rgn" type="number" inputmode="numeric" min="1" placeholder="Otro número" style="margin:0"><button class="b g" onclick="rdGoal($('rgn').value)">Fijar</button></div></div>`;
 const st=new Date(+y,0,1),en=new Date(+y+1,0,1),f=(new Date(today()+"T12:00:00")-st)/(en-st),ex=g*f,df=Math.round((n-ex)*10)/10,ok=n>=g;
 const msg=ok?"Reto cumplido. Todo lo que leas ahora es extra.":df>=1?`Vas ${Math.floor(df)} libro${Math.floor(df)>1?"s":""} por delante del ritmo.`:df<=-1?`Vas ${Math.ceil(-df)} libro${Math.ceil(-df)>1?"s":""} por detrás. Tú puedes.`:"Vas justo a tu ritmo.";
 return`<div class="c" style="${ok?"border-color:var(--ac)":""}"><div class="row"><b style="flex:1">${ic("target",16)} Reto de lectura ${y}</b><button class="chip" onclick="E.rg=1;render()">Cambiar</button></div><div class="row" style="align-items:flex-end;gap:10px;margin:6px 0"><div style="font-size:34px;font-weight:800;color:var(--ac);line-height:1">${n}<span class="mu" style="font-size:16px;font-weight:600"> / ${g}</span></div><div class="mu sm" style="flex:1;padding-bottom:3px">${msg}</div></div>${bar(Math.min(100,n/g*100))}<div class="rdots">${Array.from({length:Math.min(g,52)},(_,i)=>`<i style="${i<n?"background:"+spCol(L[n-1-i].t):""}"></i>`).join("")}</div></div>`}
@@ -1344,7 +1342,7 @@ if(r<50){const n=8+Math.floor(Math.random()*8);S.bonusC+=n;return[`<div class="c
 if(r<70){const e=SPS[Math.floor(Math.random()*SPS.length)];S.eggs[e[0]]=(S.eggs[e[0]]||0)+1;return[eggSVG(e[0],56),"Huevo de "+e[1].toLowerCase()]}
 if(r<90){const p=PO[1+Math.floor(Math.random()*(PO.length-1))];S.pots[p[0]]=(S.pots[p[0]]||0)+1;return[potSVG(p[0],56),"Poción "+p[1].toLowerCase()]}
 const L=ITL.filter(i=>i.cls=="*"&&i.price>0&&i.p<=20&&!i.ev&&!i.lv&&!S.inv.includes(i.id));
-if(!L.length){S.bonusC+=25;return[`<div class="chn">+25</div>`,"25 Copos"]}
+if(!L.length){S.bonusC+=10;return[`<div class="chn">+10</div>`,"10 Copos"]}
 const it=L[Math.floor(Math.random()*L.length)];S.inv.push(it.id);return[thumb(it),it.name+" (ropa rara)"]}
 function chestOpen(){if(S.chD==today())return;S.chD=today();const[v,t]=chestRoll();save();if(window.sfx)try{sfx("lvl")}catch(e){}
 const w=$("chw");if(w)w.innerHTML=`<div class="cho">${chestSVG(1,96)}</div><div class="chr">${v}</div><b style="display:block;margin-top:4px">${esc(t)}</b><button class="b" style="margin-top:10px" onclick="event.stopPropagation();$('win').classList.remove('on');render()">Genial</button>`}
@@ -1586,12 +1584,12 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="39";let updT=0;
+const ORV_V="40";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
 /* ===== ronda 20: luz del día y cuaderno de frases ===== */
-function todK(){const h=new Date().getHours();return h>=6&&h<11?"m":h>=11&&h<17?"d":h>=17&&h<21?"t":"n"}
+function todK(){const h=new Date().getHours();return h>=6&&h<13?"m":h>=13&&h<18?"d":h>=18&&h<21?"t":"n"}
 function todLayer(){let e=$("todl");if(!e){e=document.createElement("div");e.id="todl";document.body.prepend(e)}const k=tab=="hoy"&&scr=="app"?todK():"";if(e.dataset.k!==k){e.dataset.k=k;e.className=k?"tod-"+k:"";e.innerHTML=k=="n"?Array.from({length:14},(_,i)=>`<i style="left:${(i*37+7)%100}%;top:${(i*23+5)%60}%;animation-delay:${(i%5)*.8}s"></i>`).join(""):""}}
 {const _r=render;render=function(){_r();try{todLayer()}catch(e){}}}
 setInterval(()=>{if(tab=="hoy")todLayer()},60000);
@@ -1643,14 +1641,14 @@ function wrS(){const w=wrMon();let r=S.wr;if(!r||r.w!=w){const prev=r||{},n=WR.l
 function wrCur(){const r=wrS();return WR.find(x=>x.id==r.id)||WR[0]}
 function wrProg(){const r=wrS(),c=wrCur();if(c.auto=="rd")return wrDays().filter(k=>(rdS().d[k]||0)>=rdS().meta).length;if(c.auto=="todo")return wrDays().filter(k=>{const du=dueCnt(k);return du>0&&(S.days[k]||{mi:[]}).mi.length>=du}).length;return r.d.length}
 function wrCard(){const r=wrS(),c=wrCur(),p=Math.min(c.n,wrProg()),left=7-wrDays().length,done=p>=c.n;
-if(!r.ac)return`<div class="c wrc"><div class="mu sm wrl">Reto de la semana</div><b>${esc(c.t)}</b><div class="mu sm" style="margin:4px 0 10px">Si lo cumples antes del domingo: +15 Copos y una medalla.</div><div class="row" style="gap:8px"><button class="b" style="flex:1" onclick="wrAcc()">Acepto el reto</button>${r.sw?"":`<button class="b g" onclick="wrSw()">Otro</button>`}</div></div>`;
+if(!r.ac)return`<div class="c wrc"><div class="mu sm wrl">Reto de la semana</div><b>${esc(c.t)}</b><div class="mu sm" style="margin:4px 0 10px">Si lo cumples antes del domingo: +8 Copos.</div><div class="row" style="gap:8px"><button class="b" style="flex:1" onclick="wrAcc()">Acepto el reto</button>${r.sw?"":`<button class="b g" onclick="wrSw()">Otro</button>`}</div></div>`;
 const dots=Array.from({length:c.n},(_,i)=>`<i class="${i<p?"on":""}"></i>`).join("");
 return`<div class="c wrc ${r.ok?"wdone":""}"><div class="row"><div style="flex:1;min-width:0"><div class="mu sm wrl">Reto de la semana${r.won?" · "+r.won+(r.won==1?" superado":" superados"):""}</div><b>${esc(c.t)}</b></div></div><div class="wrd">${dots}<span class="mu sm">${p}/${c.n}${r.ok?"":left>0?" · quedan "+left+" día"+(left>1?"s":""):" · último día"}</span></div>
 ${r.ok?`<div class="mu sm" style="margin-top:8px">¡Reto superado! El lunes llega otro.</div>`:done?`<button class="b" style="width:100%;margin-top:10px" onclick="wrClaim()">Recoger premio</button>`:c.auto?`<div class="mu sm" style="margin-top:8px">${c.auto=="rd"?"Se cuenta solo cuando llegas a tu meta de lectura.":"Se cuenta solo cuando completas el to-do."}</div>`:r.d.includes(today())?`<div class="mu sm" style="margin-top:8px">Hoy ya está apuntado. ✓</div>`:`<button class="b g" style="width:100%;margin-top:10px" onclick="wrDay()">Hoy lo he cumplido</button>`}</div>`}
 function wrAcc(){wrS().ac=1;save();sfx("on");toast(pick1(["¡Reto aceptado! A por él.","Hecho. Vik confía en ti.","Trato hecho."]));render()}
 function wrSw(){const r=wrS();const i=(WR.findIndex(x=>x.id==r.id)+1+Math.floor(Math.random()*(WR.length-1)))%WR.length;r.id=WR[i].id;r.sw=1;r.d=[];save();render()}
 function wrDay(){const r=wrS();if(!r.d.includes(today()))r.d.push(today());save();sfx("on");const c=wrCur();toast(wrProg()>=c.n?"¡Reto completado! Recoge tu premio.":"Apuntado. "+wrProg()+"/"+c.n);render()}
-function wrClaim(){const r=wrS();if(r.ok||wrProg()<wrCur().n)return;r.ok=1;r.won=(r.won||0)+1;S.bonusC=(S.bonusC||0)+15;try{vkAdd(3)}catch(e){}save();sfx("win");toast("+15 Copos y medalla nº "+r.won+" 🏅",1);render()}
+function wrClaim(){const r=wrS();if(r.ok||wrProg()<wrCur().n)return;r.ok=1;r.won=(r.won||0)+1;S.bonusC=(S.bonusC||0)+8;try{vkAdd(3)}catch(e){}save();sfx("win");toast("+8 Copos · reto nº "+r.won+" superado",1);render()}
 A("trophy","Retador","Supera 4 retos semanales",q=>(S.wr&&S.wr.won)||0,4,10);
 {const _vt=vTodo;vTodo=function(){return _vt()+wrCard()}}
 
@@ -1671,8 +1669,8 @@ NAV.length=0;NAV.push(["hoy","home","Hoy"],["plan","clock","Plan"],["perfil","us
 /* sin mascotas ni jefe */
 petCard=()=>"";gSw=()=>"";
 for(let i=ACH.length-1;i>=0;i--)if(/jefe|mascota|huevo|poci|eclos|clase/i.test(ACH[i].n+" "+ACH[i].d))ACH.splice(i,1);
-chestRoll=function(){const r=Math.random()*100;if(r<75){const n=8+Math.floor(Math.random()*10);S.bonusC+=n;return[`<div class="chn">+${n}</div>`,n+" Copos"]}const L=ITL.filter(i=>i.cls=="*"&&i.price>0&&i.p<=20&&!i.ev&&!i.lv&&!S.inv.includes(i.id));if(!L.length){S.bonusC+=25;return[`<div class="chn">+25</div>`,"25 Copos"]}const it=L[Math.floor(Math.random()*L.length)];S.inv.push(it.id);return[thumb(it),it.name+" (ropa rara)"]};
-{const _vr=vkRew;vkRew=function(l){const r=_vr(l);if(/huevo/.test(r.t))return{t:(15+l*2)+" Copos",f:()=>{S.bonusC+=15+l*2}};return r}}
+chestRoll=function(){const r=Math.random()*100;if(r<75){const n=8+Math.floor(Math.random()*10);S.bonusC+=n;return[`<div class="chn">+${n}</div>`,n+" Copos"]}const L=ITL.filter(i=>i.cls=="*"&&i.price>0&&i.p<=20&&!i.ev&&!i.lv&&!S.inv.includes(i.id));if(!L.length){S.bonusC+=10;return[`<div class="chn">+10</div>`,"10 Copos"]}const it=L[Math.floor(Math.random()*L.length)];S.inv.push(it.id);return[thumb(it),it.name+" (ropa rara)"]};
+{const _vr=vkRew;vkRew=function(l){const r=_vr(l);if(/huevo/.test(r.t))return{t:(5+l)+" Copos",f:()=>{S.bonusC+=5+l}};return r}}
 /* sin clases ni estadísticas: reglas iguales para todos */
 {const NEU={up:15,down:15,cop:1,easy:0,med:0,hard:0,heal:0,fr:0,cheap:1};Object.values(CL).forEach(c=>c.r=Object.assign({},NEU))}
 SV=function(){return[0,0,0,0,0]};
@@ -1708,14 +1706,14 @@ document.addEventListener("visibilitychange",()=>{if(!FC||FC.done)return;if(docu
 
 /* ===== Rutina de mañana ===== */
 let mrS=1,mrTop="";
-function mrCard(){const h=new Date().getHours();if(h<5||h>=13||S.mr==today())return"";return`<div class="c mrc" onclick="mrOpen()"><div class="row" style="gap:12px"><div style="flex:1"><b>Empieza el día con Vik</b><div class="mu sm">3 pasos rápidos · +3 Copos</div></div>${ic("chev",16)}</div></div>`}
+function mrCard(){const h=new Date().getHours();if(h<5||h>=13||S.mr==today())return"";return`<div class="c mrc" onclick="mrOpen()"><div class="row" style="gap:12px"><div style="flex:1"><b>Empieza el día con Vik</b><div class="mu sm">3 pasos rápidos · +1 Copo</div></div>${ic("chev",16)}</div></div>`}
 function mrOpen(s){mrS=s||1;const d=D(today()),dots=`<div class="mrd">${[1,2,3].map(i=>`<i class="${i<=mrS?"on":""}"></i>`).join("")}</div>`;let b="";
 if(mrS==1)b=`<b class="mrq">¿Qué tal te has levantado?</b><div class="mood" style="margin:12px 0">${[0,1,2,3,4].map(i=>`<button class="${d.mood==i?"on":""}" onclick="D(today()).mood=${i};save();mrOpen(2)">${face(i)}</button>`).join("")}</div>`;
 if(mrS==2){const L=S.mi.filter((t,i)=>shown("mi",i,today())&&!d.mi.includes(t));b=`<b class="mrq">${d.mood>=0&&d.mood<=1?"Vale, hoy vamos suave.":"¡Bien!"} ¿Qué es lo más importante hoy?</b><div class="mu sm" style="margin:4px 0 10px">Si solo hicieras una cosa, que sea esta.</div>${L.slice(0,6).map(t=>`<button class="it ${mrTop==t?"on":""}" onclick="mrTop=this.dataset.t;mrOpen(2)" data-t="${esc(t)}"><div class="bx">${mrTop==t?ic("check",14):""}</div><span>${esc(t)}</span></button>`).join("")}<input id="mrn" placeholder="${L.length?"O escribe otra…":"Escribe tu tarea…"}" oninput="mrTop=''"><button class="b" style="width:100%" onclick="mrPick()">Siguiente</button>`}
 if(mrS==3){const qt=QT[Math.floor(Math.random()*QT.length)];b=`<b class="mrq">Una frase para arrancar</b><div class="mrqt">“${esc(qt[0])}”<span>${esc(qt[1])}</span></div>${d.top?`<div class="mu sm" style="margin-bottom:10px">Hoy, lo primero: <b>${esc(d.top)}</b></div>`:""}<button class="b" style="width:100%" onclick="mrFin()">¡A por el día!</button>`}
 $("mod").innerHTML=`<div class="sh"><div class="row" style="align-items:flex-end;gap:8px"><div style="width:64px">${ermiDress(mrS==3?"fiesta":"feliz",64)}</div>${dots}</div>${b}${mrS>1?`<button class="b g" style="width:100%;margin-top:6px" onclick="mrOpen(${mrS-1})">Atrás</button>`:`<button class="b g" style="width:100%" onclick="closeM()">Luego</button>`}</div>`;$("mod").style.display="flex"}
 function mrPick(){const n=$("mrn"),t=(mrTop||(n?n.value:"")).trim();if(t){if(!S.mi.includes(t)||!shown("mi",S.mi.indexOf(t),today()))todoAdd(t);D(today()).top=t;save()}mrOpen(3)}
-function mrFin(){if(S.mr!=today()){S.mr=today();S.bonusC=(S.bonusC||0)+3}save();closeM();sfx("win");toast(pick1(["¡Buen comienzo! +3 Copos","Día empezado. +3 Copos","Vamos allá. +3 Copos"]));render()}
+function mrFin(){if(S.mr!=today()){S.mr=today();S.bonusC=(S.bonusC||0)+1}save();closeM();sfx("win");toast(pick1(["¡Buen comienzo! +1 Copo","Día empezado. +1 Copo","Vamos allá. +1 Copo"]));render()}
 {const _vt=vTodo;vTodo=function(){const d=D(today()),t=d.top;return(mrCard())+""+_vt()}}
 
 /* ===== ronda 24: racha en pareja, rincón de libros de Vik, hábito del mes; fuera Amigos ===== */
@@ -1774,10 +1772,10 @@ function hmS(){const m=today().slice(0,7);let h=S.hm;if(!h||h.m!=m){if(h&&h.t){S
 function hmCard(){const h=hmS(),m=h.m,[y,mm]=m.split("-").map(Number),N=new Date(y,mm,0).getDate(),td=+today().slice(8),mn=MESES[mm-1].toLowerCase();
 if(!h.t){const sg=[...new Set(S.ha.slice(0,4).concat(HMS))].slice(0,8);return`<div class="c hmc"><div class="mu sm wrl">Hábito del mes</div><b>¿En qué hábito te centras en ${mn}?</b><div class="mu sm" style="margin:4px 0 10px">Solo uno. Lo marcas cada día y ves cómo se llena el mes.</div><div class="chips">${sg.map(t=>`<button class="chip" onclick="hmSet(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:4px"><input id="hmi" placeholder="O escribe el tuyo" style="margin:0"><button class="b" onclick="hmSet($('hmi').value)">Elegir</button></div></div>`}
 const n=Object.keys(h.d).length,goal=Math.min(20,N),cells=Array.from({length:N},(_,i)=>{const d=i+1,on=h.d[d],c=d==td?"td":d>td?"fu":"";return`<button class="hmx ${on?"on":""} ${c}" ${d>td?"disabled":""} onclick="hmTg(${d})">${d}</button>`}).join("");
-return`<div class="c hmc"><div class="row"><div style="flex:1;min-width:0"><div class="mu sm wrl">Hábito de ${mn}</div><b>${esc(h.t)}</b></div><div class="hmn"><b>${n}</b><span>/${N}</span></div></div><div class="hmg">${cells}</div><div class="mu sm" style="margin-top:8px">${h.rw?"¡Premio conseguido! Sigue hasta el final del mes.":n>=goal?"":`Llega a ${goal} días y ganas 30 Copos.`}${h.d[td]?" Hoy ✓":" Toca el "+td+" cuando lo hagas."}</div>${n>=goal&&!h.rw?`<button class="b" style="width:100%;margin-top:8px" onclick="hmClaim()">Recoger 30 Copos</button>`:""}</div>`}
+return`<div class="c hmc"><div class="row"><div style="flex:1;min-width:0"><div class="mu sm wrl">Hábito de ${mn}</div><b>${esc(h.t)}</b></div><div class="hmn"><b>${n}</b><span>/${N}</span></div></div><div class="hmg">${cells}</div><div class="mu sm" style="margin-top:8px">${h.rw?"¡Premio conseguido! Sigue hasta el final del mes.":n>=goal?"":`Llega a ${goal} días y ganas 15 Copos.`}${h.d[td]?" Hoy ✓":" Toca el "+td+" cuando lo hagas."}</div>${n>=goal&&!h.rw?`<button class="b" style="width:100%;margin-top:8px" onclick="hmClaim()">Recoger 15 Copos</button>`:""}</div>`}
 function hmSet(t){t=String(t||"").trim().slice(0,60);if(!t)return toast("Escribe un hábito");const h=hmS();h.t=t;save();sfx("on");toast("Hábito del mes: "+t);render()}
 function hmTg(d){const h=hmS();if(d>+today().slice(8))return;if(h.d[d])delete h.d[d];else{h.d[d]=1;sfx("on")}save();render()}
-function hmClaim(){const h=hmS();if(h.rw)return;h.rw=1;S.bonusC=(S.bonusC||0)+30;S.hmW=(S.hmW||0)+1;save();sfx("win");toast("+30 Copos. ¡Qué constancia!",1);render()}
+function hmClaim(){const h=hmS();if(h.rw)return;h.rw=1;S.bonusC=(S.bonusC||0)+15;S.hmW=(S.hmW||0)+1;save();sfx("win");toast("+15 Copos. ¡Qué constancia!",1);render()}
 A("cal","Constancia","Consigue el premio del hábito del mes",q=>S.hmW||0,1,8);
 {const _mh=mesHtml;mesHtml=function(m){const x=m==today().slice(0,7)&&S.hm&&S.hm.t?{t:S.hm.t,n:Object.keys(S.hm.d||{}).length}:(S.hmH||{})[m];return _mh(m)+(x?`<div class="frb"><div class="mu sm wrl">Hábito del mes</div><b>${esc(x.t)}</b> · ${x.n} días</div>`:"")}}
 {const _vt=vTodo;vTodo=function(){return _vt()}}
@@ -1800,7 +1798,7 @@ const cur=r.bk?`<div class="vbs ghost" title="${esc(r.bk)}" style="height:60px">
 return`<div class="c vkb"><div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><b>Tu estantería</b><div class="mu sm">${n} libro${n==1?"":"s"} terminado${n==1?"":"s"}${r.bk?" · leyendo «"+esc(r.bk)+"»"+(pc?" ("+pc+"%)":""):""}</div><div class="vbq">${esc(msg)}</div></div></div><div class="vbsh">${sp}${cur}${!sp&&!cur?`<div class="mu sm" style="padding:0 6px 6px">Aquí irán tus libros terminados.</div>`:""}</div><div class="vbwood"></div>${sp?`<div class="mu sm" style="margin-top:8px">Toca un libro para ver tus notas y frases.</div>`:""}</div>`};
 {const _hc=hmCard;hmCard=function(){const h=hmS();if(h.t)return _hc();const mn=MESES[+h.m.slice(5)-1].toLowerCase();return`<div class="c hmc"><div class="row" style="gap:10px"><div style="flex:1;min-width:0"><div class="mu sm wrl">Hábito del mes</div><b>Elige uno para ${mn}</b><div class="mu sm">Lo marcas cada día y ves cómo se llena el mes.</div></div><button class="b" onclick="hmPick()">Elegir</button></div></div>`}}
 function hmPick(){const sg=[...new Set(S.ha.slice(0,4).concat(HMS))].slice(0,8),mn=MESES[+hmS().m.slice(5)-1].toLowerCase();
-$("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Hábito de ${mn}</b><div class="mu sm" style="margin:4px 0 12px">Solo uno. Si llegas a 20 días, ganas 30 Copos.</div><div class="chips">${sg.map(t=>`<button class="chip" onclick="hmSet(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:6px"><input id="hmi" placeholder="O escribe el tuyo" style="margin:0"><button class="b" onclick="hmSet($('hmi').value)">Elegir</button></div><button class="b g" style="width:100%;margin-top:8px" onclick="closeM()">Ahora no</button></div>`;$("mod").style.display="flex"}
+$("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Hábito de ${mn}</b><div class="mu sm" style="margin:4px 0 12px">Solo uno. Si llegas a 20 días, ganas 15 Copos.</div><div class="chips">${sg.map(t=>`<button class="chip" onclick="hmSet(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:6px"><input id="hmi" placeholder="O escribe el tuyo" style="margin:0"><button class="b" onclick="hmSet($('hmi').value)">Elegir</button></div><button class="b g" style="width:100%;margin-top:8px" onclick="closeM()">Ahora no</button></div>`;$("mod").style.display="flex"}
 {const _hs=hmSet;hmSet=function(t){if(String(t||"").trim())closeM();return _hs(t)}}
 {const _r=render;render=function(){if(fS=="stats"||fS=="soc")fS="";return _r.apply(this,arguments)}}
 
@@ -1935,7 +1933,7 @@ if(!shown("mi",i,today())){const f=S.frq.mi[i]||"";S.frq.mi[i]=f[0]=="o"?f+","+t
 {const _n=nnCard;nnCard=function(){const tm=S.tm;if(tm&&tm.d==today()){S.tm=null;try{return _n()}finally{S.tm=tm}}return _n()}}
 {const _vt=vTodo;vTodo=function(){tmEnsure();let h=_vt();const d=D(today()),tag=(t,l)=>{const s="<span>"+esc(t)+"</span>",j=h.indexOf(s);if(j>=0)h=h.slice(0,j)+`<span>${esc(t)}<small class="tmb">${l}</small></span>`+h.slice(j+s.length)};
 const tm=S.tm&&S.tm.d==today()?S.tm.t:"";if(tm)tag(tm,"↻ Elegida ayer");if(d.top&&d.top!=tm)tag(d.top,"★ Lo más importante");return h}}
-{const _tg=tg;tg=function(k,i){const t=S[k][i],was=D(today())[k].includes(t);_tg(k,i);if(k=="mi"&&!was&&S.tm&&S.tm.d==today()&&S.tm.t==t&&!S.tm.ok){S.tm.ok=1;S.bonusC+=6;save();toast("Tarea elegida ayer: +6 Copos");render()}}}
+{const _tg=tg;tg=function(k,i){const t=S[k][i],was=D(today())[k].includes(t);_tg(k,i);if(k=="mi"&&!was&&S.tm&&S.tm.d==today()&&S.tm.t==t&&!S.tm.ok){S.tm.ok=1;S.bonusC+=3;save();toast("Tarea elegida ayer: +3 Copos");render()}}}
 /* hábito del mes conectado: leer → registro de lectura; si se llama igual que un hábito o tarea, se marca con ellos */
 function hmLink(h){const t=(h.t||"").toLowerCase().trim();if(/\b(leer|lectura|libro)/.test(t)){const n=+(t.match(/(\d+)\s*min/)||[])[1]||rdS().meta;return{why:"Se marca solo cuando apuntas "+n+" min de lectura.",ok:k=>(rdS().d[k]||0)>=n}}
 const hi=S.ha.findIndex(x=>x.toLowerCase().trim()==t),mi=S.mi.findIndex(x=>x.toLowerCase().trim()==t);if(hi>=0||mi>=0){const n=hi>=0?S.ha[hi]:S.mi[mi];return{why:"Se marca solo cuando marcas «"+n+"».",ok:k=>{const d=S.days[k];return!!d&&(d.ha.includes(n)||d.mi.includes(n))}}}return null}
@@ -1954,6 +1952,13 @@ e.innerHTML=k?`<b class="tdsun"></b>${st}`:""};
 /* ---------- v39: no es "buenos días" hasta que se reinicia el día ---------- */
 function preReset(){const r=(S.set&&S.set.rh)||"00:00",[a,b]=r.split(":").map(Number),rm=(a||0)*60+(b||0),n=new Date(),nm=n.getHours()*60+n.getMinutes();return rm>0&&rm<720&&nm<rm}
 {const _tk=todK;todK=function(){return preReset()?"n":_tk()}}
+
+/* ---------- v40: Copos más difíciles (sin perder los que ya tienes) ---------- */
+const CPOLD=CPV.slice(),ACOLD=ACH.map(a=>a.c),CPNEW=[0,0,1,2],ACNEW=ACOLD.map(c=>Math.max(1,Math.ceil(c/2)));
+const copRules=o=>{CPOLD.forEach((_,i)=>CPV[i]=o?CPOLD[i]:CPNEW[i]);ACH.forEach((a,i)=>a.c=o?ACOLD[i]:ACNEW[i]);window.LVC=o?3:1;QC=null};
+copRules(0);let copBusy=0;
+{const _st=stats;stats=function(){if(QC)return QC;if(!copBusy&&S&&S.p&&S.p.done&&S.cOff==null){copBusy=1;try{copRules(1);const a=_st();const old=a.coins+S.spent;copRules(0);const b=_st();S.cOff=Math.max(0,old-(b.coins+S.spent));QC=null;save()}finally{copBusy=0;copRules(0)}}
+const q=_st();if(!q.__c){q.__c=1;q.coins=Math.max(0,q.coins+(S.cOff||0))}return q}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
