@@ -285,6 +285,25 @@ html[data-th="claro"] #todl,body.claro #todl{opacity:.6}
 #todl.tod-m .tdsun{top:calc(env(safe-area-inset-top,0px) + 66px)}
 #todl.tod-d .tdsun{top:calc(env(safe-area-inset-top,0px) + 58px)}
 #todl.tod-t .tdsun{top:calc(env(safe-area-inset-top,0px) + 60px)}
+/* v41: moneda y detalles */
+.coin{flex:none;filter:drop-shadow(0 0 3px rgba(143,208,255,.55))}
+.pill.coinp{gap:6px;padding:4px 12px 4px 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--c2) 85%,#fff 6%),var(--c2));border:1px solid color-mix(in srgb,#8fd0ff 35%,var(--bd));color:#dff1ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cpr{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+body{background-image:radial-gradient(ellipse 90% 40% at 50% -5%,color-mix(in srgb,var(--ac) 7%,transparent),transparent 70%),radial-gradient(rgba(255,255,255,.028) 1px,transparent 1.2px);background-size:auto,20px 20px;background-attachment:fixed}
+.c{background-image:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 40%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px -16px rgba(0,0,0,.6)}
+.b:not(.g){background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%);text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.it{box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.it.on .bx{animation:bxp .28s ease-out}@keyframes bxp{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+nav,.hb{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+@media (prefers-reduced-motion:reduce){.it.on .bx{animation:none}}
+/* v41b: ideas de Opal/unrespiro/Byka */
+.hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--ac) 45%,transparent) 62%,color-mix(in srgb,var(--ac) 45%,transparent) 92%,transparent 92%);padding:0 2px;border-radius:2px}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+nav{left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:color-mix(in srgb,var(--cd) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 30px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);max-width:460px;margin:0 auto}
+nav button{border-top:0;border-radius:999px;padding:7px 0 6px;transition:color .15s,background .2s}
+nav .on{background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 22%,transparent)}
+.c{border-radius:22px;border-color:rgba(255,255,255,.07)}
+.it{border-radius:18px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -620,7 +639,7 @@ const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%">
 const tabs=(cur,list,fn)=>`<div class="tabs">${list.map(([k,n])=>`<button class="${k==cur?"on":""}" onclick="${fn}('${k}')">${n}</button>`).join("")}</div>`;
 const dChips=()=>`<div class="chips dch">${DN.map((x,i)=>`<button class="chip ${i==rd?"on":""} ${i==tIdx()?"td":""}" onclick="rd=${i};render()">${x}</button>`).join("")}</div>`;
 /* ===== cabecera y navegación ===== */
-function hdr(){const q=stats();return`<div class="hb"><div class="hbi"><span class="wm">ORVIK</span><span style="flex:1"></span><span class="pill">${ic("flake",16)}${q.coins}</span><button class="ib" onclick="zs('mu',S.set.mu?0:1,1)">${ic(S.set.mu?"music":"mute",17)}</button></div></div>`}
+function hdr(){const q=stats();return`<div class="hb"><div class="hbi"><span class="wm">ORVIK</span><span style="flex:1"></span><span class="pill coinp">${coinSVG(20)}${q.coins}</span><button class="ib" onclick="zs('mu',S.set.mu?0:1,1)">${ic(S.set.mu?"music":"mute",17)}</button></div></div>`}
 const NAV=[["hoy","home","Hoy"],["plan","clock","Plan"],["juego","game","Juego"],["perfil","user","Perfil"]];
 /* ===== tareas ===== */
 
@@ -639,7 +658,7 @@ function mic(){const Rc=window.SpeechRecognition||window.webkitSpeechRecognition
 try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d.note?" ":"")+e.results[0][0].transcript;save();render()};r.onerror=e=>{const m={"not-allowed":"Permiso del micrófono denegado. Actívalo en el navegador o usa el micrófono del teclado","service-not-allowed":"El dictado no funciona en esta página. Usa el micrófono del teclado","no-speech":"No te he oído, prueba otra vez","network":"Sin conexión para el dictado"};toast(m[e.error]||"Micrófono no disponible");if(ta)ta.focus()};r.start();toast("Te escucho…")}catch(e){toast("Usa el micrófono de tu teclado");if(ta)ta.focus()}}
 /* ===== HOY ===== */
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
-return`<h1>${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?", "+esc(S.p.name):""}</h1><div class="mu">${DF[tIdx()]}</div>${vikHead()}
+return`<h1>${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?`, <span class="hl">${esc(S.p.name)}</span>`:""}</h1><div class="mu">${DF[tIdx()]}</div>${vikHead()}
 ${nnCard()}
 <div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2></div>${vTodo()}
 `}
@@ -662,7 +681,7 @@ function bossCard(b){const done=b.dmg>=b.hp,cl=S.boss[b.wk];return`<div class="c
 function openAch(i){const a=ACH[i],q=stats(),v=Math.min(a.v(q),a.t),u=a.v(q)>=a.t;$("mod").innerHTML=`<div class="sh"><div class="row"><div class="aic" style="width:46px;height:46px;${u?"background:var(--ac);color:var(--on)":""}">${ic(a.i,24)}</div><div style="flex:1"><b style="font-size:17px">${a.n}</b><div class="mu">${u?"Conseguido":"Pendiente"}</div></div></div><div style="margin-top:12px"><div class="mu">Qué hacer</div>${a.d}</div>${bar(v/a.t*100)}<div class="mu sm" style="margin-top:4px">${v}/${a.t}</div><div style="margin-top:12px"><div class="mu">Recompensa</div>${rewTxt(a)}</div><button class="b g" style="margin-top:14px;width:100%" onclick="closeM()">Cerrar</button></div>`;$("mod").style.display="flex"}
 function vJuego(){const q=stats();let body="";
 if(jS=="jefe"){const bs=[0,-1,-2].map(bossInfo);body=`${bossCard(bs[0])}${bs.slice(1).filter(b=>b.dmg>=b.hp&&!S.boss[b.wk]).map(bossCard).join("")}<div class="c row"><div style="flex:1"><b>Tu daño extra: +${Math.round((q.R.dmg-1)*100)}%</b><div class="mu sm">Sube con Fuerza, tu arma y el conjunto de clase. Cada jefe que derrotas vuelve más fuerte.</div></div><button class="b g" onclick="tab='tienda';tS='clase';tsel='';render()">Mejorar arma</button></div>`}
-if(jS=="log"){const ac=ACH.map((a,i)=>[a,i,a.v(q)>=a.t]).filter(([a,i,u])=>af=="all"||(af=="on"?u:!u));body=`<div class="mu" style="margin-bottom:8px">${q.ach}/${ACH.length} logros. Toca uno para ver qué hacer y su recompensa.</div><div class="chips">${[["all","Todos"],["on","Conseguidos"],["off","Pendientes"]].map(x=>`<button class="chip ${af==x[0]?"on":""}" onclick="af='${x[0]}';render()">${x[1]}</button>`).join("")}</div>${(()=>{const N=S.achN||[];if(N.length)setTimeout(()=>{S.achN=[];save()},0);return ac.sort((x,y)=>(N.includes(y[0].n)?1:0)-(N.includes(x[0].n)?1:0)).map(([a,i,u])=>[a,i,u,N.includes(a.n)])})().map(([a,i,u,nw])=>`<button class="c ach ${u?"on":"off"}" onclick="openAch(${i})"><div class="aic">${ic(a.i,18)}</div><div style="flex:1"><b>${a.n}</b>${nw?` <span class="nwb">Nuevo</span>`:""}<div class="mu sm">${a.d}</div></div><span class="lb ${u?"l3":""}">${a.c}C</span></button>`).join("")}`}
+if(jS=="log"){const ac=ACH.map((a,i)=>[a,i,a.v(q)>=a.t]).filter(([a,i,u])=>af=="all"||(af=="on"?u:!u));body=`<div class="mu" style="margin-bottom:8px">${q.ach}/${ACH.length} logros. Toca uno para ver qué hacer y su recompensa.</div><div class="chips">${[["all","Todos"],["on","Conseguidos"],["off","Pendientes"]].map(x=>`<button class="chip ${af==x[0]?"on":""}" onclick="af='${x[0]}';render()">${x[1]}</button>`).join("")}</div>${(()=>{const N=S.achN||[];if(N.length)setTimeout(()=>{S.achN=[];save()},0);return ac.sort((x,y)=>(N.includes(y[0].n)?1:0)-(N.includes(x[0].n)?1:0)).map(([a,i,u])=>[a,i,u,N.includes(a.n)])})().map(([a,i,u,nw])=>`<button class="c ach ${u?"on":"off"}" onclick="openAch(${i})"><div class="aic">${ic(a.i,18)}</div><div style="flex:1"><b>${a.n}</b>${nw?` <span class="nwb">Nuevo</span>`:""}<div class="mu sm">${a.d}</div></div><span class="lb ${u?"l3":""} cpr">${coinSVG(12)}${a.c}</span></button>`).join("")}`}
 if(jS=="mas")body=vEst();if(jS=="jefe")body+=vEv();
 return`${gSw()}${tabs(jS,[["jefe","Jefe y eventos"],["mas","Mascotas"],["log","Logros"+((S.achN||[]).length?" ("+S.achN.length+")":"")]],"setJ")}${body}`}
 function setJ(k){jS=k;render()}
@@ -694,8 +713,8 @@ function reroll(){const c=R().reroll;if(stats().coins<c)return toast("Te faltan 
 function vTienda(){const q=stats();let grid="",bar2="";
 if(["pelo","ropa","cabeza","fondos"].includes(tS)){let a=ITL.filter(i=>TCAT[tS].includes(i.slot)&&(!i.ev||S.inv.includes(i.id)));
 a.sort((x,y)=>(S.inv.includes(y.id)?1:0)-(S.inv.includes(x.id)?1:0)||x.price-y.price);
-grid=`<div class="grid">${a.map(i=>{const own=S.inv.includes(i.id),st=1;return`<button class="tl ${tsel==i.id?"sel":""} ${!own&&!st?"no":""}" style="border-color:${tsel==i.id?"var(--ac)":own?"var(--bd)":"var(--bd)"}" onclick="pick('${i.id}')">${thumb(i)}<b>${i.name}</b><span class="mu sm">${own?"Tuyo":i.price+"C"}</span></button>`}).join("")||'<div class="mu">Hoy no hay nada de esto. Vuelve mañana o renueva la tienda.</div>'}</div>`;
-const it=ITEM[tsel];if(it&&TCAT[tS].includes(it.slot)){const own=S.inv.includes(it.id),st=1;bar2=`<div class="row" style="margin-top:6px"><div style="flex:1"><b>${it.name}</b><div class="mu sm">${btx(it)}</div></div>${own?(S.eq[it.slot]==it.id?`<button class="b g" disabled>Puesto</button>`:`<button class="b" onclick="eq('${it.id}')">Poner</button>`):st?`<button class="b ${q.coins<it.price?"g":""}" onclick="by('${it.id}')">Comprar ${it.price}C</button>`:`<button class="b g" disabled>Sin stock hoy</button>`}</div>`}}
+grid=`<div class="grid">${a.map(i=>{const own=S.inv.includes(i.id),st=1;return`<button class="tl ${tsel==i.id?"sel":""} ${!own&&!st?"no":""}" style="border-color:${tsel==i.id?"var(--ac)":own?"var(--bd)":"var(--bd)"}" onclick="pick('${i.id}')">${thumb(i)}<b>${i.name}</b><span class="mu sm">${own?"Tuyo":`<span class="cpr">${coinSVG(13)}${i.price}</span>`}</span></button>`}).join("")||'<div class="mu">Hoy no hay nada de esto. Vuelve mañana o renueva la tienda.</div>'}</div>`;
+const it=ITEM[tsel];if(it&&TCAT[tS].includes(it.slot)){const own=S.inv.includes(it.id),st=1;bar2=`<div class="row" style="margin-top:6px"><div style="flex:1"><b>${it.name}</b><div class="mu sm">${btx(it)}</div></div>${own?(S.eq[it.slot]==it.id?`<button class="b g" disabled>Puesto</button>`:`<button class="b" onclick="eq('${it.id}')">Poner</button>`):st?`<button class="b ${q.coins<it.price?"g":""}" onclick="by('${it.id}')">Comprar · ${coinSVG(16)}${it.price}</button>`:`<button class="b g" disabled>Sin stock hoy</button>`}</div>`}}
 if(tS=="mercado"){const [t,id]=(tsel||"").split(":");const stk=(i,p)=>inStock("m"+i,p),eg=SPS.filter(s=>stk(s[0],s[2])||tAll),po=PO.concat(winter()?PW:[]).filter(p=>stk(p[0],p[2])||tAll);
 grid=`<div class="mu sm" style="margin-bottom:6px">Huevos</div><div class="grid">${eg.map(s=>`<button class="tl ${tsel=="egg:"+s[0]?"sel":""}" onclick="pickM('egg:${s[0]}')"><div style="height:56px;display:grid;place-items:center">${eggSVG(s[0],50)}</div><b>${s[1]}</b><span class="mu sm">${fmtP(s[2])} · ${pOpt(12)}C</span></button>`).join("")}</div><div class="mu sm" style="margin:10px 0 6px">Pociones${winter()?" (incluye las de invierno)":""}</div><div class="grid">${po.map(p=>`<button class="tl ${tsel=="pot:"+p[0]?"sel":""}" onclick="pickM('pot:${p[0]}')"><div style="height:56px;display:grid;place-items:center">${potSVG(p[0],50)}</div><b>${p[1]}</b><span class="mu sm">${fmtP(p[2])} · ${pOpt(PW.includes(p)?25:8)}C</span></button>`).join("")}</div>`;
 if(t){const nm=t=="egg"?"Huevo de "+SPS.find(x=>x[0]==id)[1].toLowerCase():t=="pot"?"Poción "+potAll().find(x=>x[0]==id)[1].toLowerCase():"Comida",pr=t=="egg"?pOpt(12):t=="pot"?pOpt(PW.find(p=>p[0]==id)?25:8):pOpt(3),ok=t=="food"||tAll||inStock("m"+id,t=="egg"?eggP(id):potP(id));bar2=`<div class="row" style="margin-top:6px"><div style="flex:1"><b>${nm}</b><div class="mu sm">Tienes ${t=="egg"?S.eggs[id]||0:t=="pot"?S.pots[id]||0:S.food}</div></div><button class="b ${q.coins<pr?"g":""}" onclick="buyM('${t}','${id}')">Comprar ${pr}C</button></div>`}}
@@ -1185,7 +1204,7 @@ function vTemp(){const d=new Date(today()+"T12:00:00"),a=evActive(d),nx=evNext()
 return(a.length?a.map(e=>`<div class="row"><h2 style="flex:1">${e.n}</h2><span class="mu sm">quedan ${Math.ceil((evEnd(e,d)-d)/864e5)} días</span></div><div class="grid">${ITL.filter(i=>i.ev==e.id).map(tile).join("")}</div>`).join(""):`<div class="c mu">Ahora no hay ninguna temporada activa.</div>`)+(nx.length?`<h2>Próximas temporadas</h2>${nx.map(x=>`<div class="c row"><div style="flex:1"><b>${x.e.n}</b><div class="mu sm">${ITL.filter(i=>i.ev==x.e.id).map(i=>i.name).join(" · ")}</div></div><span class="mu sm">en ${x.d} días</span></div>`).join("")}`:"")+`<div class="mu sm" style="margin-top:8px">Los objetos de temporada solo se compran mientras dura. Lo que compres es tuyo para siempre.</div>`}
 TCAT.clase=["wp","sd","top","bot","hat"];TCAT.temporada=["hat","top","acc"];
 function gBar(it){if(!it||!TCAT[tS]||!TCAT[tS].includes(it.slot))return"";const q=stats(),own=S.inv.includes(it.id),on=S.eq[it.slot]==it.id,lk=it.lv&&q.lv<it.lv,gone=it.ev&&!evOn(it)&&!own;
-return`<div class="row" style="margin-top:6px"><div style="flex:1"><b>${it.name}</b> <span class="sm" style="color:${RAR[it.r][2]}">${RAR[it.r][0]}</span><div class="mu sm">${btx(it)}${it.lv>1?" · desde nivel "+it.lv:""}</div></div>${own?(on?(["wp","sd"].includes(it.slot)?`<button class="b g" onclick="uneq('${it.slot}')">Quitar</button>`:`<button class="b g" disabled>Puesto</button>`):`<button class="b" onclick="eq('${it.id}')">Poner</button>`):lk?`<button class="b g" disabled>Nivel ${it.lv}</button>`:gone?`<button class="b g" disabled>Fuera de temporada</button>`:`<button class="b ${q.coins<it.price?"g":""}" onclick="by('${it.id}')">Comprar ${it.price}C</button>`}</div>`}
+return`<div class="row" style="margin-top:6px"><div style="flex:1"><b>${it.name}</b> <span class="sm" style="color:${RAR[it.r][2]}">${RAR[it.r][0]}</span><div class="mu sm">${btx(it)}${it.lv>1?" · desde nivel "+it.lv:""}</div></div>${own?(on?(["wp","sd"].includes(it.slot)?`<button class="b g" onclick="uneq('${it.slot}')">Quitar</button>`:`<button class="b g" disabled>Puesto</button>`):`<button class="b" onclick="eq('${it.id}')">Poner</button>`):lk?`<button class="b g" disabled>Nivel ${it.lv}</button>`:gone?`<button class="b g" disabled>Fuera de temporada</button>`:`<button class="b ${q.coins<it.price?"g":""}" onclick="by('${it.id}')">Comprar · ${coinSVG(16)}${it.price}</button>`}</div>`}
 
 /* ===== Biblioteca de lectura: leyendo, quiero leer, leídos, reto anual y mapa del año ===== */
 let lbS="cur",lcv="m",lyr=0;
@@ -1584,7 +1603,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="40";let updT=0;
+const ORV_V="41";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -1677,7 +1696,7 @@ SV=function(){return[0,0,0,0,0]};
 try{Object.keys(CR).forEach(k=>CR[k]="")}catch(e){}
 {const _nx=nx;nx=function(d){if(!O.cls)O.cls="guerrero";_nx(d);if(TS==4){TS=Math.max(0,Math.min(TQ-1,TS+(d||1)));render()}}}
 function vLogros(){const q=stats(),ac=ACH.map((a,i)=>[a,i,a.v(q)>=a.t]).filter(([a,i,u])=>af=="all"||(af=="on"?u:!u)),N=S.achN||[];if(N.length)setTimeout(()=>{S.achN=[];save()},0);
-return`<div class="mu" style="margin-bottom:8px">${ac.filter(x=>x[2]).length}/${ACH.length} logros. Toca uno para ver qué hacer y su recompensa.</div><div class="chips seg">${[["all","Todos"],["on","Conseguidos"],["off","Pendientes"]].map(x=>`<button class="chip ${af==x[0]?"on":""}" onclick="af='${x[0]}';render()">${x[1]}</button>`).join("")}</div>${ac.sort((x,y)=>(N.includes(y[0].n)?1:0)-(N.includes(x[0].n)?1:0)).map(([a,i,u])=>`<button class="c ach ${u?"on":"off"}" onclick="openAch(${i})"><div class="aic">${ic(a.i,18)}</div><div style="flex:1"><b>${a.n}</b>${N.includes(a.n)?` <span class="nwb">Nuevo</span>`:""}<div class="mu sm">${a.d}</div></div><span class="lb ${u?"l3":""}">${a.c}C</span></button>`).join("")}`}
+return`<div class="mu" style="margin-bottom:8px">${ac.filter(x=>x[2]).length}/${ACH.length} logros. Toca uno para ver qué hacer y su recompensa.</div><div class="chips seg">${[["all","Todos"],["on","Conseguidos"],["off","Pendientes"]].map(x=>`<button class="chip ${af==x[0]?"on":""}" onclick="af='${x[0]}';render()">${x[1]}</button>`).join("")}</div>${ac.sort((x,y)=>(N.includes(y[0].n)?1:0)-(N.includes(x[0].n)?1:0)).map(([a,i,u])=>`<button class="c ach ${u?"on":"off"}" onclick="openAch(${i})"><div class="aic">${ic(a.i,18)}</div><div style="flex:1"><b>${a.n}</b>${N.includes(a.n)?` <span class="nwb">Nuevo</span>`:""}<div class="mu sm">${a.d}</div></div><span class="lb ${u?"l3":""} cpr">${coinSVG(12)}${a.c}</span></button>`).join("")}`}
 {const _vp=vPerfil;vPerfil=function(){if(fS=="tienda"||fS=="logros"){if(fS=="tienda"&&["clase","odds"].includes(tS))tS="ropa";return`<div class="row" style="margin-bottom:6px"><button class="ib" onclick="fS='';render()">${ic("back",18)}</button><h1 style="margin:0">${fS=="tienda"?"Tienda":"Logros"}</h1></div>${fS=="tienda"?vTienda():vLogros()}`}
 let h=_vp();if(fS)return h;const q=stats();
 h=h.replace(/<button class="it" onclick="fS='stats';render\(\)">[\s\S]*?<\/button>/,`<button class="it" onclick="fS='tienda';render()"><div style="flex:1"><b>Tienda</b><div class="mu sm">Ropa, peinados y fondos para tu personaje · ${q.coins} Copos</div></div>${ic("chev",16)}</button><button class="it" onclick="fS='logros';render()"><div style="flex:1"><b>Logros</b><div class="mu sm">${ACH.filter(a=>a.v(q)>=a.t).length} de ${ACH.length} conseguidos</div></div>${ic("chev",16)}</button>`);
@@ -1959,6 +1978,12 @@ const copRules=o=>{CPOLD.forEach((_,i)=>CPV[i]=o?CPOLD[i]:CPNEW[i]);ACH.forEach(
 copRules(0);let copBusy=0;
 {const _st=stats;stats=function(){if(QC)return QC;if(!copBusy&&S&&S.p&&S.p.done&&S.cOff==null){copBusy=1;try{copRules(1);const a=_st();const old=a.coins+S.spent;copRules(0);const b=_st();S.cOff=Math.max(0,old-(b.coins+S.spent));QC=null;save()}finally{copBusy=0;copRules(0)}}
 const q=_st();if(!q.__c){q.__c=1;q.coins=Math.max(0,q.coins+(S.cOff||0))}return q}}
+
+/* ---------- v41: Copo de nieve realista ---------- */
+function coinSVG(z){z=z||18;
+const arm=`M16 16V2.6M16 6.2l-2.6-2.4M16 6.2l2.6-2.4M16 9.4l-3.6-3.3M16 9.4l3.6-3.3M16 12.4l-2.3-2.1M16 12.4l2.3-2.1`;
+const g=w=>[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a} 16 16)" d="${arm}" stroke-width="${w}"/>`).join("");
+return`<svg class="coin" viewBox="0 0 32 32" width="${z}" height="${z}" aria-hidden="true"><defs><radialGradient id="snw" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dff1ff"/><stop offset="1" stop-color="#8fd0ff"/></radialGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2f6fb0" stroke-opacity=".9">${g(2.6)}</g><g stroke="url(#snw)">${g(1.3)}</g></g><path d="M16 12.6l2.95 1.7v3.4L16 19.4l-2.95-1.7v-3.4z" fill="#eaf6ff" stroke="#2f6fb0" stroke-width=".8"/><circle cx="16" cy="16" r="1.1" fill="#8fd0ff"/></svg>`}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
