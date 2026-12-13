@@ -395,6 +395,11 @@ button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{bac
 .calhow{margin-top:12px}.calhow summary{cursor:pointer;color:var(--ac);font-weight:600}.calhow ol{padding-left:20px;margin:10px 0;font-size:13.5px;line-height:1.5}.calhow li{margin-bottom:6px}
 .calhow code{font-family:var(--mono);font-size:12px;background:var(--c2);padding:1px 5px;border-radius:5px}
 :root:is([data-th="claro"],[data-th="gris"]) .calt{color:#2f6fb0}
+.jar{display:flex;gap:14px;align-items:center}.jarv{flex:none;display:grid;place-items:center}
+.jarq{font-size:19px;font-weight:700;line-height:1.35;margin:14px 6px 18px;letter-spacing:-.01em}
+.sgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sgo button{background:var(--c2);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;text-align:left;color:var(--tx);display:flex;flex-direction:column;gap:2px}.sgo button b{font-size:15px}.sgo button span{font-size:12px;color:var(--mu)}.sgo button:active{border-color:var(--ac)}
+.sgb{position:relative;height:22px;border-radius:999px;background:var(--c2);overflow:hidden;margin-top:10px}.sgb i{position:absolute;left:0;top:0;bottom:0;background:var(--ac);border-radius:999px;transition:width .6s}.sgb span{position:relative;display:block;text-align:center;font:700 12px/22px var(--mono,monospace);color:var(--tx);mix-blend-mode:difference}
+:root:is([data-th="claro"],[data-th="gris"]) .jarv svg path[stroke]{stroke:rgba(0,0,0,.35)}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -838,7 +843,7 @@ const sub={stats:["Estadísticas y clase",vStats],metas:["Metas",metas],prog:["P
 if(sub)return`<div class="row" style="margin-bottom:6px"><button class="ib" onclick="fS='';render()">${ic("back",18)}</button><h1 style="margin:0">${sub[0]}</h1></div>${sub[1]()}`;
 const row=(k,n,d)=>`<button class="it" onclick="fS='${k}';render()"><div style="flex:1"><b>${n}</b><div class="mu sm">${d}</div></div>${ic("chev",16)}</button>`;
 return`<div class="c" style="text-align:center;position:relative;z-index:1"><div id="psc">${sceneSVG(160,{tap:1})}</div><h1 style="margin-top:8px">${esc(S.p.name||"Sin nombre")}</h1><div class="mu">${cn.n} · Nivel ${q.lv} · ${q.xp} XP · ${q.coins} Copos</div><div class="mu sm" style="margin-top:2px">Tu personaje está ${MOODN[charMood()]} · tócalo</div><div class="row" style="justify-content:center;margin-top:10px"><button class="b g" onclick="shareCard()">Compartir tarjeta</button></div>${petCard()}</div>
-${metaCard()}${shareRow()}${row("stats","Estadísticas y clase","Características con efectos reales")}${row("soc","Amigos","Añade amigos con su código y mira su perfil")}${row("prog","Progreso","Calendario, patrones, semana y cartas de Vik")}${row("aj","Ajustes y guardado","Tema, reglas, música, IA, copia, PIN y rehacer el test")}`}
+${metaCard()}${sgCard()}${shareRow()}${row("stats","Estadísticas y clase","Características con efectos reales")}${row("soc","Amigos","Añade amigos con su código y mira su perfil")}${row("prog","Progreso","Calendario, patrones, semana y cartas de Vik")}${row("aj","Ajustes y guardado","Tema, reglas, música, IA, copia, PIN y rehacer el test")}`}
 /* ===== inicio y cargar ===== */
 function tap(){ttl=1;startMusic(1);render()}
 function vTitle(){const ids=idx().sort((a,b)=>b.ts-a.ts),last=ids[0];return`<div class="ttl"><div class="snow"></div><div>${ermi(170)}<div class="wm big">ORVIK</div><div class="mu" style="margin-bottom:24px">Hábitos con aire de juego</div>${ttl?`<div class="mn">${last?`<button class="b" onclick="cont('${last.id}')">Continuar · ${esc(last.name)}</button>`:""}<button class="b ${last?"g":""}" onclick="newGame()">Nueva partida</button><button class="b g" onclick="scr='load';render()">Cargar partida</button></div>`:`<button class="b pulse" onclick="tap()">Toca para empezar</button>`}</div></div>`}
@@ -1694,7 +1699,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="54";let updT=0;
+const ORV_V="55";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2235,6 +2240,32 @@ function calCard(){return`<div class="c" id="calsc"><b>Calendario del iPhone</b>
 {const _r=render;render=function(){_r();if(scr=="app")try{calOverlay()}catch(e){}}}
 let calHashN=0;function calHash(){try{const h=location.hash;if(!h.startsWith("#cal="))return;if(scr!="app"){if(calHashN++<20)setTimeout(calHash,1500);return}history.replaceState(null,"",location.pathname+location.search);calApply(decodeURIComponent(h.slice(5)))}catch(e){}}
 setTimeout(calHash,600);addEventListener("hashchange",calHash);
+
+/* ===== v55: Tarro de lo bueno + Meta de racha ===== */
+function jarItems(){const o=[];(S.good||[]).forEach(g=>o.push(g));Object.keys(S.days).forEach(k=>{const d=S.days[k];String(d.note||"").split("\n").forEach(l=>{const m=l.match(/^Lo bueno de hoy:\s*(.+)/);if(m)o.push({k,t:m[1].trim()})})});
+const seen={};return o.filter(g=>{const id=g.k+"|"+g.t;if(seen[id]||!g.t)return 0;return seen[id]=1}).sort((a,b)=>a.k<b.k?-1:1)}
+function jarSVG(n){const f=Math.min(1,n/30),top=86-f*62,cols=["#facc15","#ff8fab","#8fd0ff","#b9f18f","#ffb86b"];let h="";
+for(let i=0;i<Math.min(n,30);i++){const r=Math.floor(i/5),c=i%5,x=22+c*13+(r%2?6:0),y=80-r*10;if(y<top-4)break;h+=`<path transform="translate(${x} ${y}) scale(.5)" d="M0 4C0-3 9-3 9 4C9 9 0 13 0 13C0 13-9 9-9 4C-9-3 0-3 0 4Z" fill="${cols[(i*3)%5]}"/>`}
+return`<svg width="78" height="96" viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="4" width="40" height="10" rx="3" fill="#c98b52"/><rect x="34" y="12" width="32" height="6" fill="rgba(255,255,255,.25)"/>
+<path d="M30 18h40c0 6 12 8 12 20v46c0 8-6 12-12 12H30c-6 0-12-4-12-12V38c0-12 12-14 12-20z" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>${h}
+<path d="M26 40v36" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg>`}
+function jarCard(){const l=jarItems(),n=l.length,hoy=l.some(g=>g.k==today());
+return`<div class="c jar"><div class="jarv">${jarSVG(n)}</div><div style="flex:1;min-width:0"><b>Tarro de lo bueno</b><div class="mu sm" style="margin:2px 0 10px">${n?`${n} cosa${n==1?"":"s"} buena${n==1?"":"s"} guardada${n==1?"":"s"}. Ábrelo cuando lo necesites.`:"Cada día, guarda una cosa buena. Un día malo, lo abres."}</div>
+<div class="row" style="gap:8px">${hoy?"":`<button class="b" onclick="jarAdd()">+ Algo bueno</button>`}${n?`<button class="b g" onclick="jarOpen()">Abrir</button>`:""}</div></div></div>`}
+function jarAdd(){$("mod").innerHTML=`<div class="sh"><b style="font-size:17px">¿Qué ha sido bueno hoy?</b><div class="mu sm" style="margin:6px 0 10px">Algo pequeño vale: un café, una risa, un mensaje.</div><input id="jart" maxlength="140" placeholder="Hoy…"><div class="row" style="gap:8px;margin-top:10px"><button class="b g" style="flex:1" onclick="closeM()">Cancelar</button><button class="b" style="flex:1" onclick="jarSave()">Al tarro</button></div></div>`;$("mod").style.display="flex";setTimeout(()=>{const e=$("jart");e&&e.focus()},60)}
+function jarSave(){const t=($("jart").value||"").trim();if(!t){toast("Escribe algo, aunque sea pequeño");return}S.good=(S.good||[]).concat([{k:today(),t:t.slice(0,140)}]);save();closeM();render();toast("Genial, al tarro. Ya van "+jarItems().length,1)}
+let jarI=-1;
+function jarOpen(){const l=jarItems();if(!l.length)return;let i;do{i=Math.floor(Math.random()*l.length)}while(l.length>1&&i==jarI);jarI=i;const g=l[i];
+$("mod").innerHTML=`<div class="sh" style="text-align:center"><div style="display:grid;place-items:center">${ermiM("feliz",90)}</div><div class="mu sm" style="margin-top:6px">${new Date(g.k+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</div><div class="jarq">«${esc(g.t)}»</div><div class="row" style="gap:8px"><button class="b g" style="flex:1" onclick="closeM()">Cerrar</button>${l.length>1?`<button class="b" style="flex:1" onclick="jarOpen()">Otra</button>`:""}</div></div>`;$("mod").style.display="flex"}
+{const _v=vDiario;vDiario=function(){return jarCard()+_v()}}
+const SGO=[[3,"Primeros pasos"],[7,"Buen arranque"],[14,"Muy en serio"],[30,"Imparable"]];
+function sgCard(){const q=stats(),g=S.sg;
+if(!g)return`<div class="c sgc"><b>¿Cuántos días seguidos vas a cumplir?</b><div class="mu sm" style="margin:2px 0 10px">Ponte una meta de racha. Vik te la recordará.</div><div class="sgo">${SGO.map(o=>`<button onclick="sgSet(${o[0]})"><b>${o[0]} días</b><span>${o[1]}</span></button>`).join("")}</div></div>`;
+const n=Math.min(q.streak,g),done=q.streak>=g,lab=(SGO.find(o=>o[0]==g)||[0,""])[1];
+return`<div class="c sgc"><div class="row"><b style="flex:1">Meta de racha · ${g} días</b><span class="mu sm">${lab}</span></div><div class="sgb"><i style="width:${n/g*100}%"></i><span>${n} / ${g}</span></div>
+<div class="mu sm" style="margin-top:8px">${done?"¡Lo has conseguido! Elige una meta más grande.":q.streak?`Te quedan ${g-q.streak} día${g-q.streak==1?"":"s"}. Tú puedes.`:"Hoy empieza la cuenta. Cumple algo hoy."}</div>
+${done?`<div class="sgo" style="margin-top:10px">${SGO.filter(o=>o[0]>g).map(o=>`<button onclick="sgSet(${o[0]})"><b>${o[0]} días</b><span>${o[1]}</span></button>`).join("")||`<button onclick="sgSet(0)"><b>Otra vez</b><span>Elegir de nuevo</span></button>`}</div>`:`<button class="tipa" style="margin-top:6px" onclick="sgSet(0)">Cambiar meta</button>`}</div>`}
+function sgSet(n){if(n){S.sg=n;save();render();toast("Meta: "+n+" días seguidos. ¡A por ello!",1)}else{delete S.sg;save();render()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
