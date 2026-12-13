@@ -340,6 +340,20 @@ h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;font-weight:700}
 .msc{align-items:center;gap:10px}.msl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:700}
 .msn{font-size:15px;margin:3px 0 2px}.msn b{font-size:19px;font-weight:800;letter-spacing:-.02em}.msn b+b,.msn b:nth-of-type(2){margin-left:8px}
 .msc .ok{color:#4ade80}
+/* v45 */
+h1.hh{padding-right:56px}
+#todl.tod-n .tdsun{right:5%;top:calc(env(safe-area-inset-top,0px) + 66px);width:46px;height:46px}
+.hde{border-style:dashed;margin-bottom:12px}
+.icb{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;margin-right:12px;color:var(--tx)}
+.tip{margin-top:18px;border-color:color-mix(in srgb,var(--ac) 35%,transparent)}
+.tipl{flex:1;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.tipx{width:28px;height:28px;font-size:18px;line-height:1;color:var(--mu)}
+.tipt{font-size:15px;font-weight:600;line-height:1.35;margin-top:6px}
+.tipa{background:none;border:0;padding:0;margin-top:10px;color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* sin mostaza: tintes neutros, amarillo puro solo en bordes, texto e iconos */
+:root{--a2:rgba(255,255,255,.075)}
+:root[data-th="claro"]{--a2:color-mix(in srgb,var(--ac) 18%,transparent)}
+.yrRow{background:var(--cd);border-color:var(--bd)}.yrRow .ic{color:var(--ac)}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -694,9 +708,9 @@ function mic(){const Rc=window.SpeechRecognition||window.webkitSpeechRecognition
 try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d.note?" ":"")+e.results[0][0].transcript;save();render()};r.onerror=e=>{const m={"not-allowed":"Permiso del micrófono denegado. Actívalo en el navegador o usa el micrófono del teclado","service-not-allowed":"El dictado no funciona en esta página. Usa el micrófono del teclado","no-speech":"No te he oído, prueba otra vez","network":"Sin conexión para el dictado"};toast(m[e.error]||"Micrófono no disponible");if(ta)ta.focus()};r.start();toast("Te escucho…")}catch(e){toast("Usa el micrófono de tu teclado");if(ta)ta.focus()}}
 /* ===== HOY ===== */
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
-return`<h1>${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?`, <span class="hl">${esc(S.p.name)}</span>`:""}</h1><div class="dt">${DF[tIdx()]} · ${fDate()}</div>${hoyStats()}${vikHead()}
+return`<h1 class="hh">${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?`, <span class="hl">${esc(S.p.name)}</span>`:""}</h1><div class="dt">${DF[tIdx()]} · ${fDate()}</div>${hoyStats()}${vikHead()}
 ${nnCard()}
-<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}<h2>Tu mes</h2>${mesNow()}
+<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}<h2>Tu mes</h2>${mesNow()}${tipCard()}
 `}
 
 /* ===== PLAN ===== */
@@ -858,7 +872,7 @@ function setFq(g,i,v){S.frq[g][i]=v;save();render()}
 const MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 let cmo=0;
 function vCal(){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+cmo);const y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,t=today();let c="";for(let i=0;i<off;i++)c+="<i></i>";
-for(let d=1;d<=n;d++){const k=key(new Date(y,m,d,12)),dd=S.days[k],du=dueCnt(k),f=dd&&du?Math.min(1,dd.mi.length/du):0,fut=k>t||(S.p.start&&k<S.p.start);c+=`<div class="cd ${k==t?"tdy":""}" style="${fut?"opacity:.3;":""}background:${f?`color-mix(in srgb,var(--ac) ${Math.round(25+f*75)}%,transparent)`:"var(--c2)"};color:${f>.5?"var(--on)":"var(--tx)"}">${d}</div>`}
+for(let d=1;d<=n;d++){const k=key(new Date(y,m,d,12)),dd=S.days[k],du=dueCnt(k),f=dd&&du?Math.min(1,dd.mi.length/du):0,fut=k>t||(S.p.start&&k<S.p.start);c+=`<div class="cd ${k==t?"tdy":""}" style="${fut?"opacity:.3;":""}background:${f?`linear-gradient(to top,var(--ac) ${Math.round(f*100)}%,var(--c2) ${Math.round(f*100)}%)`:"var(--c2)"};color:${f>.55?"var(--on)":"var(--tx)"}">${d}</div>`}
 return`<div class="c"><div class="row"><button class="ib" onclick="cmo--;render()">‹</button><b style="flex:1;text-align:center">${MESES[m]} ${y}</b><button class="ib" onclick="cmo++;render()">›</button></div><div class="cal">${DN.map(x=>`<span>${x[0]}</span>`).join("")}${c}</div><div class="mu sm">Cuanto más amarillo, mejor fue el día.</div></div>`}
 function vHist(){return vCal()+vHist0()}
 function vPat(){const ks=Object.keys(S.days).filter(k=>cnt(S.days[k])||S.days[k].note);if(ks.length<7)return`<div class="c"><b>Aún no hay suficientes datos</b><div class="mu sm" style="margin-top:6px">Necesito al menos 7 días con tareas para encontrar patrones. Llevas ${ks.length}. Apunta también tu ánimo cada día.</div></div>`;
@@ -1639,7 +1653,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="44";let updT=0;
+const ORV_V="45";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2081,6 +2095,26 @@ const on=bs[i];if(on.offsetLeft<t.scrollLeft||on.offsetLeft+on.offsetWidth>t.scr
 if(tbPend){const t=document.querySelector("#app .tabs");if(t&&!RM){let n=t.nextElementSibling;const from=swFrom;
 while(n){if(n.animate)n.animate([{transform:`translateX(${from!=null?from:tbPend.dir*40}px)`,opacity:from!=null?.35:0},{transform:"none",opacity:1}],{duration:300,easing:"cubic-bezier(.22,.9,.25,1)"});n=n.nextElementSibling}}
 tbPend=null;swFrom=null}}catch(e){tbPend=null}}}
+
+/* ---------- v45: repaso general ---------- */
+/* Lectura: lo de hoy arriba, estantería abajo */
+{const _vl=vLee;vLee=function(){const h=_vl(),j=rjCard(),f=cfCard(),k=vkBooks(),c=j+f+k;return h.startsWith(c)?j+h.slice(c.length)+f+k:h}}
+/* Progreso: solo los últimos 7 días, con "ver todos" */
+let histAll=0;
+{const _h=vHist0;vHist0=function(){const ks=Object.keys(S.days).filter(k=>k!=today()&&(cnt(S.days[k])||S.days[k].note));const h=_h();if(histAll||ks.length<=7)return h;
+const parts=h.split('<div class="c"><div class="row"><b style="flex:1">');return parts[0]+parts.slice(1,8).map(x=>'<div class="c"><div class="row"><b style="flex:1">'+x).join("")+`<button class="b g" style="width:100%" onclick="histAll=1;render()">Ver todos los días (${ks.length})</button>`}}
+/* Horario: día vacío */
+function hdCopyFrom(d){S.sc7[DN[rd]]=cp(S.sc7[d]);save();toast("Copiado de "+DF[DN.indexOf(d)]);render()}
+{const _vd=vDia;vDia=function(L2,isT){const h=_vd(L2,isT);if(hdBlocks().length)return h;const o=DN.filter(d=>d!=DN[rd]&&(S.sc7[d]||[]).some(x=>x[2]));
+return`<div class="c hde"><b>${DF[rd]} sin nada apuntado</b><div class="mu sm" style="margin:4px 0 ${o.length?"10px":"0"}">Toca un hueco del horario para añadir algo${o.length?", o copia otro día:":"."}</div>${o.length?`<div class="chips">${o.map(d=>`<button class="chip" onclick="hdCopyFrom('${d}')">${DF[DN.indexOf(d)].slice(0,3)}</button>`).join("")}</div>`:""}</div>`+h}}
+/* Perfil: iconos en el menú */
+const PFI={"Tienda":"bag","Logros":"trophy","Racha en pareja":"flame","Progreso":"cal","Ajustes y guardado":"gear","Estadísticas y clase":"star","Amigos":"user","Metas":"target"};
+function pfIcons(){if(tab!="perfil"||fS)return;document.querySelectorAll("#app .it").forEach(b=>{if(b.querySelector(".icb"))return;const t=b.querySelector("b");const n=t&&PFI[t.textContent.trim()];if(n)b.insertAdjacentHTML("afterbegin",`<span class="icb">${ic(n,18)}</span>`)})}
+/* Hoy: ¿Sabías que…? */
+const TIPS=[["Desliza con el dedo a los lados para pasar de una pestaña a otra, también dentro de Plan.",""],["En el horario, arrastra el borde de abajo de un bloque para hacerlo más largo.","pS='hor';go('plan')"],["Toca la frase de Vik y te dice otra.",""],["En Lectura puedes poner jazz mientras lees: tú pones el tiempo y Vik la música.","pS='lee';go('plan')"],["Activa la nube en Ajustes y no pierdes nada aunque cambies de móvil.","tab='perfil';fS='aj';render();scrollTo(0,0)"],["El diario se puede dictar: toca Dictar y habla.","pS='hd';go('plan')"],["Puedes pasar tu horario al calendario del móvil desde Ajustes → Mi horario.","tab='perfil';fS='aj';render();scrollTo(0,0)"],["Marca una tarea como Ultra cuando te cueste de verdad: da más copos.",""],["Elige un hábito del mes y mira cómo se llena el calendario.","pS='hd';go('plan')"],["Cada noche, Cierra tu día con Vik: resumen y la tarea más importante de mañana.",""]];
+function tipCard(){if(S.tipD==today())return"";const n=Math.floor(Date.now()/864e5)%TIPS.length,[t,a]=TIPS[n];
+return`<div class="c tip"><div class="row"><span class="tipl">¿Sabías que…?</span><button class="ib tipx" onclick="S.tipD=today();save();render()" aria-label="Cerrar">×</button></div><div class="tipt">${t}</div>${a?`<button class="tipa" onclick="${a}">Llévame ›</button>`:""}</div>`}
+{const _r=render;render=function(){_r();if(scr=="app")try{pfIcons()}catch(e){}}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
