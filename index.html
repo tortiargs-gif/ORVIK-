@@ -380,6 +380,9 @@ h1.hh{padding-right:56px}
 .ajg.open .ajh{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
 .ajb>.b,.ajb>.chip{margin:4px 6px 4px 0}
 :root:is([data-th="claro"],[data-th="gris"]) .chip.on{color:var(--tx);border-color:color-mix(in srgb,var(--ac) 70%,var(--tx))}
+/* to-do más limpio: reloj y × sin borde */
+button.chip[onclick^="fcOpen"],button.chip[onclick^="todoDel"]{border-color:transparent;background:transparent;color:var(--mu);min-width:34px}
+button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{background:var(--c2)}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1679,7 +1682,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="47";let updT=0;
+const ORV_V="48";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
