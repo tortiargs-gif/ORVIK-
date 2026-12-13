@@ -374,6 +374,12 @@ h1.hh{padding-right:56px}
 @keyframes fcp{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 :root:is([data-th="claro"],[data-th="gris"]) #fcpill b{color:var(--tx)}
 .fxmin{display:block;margin:14px auto 0;background:none;border:0;color:var(--mu);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+/* v47: ajustes plegables */
+.ajg{margin-bottom:8px}.ajh{align-items:center;margin:0}.ajg .ajb{display:none;padding:8px 0 6px}.ajg.open .ajb{display:block}
+.ajc{transition:transform .25s;display:grid;color:var(--mu)}.ajg.open .ajc{transform:rotate(90deg)}
+.ajg.open .ajh{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.ajb>.b,.ajb>.chip{margin:4px 6px 4px 0}
+:root:is([data-th="claro"],[data-th="gris"]) .chip.on{color:var(--tx);border-color:color-mix(in srgb,var(--ac) 70%,var(--tx))}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1673,7 +1679,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="46";let updT=0;
+const ORV_V="47";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2131,7 +2137,7 @@ return`<div class="c hde"><b>${DF[rd]} sin nada apuntado</b><div class="mu sm" s
 const PFI={"Tienda":"bag","Logros":"trophy","Racha en pareja":"flame","Progreso":"cal","Ajustes y guardado":"gear","Estadísticas y clase":"star","Amigos":"user","Metas":"target"};
 function pfIcons(){if(tab!="perfil"||fS)return;document.querySelectorAll("#app .it").forEach(b=>{if(b.querySelector(".icb"))return;const t=b.querySelector("b");const n=t&&PFI[t.textContent.trim()];if(n)b.insertAdjacentHTML("afterbegin",`<span class="icb">${ic(n,18)}</span>`)})}
 /* Hoy: ¿Sabías que…? */
-const TIPS=[["Desliza con el dedo a los lados para pasar de una pestaña a otra, también dentro de Plan.",""],["En el horario, arrastra el borde de abajo de un bloque para hacerlo más largo.","pS='hor';go('plan')"],["Toca la frase de Vik y te dice otra.",""],["En Lectura puedes poner jazz mientras lees: tú pones el tiempo y Vik la música.","pS='lee';go('plan')"],["Activa la nube en Ajustes y no pierdes nada aunque cambies de móvil.","tab='perfil';fS='aj';render();scrollTo(0,0)"],["El diario se puede dictar: toca Dictar y habla.","pS='hd';go('plan')"],["Puedes pasar tu horario al calendario del móvil desde Ajustes → Mi horario.","tab='perfil';fS='aj';render();scrollTo(0,0)"],["Marca una tarea como Ultra cuando te cueste de verdad: da más copos.",""],["Elige un hábito del mes y mira cómo se llena el calendario.","pS='hd';go('plan')"],["Cada noche, Cierra tu día con Vik: resumen y la tarea más importante de mañana.",""]];
+const TIPS=[["Desliza con el dedo a los lados para pasar de una pestaña a otra, también dentro de Plan.",""],["En el horario, arrastra el borde de abajo de un bloque para hacerlo más largo.","pS='hor';go('plan')"],["Toca la frase de Vik y te dice otra.",""],["En Lectura puedes poner jazz mientras lees: tú pones el tiempo y Vik la música.","pS='lee';go('plan')"],["Activa la nube en Ajustes y no pierdes nada aunque cambies de móvil.","ajOpen.sav=1;tab='perfil';fS='aj';render();scrollTo(0,0)"],["El diario se puede dictar: toca Dictar y habla.","pS='hd';go('plan')"],["Puedes pasar tu horario al calendario del móvil desde Ajustes → Mi horario.","ajOpen.hor=1;tab='perfil';fS='aj';render();scrollTo(0,0)"],["Marca una tarea como Ultra cuando te cueste de verdad: da más copos.",""],["Elige un hábito del mes y mira cómo se llena el calendario.","pS='hd';go('plan')"],["Cada noche, Cierra tu día con Vik: resumen y la tarea más importante de mañana.",""]];
 function tipCard(){if(S.tipD==today())return"";const n=Math.floor(Date.now()/864e5)%TIPS.length,[t,a]=TIPS[n];
 return`<div class="c tip"><div class="row"><span class="tipl">¿Sabías que…?</span><button class="ib tipx" onclick="S.tipD=today();save();render()" aria-label="Cerrar">×</button></div><div class="tipt">${t}</div>${a?`<button class="tipa" onclick="${a}">Llévame ›</button>`:""}</div>`}
 {const _r=render;render=function(){_r();if(scr=="app")try{pfIcons()}catch(e){}}}
@@ -2145,6 +2151,25 @@ setInterval(fcPill,500);
 function fcMin(){if(!FC)return;FC.min=1;const o=$("fx");if(o)o.className="";render();fcPill()}
 {const _v=fcView;fcView=function(){if(FC&&FC.min&&!FC.done){fcPill();return}if(FC)FC.min=0;_v();const o=$("fx");
 if(FC&&!FC.done&&!FC.sad&&o&&!o.querySelector(".fxmin"))o.querySelector(".fxb").insertAdjacentHTML("beforeend",`<button class="fxmin" onclick="fcMin()">Minimizar · seguir usando Orvik</button>`);fcPill()}}
+
+/* ---------- v47: Ajustes en secciones plegables (idea de unrespiro) ---------- */
+const AJG=[["hor","clock","Mi horario","Hora de levantarte, calendario, archivos",["Mi día","Tu calendario","Mi rutina adjunta","Repartir una rutina"]],
+["asp","sun","Aspecto","Tema, color y cómo te habla Vik",["Personalidad de Vik","Tema"]],
+["dia","cal","El día y las reglas","Hora de reinicio, XP y copos",["Reinicio diario","Reglas del juego"]],
+["mus","music","Música y sonidos","Jazz, lo-fi y efectos",["Música","Sonidos"]],
+["rec","bolt","Recordatorio","Aviso diario en el calendario del móvil",["Recordatorio diario"]],
+["ia","build","Inteligencia artificial","Leer fotos de tu horario",["Inteligencia artificial"]],
+["sav","save","Guardado y PIN","Nube, copia en archivo y PIN",["Guardar en la nube","Copia en archivo","Pon un PIN"]],
+["ses","user","Cuenta","Salir, borrar o rehacer el test",["Salir al inicio","Borrar partida","Rehacer el test"]]];
+const ajOpen={};
+function ajTog(k){ajOpen[k]=!ajOpen[k];const g=document.querySelector(`.ajg[data-k="${k}"]`);if(g){g.classList.toggle("open",ajOpen[k]);if(ajOpen[k]&&!RM){const b=g.querySelector(".ajb");b.animate&&b.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"})}}}
+function ajGroup(){if(tab!="perfil"||fS!="aj")return;const app=$("app");if(app.querySelector(".ajg"))return;const kids=[...app.children].slice(1);let cur=null;const box={};
+const find=t=>{t=(t||"").trim();const g=AJG.find(x=>x[4].some(n=>t.startsWith(n)));return g&&g[0]};
+kids.forEach(e=>{if(e.tagName=="H2"){e.remove();return}const b=e.tagName=="BUTTON"?e:e.querySelector("b");const k=find(b?b.textContent:e.textContent)||find(e.textContent)||cur||"hor";cur=k;(box[k]=box[k]||[]).push(e)});
+AJG.forEach(([k,i,t,s])=>{if(!box[k])return;const g=document.createElement("div");g.className="ajg"+(ajOpen[k]?" open":"");g.dataset.k=k;
+g.innerHTML=`<button class="it ajh" onclick="ajTog('${k}')"><span class="icb">${ic(i,18)}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="mu sm">${s}</div></div><span class="ajc">${ic("chev",16)}</span></button><div class="ajb"></div>`;
+const bd=g.querySelector(".ajb");box[k].forEach(e=>bd.appendChild(e));app.appendChild(g)})}
+{const _r=render;render=function(){_r();if(scr=="app")try{ajGroup()}catch(e){}}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
