@@ -466,6 +466,14 @@ button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{bac
 .hdcal.full{width:auto;left:52px}
 .hdby b{flex-shrink:0}
 .hdcal.thin{flex-direction:row;align-items:center;gap:8px;padding:2px 10px}.hdcal.thin b{font-size:13px;min-width:0}.hdcal.thin span{white-space:nowrap;flex-shrink:0}
+.pnin{position:relative;width:100%;max-width:340px;margin:0 auto;text-align:center}
+.pnb{position:absolute;left:0;top:0}
+.pna{display:grid;place-items:center;margin:4px 0 10px}.pna svg{border-radius:18px}
+.pnh{font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1.15;margin-bottom:6px}
+.pnd{display:flex;justify-content:center;gap:16px;margin:22px 0 26px}.pnd i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mu);transition:background .15s,border-color .15s,transform .15s}.pnd i.on{background:var(--ac);border-color:var(--ac);transform:scale(1.1)}
+#pnw.shk{animation:pnshk .4s}@keyframes pnshk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.pnk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;padding:0 10px}
+.pnk button{height:64px;border-radius:50%;border:0;background:var(--c2);color:var(--tx);font-size:26px;font-weight:700;width:64px;justify-self:center}.pnk button:active{background:var(--ac);color:var(--on)}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -823,7 +831,7 @@ try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
 return`<h1 class="hh">${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?`, <span class="hl">${esc(S.p.name)}</span>`:""}</h1><div class="dt">${DF[tIdx()]} · ${fDate()}</div>${vikHead()}
 ${nnCard()}
-<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}${wkCard()}${calHoy()}<h2>Tu mes</h2>${mesNow()}${tipCard()}
+<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}${wkCard()}${calHoy()}${tipCard()}
 `}
 
 /* ===== PLAN ===== */
@@ -1775,7 +1783,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="66";let updT=0;
+const ORV_V="68";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2407,9 +2415,9 @@ function lvClose(){const w=$("lvup");if(!w)return;w.classList.add("off");setTime
 /* ===== v66: Reflexiona con Vik, diario compacto, calendario legible ===== */
 mrCard=function(){return""};
 nnCard=function(){const h=new Date().getHours(),t=today();let o="";
-if(S.tm&&S.tm.d==t)o+=`<div class="c row" style="${S.tm.ok?"opacity:.6":"border-color:var(--ac)"}"><div style="flex:1"><div class="mu sm">La tarea que elegiste anoche · +3 Copos</div><b>${esc(S.tm.t)}</b></div>${S.tm.ok?`<span class="sm" style="color:var(--ac)">Hecha</span>`:`<button class="b" onclick="tmDone()">Hecha</button>`}</div>`;
+/* la tarea de anoche ya sale en el to-do */
 const morn=h>=5&&h<13&&S.mr!=t,eve=(h>=19||h<4)&&S.nn!=t;
-if(morn||eve||(S.nn!=t&&S.mr!=t))o+=`<button class="c rfx" onclick="${morn?"mrOpen()":"nnOpen()"}"><div class="rfv">${ermiM(morn?"feliz":"normal",64)}</div><div class="rft"><b>Reflexiona con Vik</b><span>${morn?"Tu mañana":"Tu día"}</span><small>${morn?"Cómo te levantas y qué es lo importante · +1 Copo":"Ánimo, lo que has logrado y "+esc(dqText().toLowerCase().replace(/[¿?]/g,""))}</small></div>${ic("chev",18)}</button>`;
+if(morn||eve)o+=`<button class="c rfx" onclick="${morn?"mrOpen()":"nnOpen()"}"><div class="rfv">${ermiM(morn?"feliz":"normal",64)}</div><div class="rft"><b>Reflexiona con Vik</b><span>${morn?"Tu mañana":"Tu día"}</span></div>${ic("chev",18)}</button>`;
 else if(S.nn==t)o+=`<div class="c row rfd"><span style="flex:1"><b>Día cerrado</b><div class="mu sm">${S.tm&&S.tm.d==tmrKey()?"Mañana: "+esc(S.tm.t):"Descansa bien"}</div></span><button class="chip" onclick="nnOpen()">Repetir</button></div>`;
 return o};
 /* el diario se escribe dentro de "Tu día" */
@@ -2430,6 +2438,17 @@ function tHm(t){O.hm=O.hm==t?"":t;render()}
 {const _co=calOverlay;calOverlay=function(){const y=document.querySelector("#app .hdy");const fresh=y&&!y.querySelector(".hdcal");_co();if(!y||!fresh)return;
 const mine=[...y.querySelectorAll(".hdby:not(.hdcal)")].map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]);
 y.querySelectorAll(".hdcal").forEach(e=>{const a=e.offsetTop,b=a+e.offsetHeight;if(!mine.some(([p,q])=>p<b-2&&q>a+2))e.classList.add("full");if(e.offsetHeight<46)e.classList.add("thin")})}}
+
+/* ===== v67: Continuar con PIN propio ===== */
+let pinScr="",pinV="";
+cont=function(id){const i=idx().find(x=>x.id==id);if(i&&i.pin){pinScr=id;pinV="";render()}else loadP(id)};
+function pinKey(k){if(k=="del")pinV=pinV.slice(0,-1);else if(pinV.length<4)pinV+=k;const e=$("pnd");if(e)e.innerHTML=pinDots();if(pinV.length==4){const id=pinScr;setTimeout(()=>{if(loadP(id,pinV)===false){const w=$("pnw");if(w){w.classList.remove("shk");void w.offsetWidth;w.classList.add("shk")}try{navigator.vibrate&&navigator.vibrate([40,40,40])}catch(e){}pinV="";setTimeout(()=>{const e=$("pnd");if(e)e.innerHTML=pinDots();const m=$("pnm");if(m)m.textContent="PIN incorrecto. Prueba otra vez."},250)}else{pinScr="";pinV=""}},120)}}
+const pinDots=()=>[0,1,2,3].map(i=>`<i class="${i<pinV.length?"on":""}"></i>`).join("");
+{const _vt=vTitle;vTitle=function(){if(!pinScr)return _vt();const i=idx().find(x=>x.id==pinScr);if(!i){pinScr="";return _vt()}let lk=null;try{lk=(JSON.parse(localStorage.getItem(K+i.id)).p||{}).look}catch(e){}
+let av="";try{av=lk?sceneSVG(120,{nopet:1,lk}):ermi(110)}catch(e){av=ermi(110)}
+return`<div class="ttl pnv"><div class="snow"></div><div class="pnin"><button class="ib pnb" onclick="pinScr='';render()">${ic("back",18)}</button><div class="pna">${av}</div><div class="pnh">Hola de nuevo,<br><span class="hl">${esc(i.name)}</span></div><div class="mu" id="pnm">Escribe tu PIN para entrar</div>
+<div id="pnw"><div class="pnd" id="pnd">${pinDots()}</div></div><div class="pnk">${[1,2,3,4,5,6,7,8,9,"",0,"del"].map(k=>k===""?"<span></span>":`<button onclick="pinKey('${k}')">${k=="del"?"⌫":k}</button>`).join("")}</div>
+<button class="tipa" style="margin-top:14px" onclick="pinScr='';scr='load';render()">¿Otra partida?</button></div></div>`}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
