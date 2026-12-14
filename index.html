@@ -441,43 +441,42 @@ button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{bac
 .mcleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mu)}.mcleg span{display:flex;align-items:center;gap:5px}.mcleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 #lvup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;opacity:0;transition:opacity .25s}
 #lvup.on{opacity:1}#lvup.off{opacity:0}
-.lvbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#1e5bd6 0,#0d2a6e 45%,#050b1f 100%)}
-.lvrays{position:absolute;left:50%;top:38%;width:1000px;height:1000px;margin:-500px 0 0 -500px;background:repeating-conic-gradient(rgba(255,255,255,.09) 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 60%);mask:radial-gradient(circle,#000 8%,transparent 60%);animation:lvspin 18s linear infinite}
-@keyframes lvspin{to{transform:rotate(360deg)}}
-.lvin{position:relative;width:100%;max-width:400px;padding:0 26px;text-align:center}
-.lvxp{display:flex;align-items:center;gap:10px;margin-bottom:26px;animation:lvpop .3s .1s both}
-.lvxp span{font:900 18px/1 system-ui;color:#fff;-webkit-text-stroke:1.5px #0b1a3a;paint-order:stroke fill;text-shadow:0 3px 0 #0b1a3a;background:#7c3aed;border:3px solid #0b1a3a;border-radius:10px;padding:5px 8px}
-.lvxb{flex:1;height:22px;border:3px solid #0b1a3a;border-radius:8px;background:#0b1a3a;overflow:hidden}
-.lvxb i{display:block;height:100%;width:30%;background:linear-gradient(#c4f06b,#57b520);box-shadow:inset 0 3px 0 rgba(255,255,255,.4);animation:lvfill .55s .25s cubic-bezier(.5,0,.8,1) forwards,lvflash .3s .8s 2}
-@keyframes lvfill{to{width:100%}}@keyframes lvflash{50%{filter:brightness(2)}}
-.lvbw{position:relative;width:190px;height:210px;margin:0 auto;opacity:0;animation:lvdrop .55s .7s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes lvdrop{0%{opacity:0;transform:translateY(-260px) scale(.6)}100%{opacity:1;transform:none}}
-.lvsh{width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
-.lvnum{position:absolute;inset:0;padding-bottom:14px;display:grid;place-items:center;perspective:400px}
-.lvnum span{grid-area:1/1;font:900 92px/1 system-ui;color:#fff;-webkit-text-stroke:5px #0b1a3a;paint-order:stroke fill;text-shadow:0 6px 0 #0b1a3a;backface-visibility:hidden}
-.lvold{animation:lvflipo .25s 1s ease-in forwards}.lvnew{transform:rotateY(-90deg);animation:lvflipi .35s 1.25s cubic-bezier(.3,1.7,.5,1) forwards}
+.lvbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ac) 16%,var(--bg)) 0,var(--bg) 55%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lvbg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:18px 18px}
+.lvin{position:relative;width:100%;max-width:400px;padding:0 24px;text-align:center}
+.lvxp{display:flex;align-items:center;gap:10px;margin-bottom:30px;opacity:0;animation:lvpop .3s .1s forwards}
+.lvxp span{font:800 11px var(--mono,monospace);letter-spacing:.14em;color:var(--mu)}
+.lvxb{flex:1;height:8px;border-radius:999px;background:var(--c2);overflow:hidden}
+.lvxb i{display:block;height:100%;width:30%;background:var(--ac);border-radius:999px;animation:lvfill .55s .25s cubic-bezier(.5,0,.8,1) forwards,lvflash .25s .8s 2}
+@keyframes lvfill{to{width:100%}}@keyframes lvflash{50%{filter:brightness(1.6);box-shadow:0 0 14px var(--ac)}}
+.lvbw{position:relative;width:170px;height:186px;margin:0 auto;opacity:0;animation:lvdrop .55s .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes lvdrop{0%{opacity:0;transform:translateY(-240px) scale(.6) rotate(-8deg)}100%{opacity:1;transform:none}}
+.lvglow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 45%,transparent),transparent 65%);opacity:0;animation:lvglow 1.6s 1.05s ease-out forwards}
+@keyframes lvglow{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:.55;transform:scale(1.1)}}
+.lvsh{position:relative;width:100%;height:100%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.lvnum{position:absolute;inset:0;padding-bottom:8px;display:grid;place-items:center;perspective:400px}
+.lvnum span{grid-area:1/1;font-weight:900;font-size:84px;line-height:1;letter-spacing:-.05em;color:#0b0b0b;backface-visibility:hidden}
+.lvold{animation:lvflipo .22s 1s ease-in forwards}.lvnew{transform:rotateY(-90deg);animation:lvflipi .35s 1.22s cubic-bezier(.3,1.7,.5,1) forwards}
 @keyframes lvflipo{to{transform:rotateY(90deg)}}@keyframes lvflipi{to{transform:rotateY(0)}}
-.lvshine{position:absolute;inset:0;-webkit-mask:linear-gradient(#000,#000);overflow:hidden;clip-path:path("M95 14 173 45v57c0 52-34 87-78 102C51 189 17 154 17 102V45z")}
-.lvshine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-15deg);animation:lvsw .7s 1.55s ease-out forwards}
+.lvshine{position:absolute;inset:0;overflow:hidden;clip-path:polygon(50% 4%,91% 24%,91% 67%,50% 88%,9% 67%,9% 24%)}
+.lvshine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-15deg);animation:lvsw .6s 1.5s ease-out forwards}
 @keyframes lvsw{to{left:130%}}
-.lvst{position:absolute;left:50%;top:45%}.lvst i{position:absolute;width:18px;height:18px;margin:-9px;background:#ffe680;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);opacity:0;animation:lvstar .8s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes lvstar{0%{opacity:1;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3) rotate(180deg)}}
-.lvban{margin:-14px auto 0;position:relative;display:inline-block;background:linear-gradient(#ffd23f,#f59e0b);border:4px solid #0b1a3a;border-radius:12px;padding:8px 22px;box-shadow:0 6px 0 #0b1a3a;opacity:0;animation:lvslam .4s 1.3s cubic-bezier(.3,1.5,.6,1) forwards}
-.lvban::before,.lvban::after{content:"";position:absolute;top:10px;width:26px;height:100%;background:#d97706;border:4px solid #0b1a3a;z-index:-1}.lvban::before{left:-22px;border-right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}.lvban::after{right:-22px;border-left:0;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
-.lvban span{font:900 24px/1 system-ui;color:#fff;letter-spacing:.02em;-webkit-text-stroke:3px #0b1a3a;paint-order:stroke fill;text-shadow:0 3px 0 #0b1a3a;white-space:nowrap}
-@keyframes lvslam{0%{opacity:0;transform:scale(2.6)}100%{opacity:1;transform:none}}
-.lvrw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 22px}
-.lvrc{background:linear-gradient(#2563eb,#1e40af);border:3px solid #0b1a3a;border-radius:16px;box-shadow:0 5px 0 #0b1a3a,inset 0 3px 0 rgba(255,255,255,.2);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;animation:lvcard .45s cubic-bezier(.3,1.6,.5,1) forwards}
-.lvrc:nth-child(1){animation-delay:1.7s}.lvrc:nth-child(2){animation-delay:1.85s}
-@keyframes lvcard{0%{opacity:0;transform:translateY(30px) rotateX(70deg)}100%{opacity:1;transform:none}}
-.lvrc b{font:900 26px/1 system-ui;color:#fff;-webkit-text-stroke:2.5px #0b1a3a;paint-order:stroke fill;text-shadow:0 3px 0 #0b1a3a}.lvrc .lvrn{font-size:34px;color:#ffe680}
-.lvrc small{font:800 12px system-ui;color:#cfe0ff;text-transform:uppercase;letter-spacing:.04em}
-.lvok{width:100%;font:900 22px/1 system-ui;color:#fff;-webkit-text-stroke:2.5px #0b1a3a;paint-order:stroke fill;text-shadow:0 3px 0 #0b1a3a;background:linear-gradient(#ffd23f,#f59e0b);border:4px solid #0b1a3a;border-radius:16px;padding:16px;box-shadow:0 6px 0 #0b1a3a,inset 0 4px 0 rgba(255,255,255,.35);opacity:0;animation:lvpop .35s 2.05s cubic-bezier(.3,1.6,.5,1) forwards}
-.lvok:active{transform:translateY(4px);box-shadow:0 2px 0 #0b1a3a}
-@keyframes lvpop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
-body.lvshk #lvup .lvin{animation:lvshake .35s}
+.lvst{position:absolute;left:50%;top:45%}.lvst i{position:absolute;margin:-10px;opacity:0;animation:lvstar .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes lvstar{0%{opacity:1;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2) rotate(var(--r))}}
+.lvban{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;font:800 12px var(--mono,monospace);letter-spacing:.22em;text-transform:uppercase;color:var(--ac);opacity:0;animation:lvslam .4s 1.3s cubic-bezier(.3,1.5,.6,1) forwards}
+.lvban::before,.lvban::after{content:"";height:2px;width:28px;background:var(--ac);border-radius:2px}
+.lvh{font-weight:800;font-size:40px;letter-spacing:-.04em;line-height:1.05;margin-top:6px;opacity:0;animation:lvslam .45s 1.38s cubic-bezier(.3,1.5,.6,1) forwards}
+@keyframes lvslam{0%{opacity:0;transform:scale(2.2)}100%{opacity:1;transform:none}}
+.lvrw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 20px}
+.lvrc{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;animation:lvcard .45s cubic-bezier(.3,1.5,.5,1) forwards}
+.lvrc:nth-child(1){animation-delay:1.7s}.lvrc:nth-child(2){animation-delay:1.84s}
+@keyframes lvcard{0%{opacity:0;transform:translateY(24px) scale(.9)}100%{opacity:1;transform:none}}
+.lvrc b{font-weight:800;font-size:26px;letter-spacing:-.03em}.lvrc small{font:700 10.5px var(--mono,monospace);color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.lvok{width:100%;padding:15px;font-size:16px;font-weight:800;opacity:0;animation:lvpop .35s 2s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes lvpop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
+#lvup.shk .lvin{animation:lvshake .35s}
 @keyframes lvshake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
-@media (prefers-reduced-motion:reduce){.lvrays{animation:none}.lvst{display:none}}
+@media (prefers-reduced-motion:reduce){.lvst{display:none}}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -1787,7 +1786,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="63";let updT=0;
+const ORV_V="64";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2406,20 +2405,19 @@ L.push(pk({mot:["La semana que viene, a por más. ¡Yo voy contigo!","Nos vemos 
 return{k:a[0].k,e:a[6].k,L,v:2}};
 {const _vc=vCartas;vCartas=function(){try{const c=lastLetter(),o=(S.cartas||{})[c.k];if(o&&!o.v){S.cartas[c.k]=c;save()}}catch(e){}return _vc()}}
 
-/* ===== v63: subir de nivel estilo juego ===== */
-function lvBadge(n){return`<svg viewBox="0 0 200 220" class="lvsh" aria-hidden="true"><defs><linearGradient id="lvg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#c98a0b"/></linearGradient><linearGradient id="lvg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1a4fb8"/></linearGradient></defs>
-<path d="M100 6 186 40v62c0 58-38 96-86 112C52 198 14 160 14 102V40z" fill="#0b1a3a"/><path d="M100 14 178 45v57c0 52-34 87-78 102C56 189 22 154 22 102V45z" fill="url(#lvg1)"/><path d="M100 30 162 55v47c0 43-28 73-62 86-34-13-62-43-62-86V55z" fill="url(#lvg2)"/><path d="M100 30 162 55v20C130 66 70 66 38 75V55z" fill="rgba(255,255,255,.18)"/></svg>`}
+/* ===== v64: subir de nivel, estilo Orvik ===== */
+function lvBadge(){return`<svg viewBox="0 0 200 220" class="lvsh" aria-hidden="true"><path d="M100 8 182 52v96l-82 46-82-46V52z" fill="var(--ac)"/><path d="M100 8 182 52v20L100 28 18 72V52z" fill="rgba(255,255,255,.28)"/><path d="M100 30 162 64v72l-62 35-62-35V64z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/></svg>`}
 function lvUp(a,b){let w=$("lvup");if(w)w.remove();w=document.createElement("div");w.id="lvup";const q=stats(),cop=window.LVC||3;
-let st="";for(let i=0;i<14;i++){const ang=i/14*Math.PI*2,d=120+(i%3)*40;st+=`<i style="--x:${Math.cos(ang)*d}px;--y:${Math.sin(ang)*d}px;animation-delay:${1.05+(i%4)*.03}s"></i>`}
-w.innerHTML=`<div class="lvbg"></div><div class="lvrays"></div><div class="lvin">
+let st="";for(let i=0;i<12;i++){const ang=i/12*Math.PI*2+.2,d=120+(i%3)*45;st+=`<i style="--x:${Math.cos(ang)*d}px;--y:${Math.sin(ang)*d}px;--r:${(i%2?1:-1)*200}deg;animation-delay:${1.05+(i%4)*.04}s">${coinSVG(14+(i%3)*6)}</i>`}
+w.innerHTML=`<div class="lvbg"></div><div class="lvin">
 <div class="lvxp"><span>XP</span><div class="lvxb"><i></i></div></div>
-<div class="lvbw"><div class="lvst">${st}</div>${lvBadge()}<div class="lvnum"><span class="lvold">${a}</span><span class="lvnew">${b}</span></div><div class="lvshine"></div></div>
-<div class="lvban"><span>¡SUBES DE NIVEL!</span></div>
-<div class="lvrw"><div class="lvrc">${coinSVG(34)}<b>+${cop}</b><small>${cop==1?"Copo":"Copos"}</small></div><div class="lvrc"><b class="lvrn">→ ${b+1}</b><small>Nivel ${b+1} en ${q.up-q.lp} XP</small></div></div>
-<button class="lvok">¡GENIAL!</button></div>`;
+<div class="lvbw"><div class="lvst">${st}</div><div class="lvglow"></div>${lvBadge()}<div class="lvnum"><span class="lvold">${a}</span><span class="lvnew">${b}</span></div><div class="lvshine"></div></div>
+<div class="lvban">Subes de nivel</div><div class="lvh">Nivel ${b}</div>
+<div class="lvrw"><div class="lvrc">${coinSVG(26)}<b>+${cop}</b><small>${cop==1?"Copo":"Copos"}</small></div><div class="lvrc"><b>${q.up-q.lp}</b><small>XP para el nivel ${b+1}</small></div></div>
+<button class="b lvok">Seguir</button></div>`;
 document.body.appendChild(w);w.querySelector(".lvok").onclick=e=>{e.stopPropagation();lvClose()};
 requestAnimationFrame(()=>w.classList.add("on"));
-const vib=t=>{try{navigator.vibrate&&navigator.vibrate(t)}catch(e){}};setTimeout(()=>vib(40),750);setTimeout(()=>{vib([20,40,60]);document.body.classList.add("lvshk");setTimeout(()=>document.body.classList.remove("lvshk"),400)},1050)}
+const vib=t=>{try{navigator.vibrate&&navigator.vibrate(t)}catch(e){}};setTimeout(()=>vib(35),750);setTimeout(()=>{vib([20,40,60]);w.classList.add("shk");setTimeout(()=>w.classList.remove("shk"),400)},1050)}
 function lvClose(){const w=$("lvup");if(!w)return;w.classList.add("off");setTimeout(()=>w.remove(),300)}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
