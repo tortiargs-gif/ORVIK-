@@ -1424,10 +1424,11 @@ const read=`${ys.map(yy=>{const L=r.fin.map((b,i)=>[b,i]).filter(([b])=>(b.d||""
 return`<div class="c" style="border-color:var(--ac)"><div class="row" style="gap:12px"><div style="text-align:center;min-width:74px"><div style="font-size:40px;font-weight:800;color:var(--ac);line-height:1">${s.streak}</div><div class="mu sm">${flame(s.streak)} racha</div></div><div style="flex:1"><b>Hoy: ${s.hoy?hm(s.hoy):"sin leer"}</b><div class="mu sm">${s.ok?"Meta cumplida, la racha sigue.":s.streak?"Lee "+(r.meta-s.hoy)+" min más para no perder la racha.":"Llega a "+r.meta+" min para empezar una racha."}</div>${bar(s.hoy/r.meta*100)}</div></div><div class="chips" style="margin-top:10px">${[10,15,20,30].map(m=>`<button class="chip" onclick="rdAdd(${m})">+${m} min</button>`).join("")}<button class="chip" onclick="rdOpen(today())">Otro</button></div></div>
 ${s.ok?"":rjCard()}
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${[[s.best,"mejor racha"],[hm(s.mon),"este mes"],[s.days,"días leyendo"],[hm(s.tot),"en total"]].map(x=>`<div class="c" style="margin:0;padding:8px 4px;text-align:center"><b style="display:block;font-size:15px">${x[0]}</b><span class="mu" style="font-size:11px">${x[1]}</span></div>`).join("")}</div>
+<h2>Biblioteca</h2>${rdReto()}${chp(lbS,[["cur","Leyendo"],["want","Quiero leer · "+r.want.length],["read","Leídos · "+r.fin.length]],"setLb")}${lbS=="want"?want:lbS=="read"?read:cur}
+${vkBooks()}${cfCard()}
 <div class="row" style="margin-top:14px"><h2 style="flex:1;margin:0">Calendario</h2><div class="chips" style="margin:0">${[["m","Mes"],["a","Año"]].map(([k,n])=>`<button class="chip ${lcv==k?"on":""}" onclick="setLcv('${k}')">${n}</button>`).join("")}</div></div>
 ${lcv=="a"?rdYear():rdCal()}
-<h2>Biblioteca</h2>${rdReto()}${chp(lbS,[["cur","Leyendo"],["want","Quiero leer · "+r.want.length],["read","Leídos · "+r.fin.length]],"setLb")}${lbS=="want"?want:lbS=="read"?read:cur}
-${vkBooks()}${cfCard()}`}
+`}
 const vLeeB=vLee;
 A("book","Estantería llena","Ten 10 libros en tu estantería de leídos",q=>rdL().fin.length,10,20);
 A("target","Reto cumplido","Cumple tu reto de lectura anual",q=>Object.keys(rdL().gw).length,1,25,{egg:1});
@@ -1783,7 +1784,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="71";let updT=0;
+const ORV_V="72";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
