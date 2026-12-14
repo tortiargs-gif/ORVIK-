@@ -474,6 +474,7 @@ button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{bac
 #pnw.shk{animation:pnshk .4s}@keyframes pnshk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 .pnk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;padding:0 10px}
 .pnk button{height:64px;border-radius:50%;border:0;background:var(--c2);color:var(--tx);font-size:26px;font-weight:700;width:64px;justify-self:center}.pnk button:active{background:var(--ac);color:var(--on)}
+.lb.hmtg{background:var(--ac);color:#111;font-weight:700;border-color:var(--ac)}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -844,7 +845,7 @@ if(pS=="hor"){body=`<div class="row"><h2 style="flex:1;margin-top:6px">${DF[rd]}
 ${E.sc?L2.map((x,i)=>`<div class="c"><div class="row"><input type="time" value="${x[0]}" oninput="S.sc7['${dy}'][${i}][0]=this.value;save()" style="width:110px;margin:0"><input value="${esc(x[2])}" oninput="S.sc7['${dy}'][${i}][2]=this.value;save()" style="margin:0"><button class="chip" onclick="S.sc7['${dy}'].splice(${i},1);save();render()">Borrar</button></div></div>`).join("")+`<button class="b g" onclick="S.sc7['${dy}'].push(['12:00','','Nuevo bloque']);save();render()">Añadir bloque</button><div class="mu" style="margin:12px 0 6px">Copiar este día a:</div><div class="chips dch">${DN.map((x,i)=>`<button class="chip" ${i==rd?"disabled":""} onclick="cpd('${x}')">${x}</button>`).join("")}</div>`
 :vDia(L2,isT)}`}
 if(pS=="em"){const ta=(k,t)=>`<div class="c"><b>${t}</b><textarea rows="5" placeholder="Escribe aquí…" oninput="S.${k}=this.value;save()" style="margin-top:8px">${esc(S[k])}</textarea></div>`;body=`<div class="c"><b>Entrenamiento del ${DF[rd].toLowerCase()}${isT?" (hoy)":""}</b><textarea rows="6" placeholder="Escribe tu rutina de este día…" oninput="S.rut['${dy}']=this.value;save()" style="margin-top:8px">${esc(S.rut[dy]||"")}</textarea></div>${ta("ov","Progresión")}${ta("sal","Hábitos de salud y rendimiento")}`}
-if(pS=="em")body+="<h2>Rutinas guiadas</h2>"+vGr()+"<h2>Lesiones y notas</h2>"+vLes();if(pS=="lee")body=vLee();if(pS=="hd")body=vHab()+vDiario()+"<h2>Dejar hábitos</h2>"+vBad();
+if(pS=="em")body+="<h2>Rutinas guiadas</h2>"+vGr()+"<h2>Lesiones y notas</h2>"+vLes();if(pS=="lee")body=vLee();if(pS=="hd")body=vHab()+"<h2>Dejar hábitos</h2>"+vBad()+freeCard()+vDiario();
 return`<h1>Plan</h1>${tabs(pS,[["hor","Horario"],["hd","Hábitos y diario"],["lee","Lectura"],["em","Entreno"]],"setP")}${["hor","em"].includes(pS)?dChips():""}${body}`}
 function setP(k){pS=k;render()}if(!["jefe","mas","log"].includes(jS))jS="jefe";if(!["hor","hd","lee","em"].includes(pS))pS="hor";
 /* ===== JUEGO ===== */
@@ -1783,7 +1784,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="68";let updT=0;
+const ORV_V="69";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2004,7 +2005,7 @@ $("mod").innerHTML=`<div class="sh"><b style="font-size:17px">Hábito de ${mn}</
 /* ---------- v26: Hoy limpio (Vik + to-do + reto); Vik dice las frases ---------- */
 {const _vh=vikHead;vikHead=function(){let h=_vh();if(tab!="hoy"||chatR||chatNow())return h;const q=QT[qi%QT.length];
 return h.replace(/<div class="bub" id="vkb"([^>]*)>[^<]*<\/div>/,(m,a)=>`<div class="bub vq" id="vkb"${a} onclick="qi=(qi+1)%QT.length;render()">“${esc(q[0])}”<small>${esc(q[1])} · toca para otra</small></div>`)}}
-{const _hd=vHab;vHab=function(){return _hd()+hmCard()+freeCard()}}
+
 
 /* ---------- v27: horario del día en grande; adjuntos y repartir en Ajustes ---------- */
 const tmM=t=>{const[h,m]=String(t||"0:0").split(":");return(+h||0)*60+(+m||0)},tmS=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
@@ -2363,7 +2364,7 @@ const top=tot?cnt.indexOf(Math.max(...cnt)):-1;
 return`<div class="c mcc"><div class="row"><b style="flex:1">Calendario de ánimo</b><span class="mu sm">${tot?tot+" día"+(tot==1?"":"s"):""}</span></div><div class="mcw">${cols}</div>
 <div class="mcleg">${MDC.map((c,i)=>`<span><i style="background:${c}"></i>${MDN[i]}</span>`).slice().reverse().join("")}</div>
 <div class="mu sm" style="margin-top:8px">${tot?`Lo que más se repite: <b style="color:${MDC[top]}">${MDN[top].toLowerCase()}</b>. Marca tu ánimo al cerrar el día o en el diario.`:"Marca cómo te sientes al cerrar el día o en el diario, y aquí verás tus meses de un vistazo."}</div></div>`}
-{const _vp=vProg;vProg=function(){return moodCal()+_vp()}}
+{const _vp=vProg;vProg=function(){return moodCal()+hmCard()+_vp()}}
 function pfGrid(){if(tab!="perfil"||fS)return;const app=$("app");if(!app||app.querySelector(".pfg"))return;const its=[...app.querySelectorAll("button.it")].filter(b=>/^(shareStreak|fS=)/.test(b.getAttribute("onclick")||""));if(its.length<3)return;
 const g=document.createElement("div");g.className="pfg";its[0].parentNode.insertBefore(g,its[0]);its.forEach(b=>{if(!b.querySelector(".icb")){const v=b.querySelector(":scope>svg:last-child");if(v){const sp=document.createElement("span");sp.className="icb";sp.appendChild(v);b.insertBefore(sp,b.firstChild)}}g.appendChild(b)})}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{pfGrid()}catch(e){}return x}}
@@ -2449,6 +2450,18 @@ let av="";try{av=lk?sceneSVG(120,{nopet:1,lk}):ermi(110)}catch(e){av=ermi(110)}
 return`<div class="ttl pnv"><div class="snow"></div><div class="pnin"><button class="ib pnb" onclick="pinScr='';render()">${ic("back",18)}</button><div class="pna">${av}</div><div class="pnh">Hola de nuevo,<br><span class="hl">${esc(i.name)}</span></div><div class="mu" id="pnm">Escribe tu PIN para entrar</div>
 <div id="pnw"><div class="pnd" id="pnd">${pinDots()}</div></div><div class="pnk">${[1,2,3,4,5,6,7,8,9,"",0,"del"].map(k=>k===""?"<span></span>":`<button onclick="pinKey('${k}')">${k=="del"?"⌫":k}</button>`).join("")}</div>
 <button class="tipa" style="margin-top:14px" onclick="pinScr='';scr='load';render()">¿Otra partida?</button></div></div>`}}
+
+/* ===== v69: hábito del mes dentro de la lista, recuadro en Progreso ===== */
+const hmEq=(a,b)=>String(a||"").toLowerCase().trim()==String(b||"").toLowerCase().trim();
+function hmEnsure(){const h=hmS();if(!h.t||S.ha.some(x=>hmEq(x,h.t)))return;S.ha.push(h.t);S.frq.ha.push("");S.lvl.ha.push(1);S.cps.ha.push(null);S.stt.ha.push(guess(h.t));save()}
+hmLink=function(h){const t=(h.t||"").toLowerCase().trim();if(!t)return null;
+const n=S.ha.find(x=>hmEq(x,t))||S.mi.find(x=>hmEq(x,t)),rd=/\b(leer|lectura|libro)/.test(t),mn=rd?(+(t.match(/(\d+)\s*min/)||[])[1]||rdS().meta):0;
+if(!n&&!rd)return null;
+return{why:rd&&n?"Se marca solo al marcarlo en Hábitos o al apuntar "+mn+" min de lectura.":n?"Se marca solo cuando marcas «"+n+"».":"Se marca solo cuando apuntas "+mn+" min de lectura.",
+ok:k=>{const d=S.days[k];return(!!n&&!!d&&(d.ha.includes(n)||d.mi.includes(n)))||(rd&&(rdS().d[k]||0)>=mn)}}};
+{const _hs=hmSet;hmSet=function(t){const r=_hs(t);hmEnsure();render();return r}}
+{const _lb=lbl;lbl=function(k,i,t){if(k=="ha"){const h=hmS();if(h.t&&hmEq(h.t,t))return`<span class="lb hmtg">★ Hábito del mes</span>`}return _lb(k,i,t)}}
+{const _vh=vHab;vHab=function(){hmEnsure();return _vh()}}
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
