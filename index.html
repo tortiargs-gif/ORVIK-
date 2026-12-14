@@ -1784,7 +1784,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="69";let updT=0;
+const ORV_V="70";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2427,8 +2427,7 @@ function dqBox(){const d=D(today());return`<div class="mu sm" style="margin-top:
 vDiario=function(){const t=new Date(tdate()),ds=[];for(let i=6;i>=0;i--){const x=new Date(t);x.setDate(x.getDate()-i);ds.push(key(x))}
 const cells=ds.map(k=>{const x=S.days[k]||{},m=x.mood>=0?x.mood:-1,has=(x.note||"").trim()||(x.f1||"").trim();return`<button class="dwk ${k==today()?"td":""} ${has?"has":""}" onclick="dayOpen('${k}')"><small>${DF[(new Date(k+"T12:00:00").getDay()+6)%7].slice(0,1)}</small><span style="${m>=0?`color:${MDC[m]}`:""}">${m>=0?face(m):"·"}</span><i></i></button>`}).join("");
 const d=D(today()),done=S.nn==today();
-return`<h2>Tu semana</h2><div class="c"><div class="dwg">${cells}</div><div class="mu sm" style="margin-top:8px">Toca un día para ver lo que escribiste.</div></div>
-<div class="c row"><span style="flex:1"><b>${done?"Ya reflexionaste hoy":"Reflexiona con Vik"}</b><div class="mu sm">${done?"Puedes añadir algo más cuando quieras.":"Por la noche, en Hoy. Ánimo, tu día en una frase y la pregunta del día."}</div></span><button class="b ${done?"g":""}" onclick="nnOpen()">${done?"Abrir":"Ahora"}</button></div>`};
+return`<h2>Tu semana</h2><div class="c"><div class="dwg">${cells}</div><div class="mu sm" style="margin-top:8px">Toca un día para ver lo que escribiste.</div></div>`};
 function dayOpen(k){const x=S.days[k]||{},m=x.mood>=0?x.mood:-1;$("mod").innerHTML=`<div class="sh"><div class="row"><b style="flex:1;font-size:18px">${new Date(k+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</b>${m>=0?`<span style="color:${MDC[m]}">${face(m)}</span>`:""}</div>
 ${(x.f1||"").trim()?`<div style="font-size:18px;font-weight:700;margin:12px 0">«${esc(x.f1)}»</div>`:""}${(x.note||"").trim()?`<div class="mu" style="white-space:pre-wrap;margin:10px 0">${esc(x.note)}</div>`:""}${!(x.f1||"").trim()&&!(x.note||"").trim()?`<div class="mu" style="margin:12px 0">Ese día no escribiste nada.</div>`:""}
 <div class="mu sm">To-do ${x.mi?x.mi.length:0} · Hábitos ${x.ha?x.ha.length:0}</div><button class="b g" style="width:100%;margin-top:12px" onclick="closeM()">Cerrar</button></div>`;$("mod").style.display="flex"}
