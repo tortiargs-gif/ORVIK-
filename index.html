@@ -1784,7 +1784,7 @@ function chatSkip(){const c=chatS();c.off=1;save();render()}
 {const _vl=vLee;vLee=function(){return rjCard()+_vl()}}
 
 /* ===== actualización automática ===== */
-const ORV_V="72";let updT=0;
+const ORV_V="73";let updT=0;
 async function updCheck(){if(location.protocol=="file:"||Date.now()-updT<60000)return;updT=Date.now();try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const ORV_V="(\d+)"/);if(m&&m[1]!=ORV_V){try{save()}catch(e){}toast("Actualizando Orvik…",1);setTimeout(()=>location.replace(location.pathname+"?v="+m[1]),900)}}catch(e){}}
 setTimeout(updCheck,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updCheck()});
 
@@ -2464,6 +2464,30 @@ ok:k=>{const d=S.days[k];return(!!n&&!!d&&(d.ha.includes(n)||d.mi.includes(n)))|
 
 /* v71: Lectura en un orden fijo */
 vLee=function(){return vLeeB()};
+/* ===== ronda 73: sincronizar entre dispositivos sin perder rachas ===== */
+let cReady="";
+const cU=(x,y)=>{const m=new Map();[].concat(x||[],y||[]).forEach(v=>m.set(JSON.stringify(v),v));return[...m.values()]};
+const cEmpty=v=>v==null||v===""||v===-1||v===0||(Array.isArray(v)&&!v.length);
+function cMergeS(a,b){const nw=(b._mt||0)>(a._mt||0)?b:a,ol=nw===a?b:a,o=JSON.parse(JSON.stringify(nw));
+const od=ol.days||{},nd=nw.days||{};o.days=Object.assign({},JSON.parse(JSON.stringify(od)),o.days||{});
+for(const k in nd){const y=od[k];if(!y)continue;const x=o.days[k];for(const f in y){if(Array.isArray(y[f])&&Array.isArray(x[f]))x[f]=cU(x[f],y[f]);else if(cEmpty(x[f])&&!cEmpty(y[f]))x[f]=y[f]}}
+if(ol.rd){o.rd=o.rd||{};const A=o.rd.d||{},B=ol.rd.d||{};o.rd.d=Object.assign({},B,A);for(const k in B)o.rd.d[k]=Math.max(A[k]||0,B[k]||0);
+o.rd.n=Object.assign({},ol.rd.n||{},o.rd.n||{});o.rd.fin=cU(o.rd.fin,ol.rd.fin)}
+o._mt=Math.max(a._mt||0,b._mt||0);return o}
+async function cSync(){if(scr!="app"||!S.id||!cCred()||!cCfg()||!cCanCrypto())return;cChkT=Date.now();const id=S.id,cr=cCred();
+try{const d=await cRpc("orvik_get",{p_code:cr.c});if(S.id!=id)return;
+if(d&&typeof d=="string"){const[,iv,ct]=d.split("."),k=await crypto.subtle.importKey("raw",cUb64(cr.k),"AES-GCM",false,["decrypt"]),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:cUb64(iv)},k,cUb64(ct)),o=JSON.parse(new TextDecoder().decode(pt)),r=norm(JSON.parse(await dec(o.c)));
+if(S.id!=id)return;const before=JSON.stringify(S),m=norm(cMergeS(S,r));m.id=id;m.pin=S.pin||m.pin;
+if(JSON.stringify(m)!=before){S=m;try{localStorage.setItem(K+S.id,JSON.stringify(S))}catch(e){}updIdx();QC=null;if($("mod").style.display!="flex")render()}
+cReady=id;r.id=id;r.pin=m.pin;if(JSON.stringify(m)!=JSON.stringify(r))await cloudNow()}
+else{cReady=id;await cloudNow()}}catch(e){}}
+cloudCheck=cSync;
+{const _cs=cloudSoon;cloudSoon=function(){if(cReady!=S.id){setTimeout(cSync,300);return}_cs()}}
+{const _cn=cloudNow;cloudNow=async function(){if(cReady!=S.id)return;return _cn()}}
+{const _lp=loadP;loadP=function(id,pin){const r=_lp(id,pin);if(r){cReady="";setTimeout(cSync,300)}return r}}
+{const _cl=cloudLoad;cloudLoad=async function(){await _cl();if(scr=="app"&&S.id&&cCred())cReady=S.id}}
+setInterval(()=>{if(document.visibilityState=="visible"&&scr=="app")cSync()},120000);
+
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
 </script></body></html>
