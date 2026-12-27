@@ -271,7 +271,7 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 #todl{height:380px;overflow:hidden}
 #todl.tod-m{background:linear-gradient(180deg,rgba(255,170,120,.38),rgba(255,200,150,.18) 45%,transparent)}
 #todl.tod-d{background:linear-gradient(180deg,rgba(90,170,255,.34),rgba(140,200,255,.12) 50%,transparent)}
-#todl.tod-t{background:linear-gradient(180deg,rgba(63,134,196,.32),rgba(255,110,60,.30) 40%,rgba(255,150,80,.10) 70%,transparent)}
+#todl.tod-t{background:linear-gradient(180deg,rgba(160,70,170,.36),rgba(255,110,60,.30) 40%,rgba(255,150,80,.10) 70%,transparent)}
 #todl.tod-n{background:linear-gradient(180deg,rgba(30,40,120,.55),rgba(40,50,140,.20) 60%,transparent)}
 #todl .tdsun{position:absolute;border-radius:50%;transition:all 1.5s}
 #todl.tod-m .tdsun{right:16%;top:46px;width:96px;height:96px;background:radial-gradient(circle,#ffd9a0 0 40%,rgba(255,190,120,.5) 55%,transparent 70%)}
@@ -476,8 +476,8 @@ button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{bac
 .pnk button{height:64px;border-radius:50%;border:0;background:var(--c2);color:var(--tx);font-size:26px;font-weight:700;width:64px;justify-self:center}.pnk button:active{background:var(--ac);color:var(--on)}
 .lb.hmtg{background:var(--ac);color:#111;font-weight:700;border-color:var(--ac)}
 /* ===== v74: estilo planner ===== */
-:root{--hf:'Cormorant Garamond',Georgia,serif;--g1:#8fd0ff;--g2:#3f86c4;--bg:#1d3b52;--cd:rgba(255,255,255,.12);--c2:rgba(255,255,255,.1);--tx:#f5f8fc;--mu:rgba(245,248,252,.68);--fa:rgba(245,248,252,.28);--bd:rgba(255,255,255,.22);--gl:rgba(255,255,255,.1);--gl2:rgba(255,255,255,.18);--hi:rgba(255,255,255,.28)}
-:root[data-th=claro],:root[data-th=gris]{--bg:#cfe6f7;--cd:rgba(255,255,255,.55);--c2:rgba(255,255,255,.6);--tx:#11232f;--mu:color-mix(in srgb,#11232f 66%,transparent);--fa:color-mix(in srgb,#11232f 25%,transparent);--bd:rgba(255,255,255,.8);--gl:rgba(255,255,255,.42);--gl2:rgba(255,255,255,.7);--hi:rgba(255,255,255,.95);color-scheme:light}
+:root{--hf:'Cormorant Garamond',Georgia,serif;--g1:#3a3210;--g2:#1c1f25;--bg:#0b0c0f;--cd:rgba(255,255,255,.06);--c2:rgba(255,255,255,.07);--tx:#f4f4f5;--mu:rgba(244,244,245,.64);--fa:rgba(244,244,245,.26);--bd:rgba(255,255,255,.12);--gl:rgba(255,255,255,.045);--gl2:rgba(255,255,255,.09);--hi:rgba(255,255,255,.1)}
+:root[data-th=claro],:root[data-th=gris]{--g1:#8fd0ff;--g2:#3f86c4;--bg:#cfe6f7;--cd:rgba(255,255,255,.55);--c2:rgba(255,255,255,.6);--tx:#11232f;--mu:color-mix(in srgb,#11232f 66%,transparent);--fa:color-mix(in srgb,#11232f 25%,transparent);--bd:rgba(255,255,255,.8);--gl:rgba(255,255,255,.42);--gl2:rgba(255,255,255,.7);--hi:rgba(255,255,255,.95);color-scheme:light}
 :root[data-th=gris]{--g1:#c9d2dc;--g2:#8796a8;--bg:#dfe5ec}
 body{background:var(--bg);color:var(--tx)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60vw 50vh at 90% 0%,color-mix(in srgb,var(--g1) 35%,transparent),transparent 70%),radial-gradient(70vw 60vh at 0% 100%,color-mix(in srgb,var(--g2) 50%,transparent),transparent 70%)}
@@ -519,6 +519,8 @@ nav .on{color:var(--tx)!important;background:var(--gl2)}
 .tod-t{opacity:.55}
 :root[data-th=claro],:root[data-th=gris]{--c1:#fff}
 input::placeholder,textarea::placeholder{color:var(--mu)}
+:root:not([data-th=claro]):not([data-th=gris]) nav{background:rgba(20,22,26,.88)!important}
+:root:not([data-th=claro]):not([data-th=gris]) nav .on{color:var(--ac)!important}
 /* intención y energía */
 .intent{width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--fa)!important;border-radius:0!important;font-family:var(--hf);font-style:italic;font-size:30px;font-weight:500;padding:4px 0 8px;margin:0;color:var(--tx)}
 .intent::placeholder{color:var(--fa)}
@@ -741,15 +743,12 @@ function sceneSVG(z,o){o=o||{};const eq=Object.assign({},S.eq,o.eq||{}),pet=o.no
 return`<svg class="scn" viewBox="0 0 80 48" height="${z}" width="${Math.round(z*80/48)}" shape-rendering="crispEdges">${bgSVG(eq.bg)}${mt?`<g transform="translate(1,22) scale(1.4)">${rects(PC[mt]||(PC[mt]=drawPet(...petPal(mt))),0,0)}</g>`:""}${o.tap?`<g class="cj" style="cursor:pointer" onclick="charTap(event)">${rects(g,24,0)}</g>`:rects(g,24,0)}${pet?`<g transform="translate(58,30)"><g class="pj"${o.tap?` style="cursor:pointer" onclick="petTap(event)"`:""}>${rects(PC[pet]||(PC[pet]=drawPet(...petPal(pet))),0,0)}</g></g>`:""}</svg>`}
 const MUS=[];
 /* ===== estado ===== */
-const DSET={th:"claro",ac:"auto",rh:"00:00",f:25,r:5,mu:1,tr:0,vol:.5,v2:1,v3:1};
+const DSET={th:"oscuro",ac:"#facc15",rh:"00:00",f:25,r:5,mu:1,tr:0,vol:.5,v2:1};
 const DP={done:0,name:"",cls:"guerrero",cs:"",city:"",start:"",look:{hs:"corto",hc:"castano",sk:1,ey:0}};
 const DEQ={top:"t_tee",bot:"b_black",shoes:"s_white",hat:"h_none",acc:"a_none",bg:"g_nieve",hair:"",wp:"",sd:""};
 const FREE=()=>ITL.filter(i=>i.price==0&&i.p>=100).map(i=>i.id);
 function fresh(){return{v:2,id:"",pin:"",p:cp(DP),days:{},mi:[...MI0],ha:[...HA0],lvl:{mi:MI0.map(_=>1),ha:HA0.map(_=>0)},cps:{mi:[],ha:[]},stt:{mi:MI0.map(guess),ha:HA0.map(guess)},sc7:null,goals:[],proj:[],menu:{},rut:{},ov:"",sal:"",free:{},sh:0,shd:{},shChk:"",wkSeen:"",ti:0,tms:[["Estudio",25,5],["Lectura",20,5],["Deporte",45,10]],vp:"mot",gr:[],grd:{},ev:{},dc:[],tm:null,nn:"",mp:{c:[]},fr:[],rc:null,bad:[],frq:{mi:[],ha:[]},inj:[],nts:"",bk:"",spent:0,bonusC:0,inv:FREE(),eq:cp(DEQ),pets:{},mounts:{},pet:"",mount:"",eggs:{},pots:{},food:0,files:[],boss:{},seen:null,ch:[["Fuerza"],["Mente"],["Disciplina"],["Enfoque"],["Creatividad"]].map(x=>x[0]),cr:{},set:cp(DSET),rew:[],shopN:0,rlog:[]}}
-function norm(o){o=o||{};const s=Object.assign(fresh(),o);s.set=Object.assign({},DSET,o.set);if(o.set&&!o.set.v2){if(o.set.th=="gris"||!o.set.th)s.set.th="oscuro";s.set.ac="#facc15"}
-/* v74: una sola vez, quien seguía con el aspecto de fábrica (oscuro y amarillo) pasa al planner; si eligió otro tema o color, se respeta */
-if(o.set&&!o.set.v3&&s.set.th=="oscuro"&&s.set.ac=="#facc15"){s.set.th="claro";s.set.ac="auto"}
-s.p=Object.assign({},DP,o.p);s.p.look=Object.assign({},DP.look,(o.p||{}).look);s.eq=Object.assign({},DEQ,o.eq);
+function norm(o){o=o||{};const s=Object.assign(fresh(),o);s.set=Object.assign({},DSET,o.set);if(o.set&&!o.set.v2){if(o.set.th=="gris"||!o.set.th)s.set.th="oscuro";s.set.ac="#facc15"}s.p=Object.assign({},DP,o.p);s.p.look=Object.assign({},DP.look,(o.p||{}).look);s.eq=Object.assign({},DEQ,o.eq);
 Object.keys(s.eq).forEach(k=>{if(OLD[s.eq[k]])s.eq[k]=OLD[s.eq[k]];if(s.eq[k]&&!ITEM[s.eq[k]])s.eq[k]=k=="hair"?"":DEQ[k]});
 s.inv=Array.from(new Set((s.inv||[]).map(i=>OLD[i]||i).filter(i=>ITEM[i]).concat(FREE())));
 if(Array.isArray(s.pets)){s.pets={};s.pet=""}
@@ -868,7 +867,7 @@ function applyRut(txt){const{out,rt}=parseRut(txt);let n=0;Object.keys(out).forE
 /* ===== UI estado ===== */
 let tab="hoy",rd=tIdx(),pS="hor",jS="jefe",tS="ropa",fS="",E={},af="all",tsel="",tAll=0,sel={e:"",p:""},selP="",cs="p",TS=0,O={},qi=new Date().getDate()%QT.length;
 let pm={t:S.set.f*60,run:0,foco:1,iv:0};
-function applyTh(){const h=document.documentElement;h.dataset.th=S.set.th;let a=S.set.ac||"#facc15";if(a=="auto")a=S.set.th=="oscuro"?"#ece4c8":"#16324a";h.style.setProperty("--ac",a);h.style.setProperty("--on",lum(a)>.6?"#111":"#fff");h.style.removeProperty("--bg");const m=document.querySelector("meta[name=theme-color]");if(m)m.content=S.set.th=="oscuro"?"#1d3b52":S.set.th=="gris"?"#dfe5ec":"#cfe6f7"}
+function applyTh(){const h=document.documentElement;h.dataset.th=S.set.th;let a=S.set.ac||"#facc15";if(a=="auto")a=S.set.th=="oscuro"?"#ece4c8":"#16324a";h.style.setProperty("--ac",a);h.style.setProperty("--on",lum(a)>.6?"#111":"#fff");h.style.removeProperty("--bg");const m=document.querySelector("meta[name=theme-color]");if(m)m.content=S.set.th=="oscuro"?"#0b0c0f":S.set.th=="gris"?"#dfe5ec":"#cfe6f7"}
 function zs(k,v,m){if(m)window.MUSON=1;S.set[k]=v;save();cur=today();if(m){if(S.set.mu)startMusic(1);else stopMusic()}render()}
 function go(t){tab=t;fS="";render();scrollTo(0,0)}
 const eb=(k,t)=>`<button class="chip ${E[k]?"on":""}" onclick="te('${k}')">${E[k]?"Listo":t}</button>`;
