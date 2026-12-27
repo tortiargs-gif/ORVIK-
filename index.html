@@ -532,9 +532,14 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 :root{--mono:Inter,system-ui,sans-serif}
 .rft b,.wrc b,.c .row b,.c>b{font-family:var(--hf)!important;font-weight:600!important;letter-spacing:0!important;font-size:24px!important;line-height:1.1}
 .rft span,.wrl,.tipl{font-family:var(--hf)!important;font-style:italic;text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:500!important;color:var(--mu)!important}
-/* ===== v75: letra redonda (Nunito) y Hoy más compacto ===== */
-@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(f/nunito.woff2) format("woff2")}
-:root{--bf:Nunito,system-ui,sans-serif;--hf:var(--bf);--hw:900;--hl:-.01em;--h1:31px;--h2:21px;--h3:18px}
+/* ===== v75: Hoy más compacto · v76: letra deportiva (Barlow) ===== */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(f/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(f/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(f/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(f/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(f/barlow-condensed-800.woff2) format("woff2")}
+:root{--bf:Barlow,system-ui,sans-serif;--hf:"Barlow Condensed",system-ui,sans-serif;--hw:800;--hl:.01em;--h1:42px;--h2:28px;--h3:22px}
+h1,h2{text-transform:uppercase!important}h2 small{text-transform:none}
 :root:not([data-th=claro]):not([data-th=gris]) #todl{opacity:.38}
 body,button,input,textarea,select{font-family:var(--bf)!important}
 .wm{font-family:var(--bf)!important;font-weight:800!important;font-size:15px!important;letter-spacing:.3em!important}.wm::after{display:inline!important}.wm.big{font-size:40px!important;letter-spacing:.2em!important}
