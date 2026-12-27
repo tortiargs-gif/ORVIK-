@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orvik</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><title>Orvik</title>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -271,7 +271,7 @@ nav button{transition:color .15s}nav button:active{transform:scale(.94)}
 #todl{height:380px;overflow:hidden}
 #todl.tod-m{background:linear-gradient(180deg,rgba(255,170,120,.38),rgba(255,200,150,.18) 45%,transparent)}
 #todl.tod-d{background:linear-gradient(180deg,rgba(90,170,255,.34),rgba(140,200,255,.12) 50%,transparent)}
-#todl.tod-t{background:linear-gradient(180deg,rgba(160,70,170,.36),rgba(255,110,60,.30) 40%,rgba(255,150,80,.10) 70%,transparent)}
+#todl.tod-t{background:linear-gradient(180deg,rgba(63,134,196,.32),rgba(255,110,60,.30) 40%,rgba(255,150,80,.10) 70%,transparent)}
 #todl.tod-n{background:linear-gradient(180deg,rgba(30,40,120,.55),rgba(40,50,140,.20) 60%,transparent)}
 #todl .tdsun{position:absolute;border-radius:50%;transition:all 1.5s}
 #todl.tod-m .tdsun{right:16%;top:46px;width:96px;height:96px;background:radial-gradient(circle,#ffd9a0 0 40%,rgba(255,190,120,.5) 55%,transparent 70%)}
@@ -475,6 +475,69 @@ button.chip[onclick^="fcOpen"]:active,button.chip[onclick^="todoDel"]:active{bac
 .pnk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;padding:0 10px}
 .pnk button{height:64px;border-radius:50%;border:0;background:var(--c2);color:var(--tx);font-size:26px;font-weight:700;width:64px;justify-self:center}.pnk button:active{background:var(--ac);color:var(--on)}
 .lb.hmtg{background:var(--ac);color:#111;font-weight:700;border-color:var(--ac)}
+/* ===== v74: estilo planner ===== */
+:root{--hf:'Cormorant Garamond',Georgia,serif;--g1:#8fd0ff;--g2:#3f86c4;--bg:#1d3b52;--cd:rgba(255,255,255,.12);--c2:rgba(255,255,255,.1);--tx:#f5f8fc;--mu:rgba(245,248,252,.68);--fa:rgba(245,248,252,.28);--bd:rgba(255,255,255,.22);--gl:rgba(255,255,255,.1);--gl2:rgba(255,255,255,.18);--hi:rgba(255,255,255,.28)}
+:root[data-th=claro],:root[data-th=gris]{--bg:#cfe6f7;--cd:rgba(255,255,255,.55);--c2:rgba(255,255,255,.6);--tx:#11232f;--mu:color-mix(in srgb,#11232f 66%,transparent);--fa:color-mix(in srgb,#11232f 25%,transparent);--bd:rgba(255,255,255,.8);--gl:rgba(255,255,255,.42);--gl2:rgba(255,255,255,.7);--hi:rgba(255,255,255,.95);color-scheme:light}
+:root[data-th=gris]{--g1:#c9d2dc;--g2:#8796a8;--bg:#dfe5ec}
+body{background:var(--bg);color:var(--tx)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60vw 50vh at 90% 0%,color-mix(in srgb,var(--g1) 35%,transparent),transparent 70%),radial-gradient(70vw 60vh at 0% 100%,color-mix(in srgb,var(--g2) 50%,transparent),transparent 70%)}
+:root[data-th=claro] body,:root[data-th=gris] body{background:color-mix(in srgb,var(--g1) 45%,#fff)}
+:root[data-th=claro] body::before,:root[data-th=gris] body::before{background:radial-gradient(60vw 50vh at 90% 0%,#fff,transparent 70%),linear-gradient(155deg,color-mix(in srgb,var(--g1) 30%,#fff),color-mix(in srgb,var(--g2) 35%,#fff))}
+main{padding:6px 16px}
+h1,.hh{font-family:var(--hf)!important;font-weight:600!important;letter-spacing:0!important;line-height:1.02!important}
+h1{font-size:clamp(34px,9vw,46px)!important;margin:2px 0 14px!important}
+h1 em{font-style:italic;font-weight:500}
+.dt{font-family:inherit!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600!important;color:var(--mu)!important;margin:10px 0 0!important}
+h2{font-family:var(--hf)!important;font-size:28px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx)!important;margin:26px 0 12px!important;line-height:1.1}
+h2::before{display:none!important}
+h2 small{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;color:var(--mu);margin-left:8px}
+.c,.bub,.nbk,.pkb,.tl,.pc,.yrRow,.tfsg,.lcard{background:linear-gradient(160deg,var(--gl2),var(--gl))!important;border:1px solid var(--bd)!important;border-radius:24px!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px color-mix(in srgb,var(--bg) 22%,transparent)}
+.c{padding:18px 20px!important}
+.c>b:first-child,.c b.t{font-family:var(--hf);font-size:22px;font-weight:600}
+.it{background:var(--gl)!important;border:1px solid var(--bd)!important;border-radius:18px!important;min-height:56px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.it.on{background:var(--gl)!important;opacity:.8}
+.it .bx{width:28px!important;height:28px!important;border-radius:50%!important;border:1.5px solid var(--fa)!important}
+.it.on .bx{background:var(--ac)!important;border-color:var(--ac)!important}
+.lb{background:var(--gl2)!important}
+.b{border-radius:14px!important;box-shadow:none!important;min-height:44px;font-weight:600}
+.b.g{background:var(--gl2)!important;color:var(--tx)!important}
+input,textarea,select{background:var(--gl)!important;border:1px solid var(--bd)!important;border-radius:14px!important;color:var(--tx)}
+.chip{border-color:var(--bd);background:var(--gl)}
+.hb{background:transparent!important;border-bottom:0!important}
+.wm{font-family:var(--hf);font-size:24px;font-weight:600;letter-spacing:0!important;text-transform:none}
+.wm::after{display:none}
+.pill,.ib{background:var(--gl2)!important;border:1px solid var(--bd)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pv{background:transparent!important}
+nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:32px!important;padding:6px!important;background:var(--gl2)!important;border:1px solid var(--bd)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px color-mix(in srgb,var(--bg) 25%,transparent);max-width:560px;margin:0 auto}
+nav button{border-top:0!important;border-radius:24px;padding:8px 0!important;font-size:12px!important;font-weight:600}
+nav .on{color:var(--tx)!important;background:var(--gl2)}
+:root[data-th=claro] nav .on,:root[data-th=gris] nav .on{background:rgba(255,255,255,.85)}
+#mod{background:rgba(10,20,30,.35)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#mod .sh{background:color-mix(in srgb,var(--bg) 30%,rgba(255,255,255,.75))!important;border:1px solid var(--bd)!important;border-radius:28px 28px 0 0!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%)}
+:root:not([data-th=claro]):not([data-th=gris]) #mod .sh{background:color-mix(in srgb,var(--bg) 85%,transparent)!important}
+.hdhy{left:48px}.hdhy span{left:-48px;background:transparent!important}
+.tod-t{opacity:.55}
+:root[data-th=claro],:root[data-th=gris]{--c1:#fff}
+input::placeholder,textarea::placeholder{color:var(--mu)}
+/* intención y energía */
+.intent{width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--fa)!important;border-radius:0!important;font-family:var(--hf);font-style:italic;font-size:30px;font-weight:500;padding:4px 0 8px;margin:0;color:var(--tx)}
+.intent::placeholder{color:var(--fa)}
+.ehd{display:flex;align-items:baseline;justify-content:space-between}
+.ehd b{font-family:var(--hf);font-size:28px;font-weight:600}
+.ehd span{font-family:var(--hf);font-size:40px;font-weight:600;line-height:1}
+.eq{font-family:var(--hf);font-style:italic;font-size:22px;color:var(--mu);margin:2px 0 6px}
+.rng{width:100%;-webkit-appearance:none;appearance:none;height:44px;background:transparent!important;border:0!important;padding:0;margin:0}
+.rng::-webkit-slider-runnable-track{height:28px;border-radius:14px;background:repeating-linear-gradient(90deg,var(--fa) 0 2px,transparent 2px 5%)}
+.rng::-moz-range-track{height:28px;border-radius:14px;background:repeating-linear-gradient(90deg,var(--fa) 0 2px,transparent 2px 5%)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ac);margin-top:-1px;box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 25%,transparent)}
+.rng::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--ac)}
+.ewk{display:flex;align-items:flex-end;gap:8px;height:72px;margin-top:4px}
+.ewk div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:11px;color:var(--mu);font-weight:600}
+.ewk i{display:block;width:100%;border-radius:8px;background:var(--gl2);min-height:6px}
+.ewk i.f{background:var(--ac)}
+:root{--mono:Inter,system-ui,sans-serif}
+.rft b,.wrc b,.c .row b,.c>b{font-family:var(--hf)!important;font-weight:600!important;letter-spacing:0!important;font-size:24px!important;line-height:1.1}
+.rft span,.wrl,.tipl{font-family:var(--hf)!important;font-style:italic;text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:500!important;color:var(--mu)!important}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
@@ -678,12 +741,15 @@ function sceneSVG(z,o){o=o||{};const eq=Object.assign({},S.eq,o.eq||{}),pet=o.no
 return`<svg class="scn" viewBox="0 0 80 48" height="${z}" width="${Math.round(z*80/48)}" shape-rendering="crispEdges">${bgSVG(eq.bg)}${mt?`<g transform="translate(1,22) scale(1.4)">${rects(PC[mt]||(PC[mt]=drawPet(...petPal(mt))),0,0)}</g>`:""}${o.tap?`<g class="cj" style="cursor:pointer" onclick="charTap(event)">${rects(g,24,0)}</g>`:rects(g,24,0)}${pet?`<g transform="translate(58,30)"><g class="pj"${o.tap?` style="cursor:pointer" onclick="petTap(event)"`:""}>${rects(PC[pet]||(PC[pet]=drawPet(...petPal(pet))),0,0)}</g></g>`:""}</svg>`}
 const MUS=[];
 /* ===== estado ===== */
-const DSET={th:"oscuro",ac:"#facc15",rh:"00:00",f:25,r:5,mu:1,tr:0,vol:.5,v2:1};
+const DSET={th:"claro",ac:"auto",rh:"00:00",f:25,r:5,mu:1,tr:0,vol:.5,v2:1,v3:1};
 const DP={done:0,name:"",cls:"guerrero",cs:"",city:"",start:"",look:{hs:"corto",hc:"castano",sk:1,ey:0}};
 const DEQ={top:"t_tee",bot:"b_black",shoes:"s_white",hat:"h_none",acc:"a_none",bg:"g_nieve",hair:"",wp:"",sd:""};
 const FREE=()=>ITL.filter(i=>i.price==0&&i.p>=100).map(i=>i.id);
 function fresh(){return{v:2,id:"",pin:"",p:cp(DP),days:{},mi:[...MI0],ha:[...HA0],lvl:{mi:MI0.map(_=>1),ha:HA0.map(_=>0)},cps:{mi:[],ha:[]},stt:{mi:MI0.map(guess),ha:HA0.map(guess)},sc7:null,goals:[],proj:[],menu:{},rut:{},ov:"",sal:"",free:{},sh:0,shd:{},shChk:"",wkSeen:"",ti:0,tms:[["Estudio",25,5],["Lectura",20,5],["Deporte",45,10]],vp:"mot",gr:[],grd:{},ev:{},dc:[],tm:null,nn:"",mp:{c:[]},fr:[],rc:null,bad:[],frq:{mi:[],ha:[]},inj:[],nts:"",bk:"",spent:0,bonusC:0,inv:FREE(),eq:cp(DEQ),pets:{},mounts:{},pet:"",mount:"",eggs:{},pots:{},food:0,files:[],boss:{},seen:null,ch:[["Fuerza"],["Mente"],["Disciplina"],["Enfoque"],["Creatividad"]].map(x=>x[0]),cr:{},set:cp(DSET),rew:[],shopN:0,rlog:[]}}
-function norm(o){o=o||{};const s=Object.assign(fresh(),o);s.set=Object.assign({},DSET,o.set);if(o.set&&!o.set.v2){if(o.set.th=="gris"||!o.set.th)s.set.th="oscuro";s.set.ac="#facc15"}s.p=Object.assign({},DP,o.p);s.p.look=Object.assign({},DP.look,(o.p||{}).look);s.eq=Object.assign({},DEQ,o.eq);
+function norm(o){o=o||{};const s=Object.assign(fresh(),o);s.set=Object.assign({},DSET,o.set);if(o.set&&!o.set.v2){if(o.set.th=="gris"||!o.set.th)s.set.th="oscuro";s.set.ac="#facc15"}
+/* v74: una sola vez, quien seguía con el aspecto de fábrica (oscuro y amarillo) pasa al planner; si eligió otro tema o color, se respeta */
+if(o.set&&!o.set.v3&&s.set.th=="oscuro"&&s.set.ac=="#facc15"){s.set.th="claro";s.set.ac="auto"}
+s.p=Object.assign({},DP,o.p);s.p.look=Object.assign({},DP.look,(o.p||{}).look);s.eq=Object.assign({},DEQ,o.eq);
 Object.keys(s.eq).forEach(k=>{if(OLD[s.eq[k]])s.eq[k]=OLD[s.eq[k]];if(s.eq[k]&&!ITEM[s.eq[k]])s.eq[k]=k=="hair"?"":DEQ[k]});
 s.inv=Array.from(new Set((s.inv||[]).map(i=>OLD[i]||i).filter(i=>ITEM[i]).concat(FREE())));
 if(Array.isArray(s.pets)){s.pets={};s.pet=""}
@@ -802,7 +868,7 @@ function applyRut(txt){const{out,rt}=parseRut(txt);let n=0;Object.keys(out).forE
 /* ===== UI estado ===== */
 let tab="hoy",rd=tIdx(),pS="hor",jS="jefe",tS="ropa",fS="",E={},af="all",tsel="",tAll=0,sel={e:"",p:""},selP="",cs="p",TS=0,O={},qi=new Date().getDate()%QT.length;
 let pm={t:S.set.f*60,run:0,foco:1,iv:0};
-function applyTh(){const h=document.documentElement;h.dataset.th=S.set.th;const a=S.set.ac||"#facc15";h.style.setProperty("--ac",a);h.style.setProperty("--on",lum(a)>.6?"#111":"#fff");if(S.set.th=="oscuro"){const t=new Date().getHours();h.style.setProperty("--bg",t>=6&&t<9?"#120f0a":t>=18&&t<22?"#0f0c15":t>=22||t<6?"#07080b":"#0b0c0f")}else h.style.removeProperty("--bg")}
+function applyTh(){const h=document.documentElement;h.dataset.th=S.set.th;let a=S.set.ac||"#facc15";if(a=="auto")a=S.set.th=="oscuro"?"#ece4c8":"#16324a";h.style.setProperty("--ac",a);h.style.setProperty("--on",lum(a)>.6?"#111":"#fff");h.style.removeProperty("--bg");const m=document.querySelector("meta[name=theme-color]");if(m)m.content=S.set.th=="oscuro"?"#1d3b52":S.set.th=="gris"?"#dfe5ec":"#cfe6f7"}
 function zs(k,v,m){if(m)window.MUSON=1;S.set[k]=v;save();cur=today();if(m){if(S.set.mu)startMusic(1);else stopMusic()}render()}
 function go(t){tab=t;fS="";render();scrollTo(0,0)}
 const eb=(k,t)=>`<button class="chip ${E[k]?"on":""}" onclick="te('${k}')">${E[k]?"Listo":t}</button>`;
@@ -830,9 +896,9 @@ function mic(){const Rc=window.SpeechRecognition||window.webkitSpeechRecognition
 try{const r=new Rc();r.lang="es-ES";r.onresult=e=>{const d=D(today());d.note+=(d.note?" ":"")+e.results[0][0].transcript;save();render()};r.onerror=e=>{const m={"not-allowed":"Permiso del micrófono denegado. Actívalo en el navegador o usa el micrófono del teclado","service-not-allowed":"El dictado no funciona en esta página. Usa el micrófono del teclado","no-speech":"No te he oído, prueba otra vez","network":"Sin conexión para el dictado"};toast(m[e.error]||"Micrófono no disponible");if(ta)ta.focus()};r.start();toast("Te escucho…")}catch(e){toast("Usa el micrófono de tu teclado");if(ta)ta.focus()}}
 /* ===== HOY ===== */
 function vHoy(){if(nn)return vNoche();shieldSweep();const d=D(today()),s=stats(),hr=new Date().getHours(),bi=bossInfo(0);
-return`<h1 class="hh">${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?`, <span class="hl">${esc(S.p.name)}</span>`:""}</h1><div class="dt">${DF[tIdx()]} · ${fDate()}</div>${vikHead()}
+return`<div class="dt">${hr<6||hr>=21||preReset()?"Buenas noches":hr<13?"Buenos días":"Buenas tardes"}${S.p.name?", "+esc(S.p.name):""} · ${fDate()}</div><h1 class="hh">${DF[tIdx()]} <em>${parseInt(fDate())}</em></h1>${hoyCards()}${vikHead()}
 ${nnCard()}
-<div class="row"><h2 style="flex:1">To-do · ${d.mi.length}/${dueCnt(today())}</h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}${wkCard()}${calHoy()}${tipCard()}
+<div class="row"><h2 style="flex:1">Tareas de hoy<small>${d.mi.length} de ${dueCnt(today())}</small></h2>${tdRing(d.mi.length,dueCnt(today()))}</div>${vTodo()}${wkCard()}${calHoy()}${tipCard()}
 `}
 
 /* ===== PLAN ===== */
@@ -909,7 +975,7 @@ function cc(i,v){S.ch[i]=v;save();render()}
 function clsCard(k,on,fn){const c=CL[k];return`<button class="it" style="display:block;${on?"border-color:var(--ac);background:var(--a2)":""}" onclick="${fn}"><b>${c.n}</b><div class="mu" style="margin:4px 0">${c.d}</div>${c.pro.map(p=>`<div class="ok sm">+ ${p}</div>`).join("")}${c.con.map(p=>`<div class="ko sm">− ${p}</div>`).join("")}</button>`}
 function vStats(){const q=stats(),sv=q.R.sv;return`<div class="row"><h2 style="flex:1">Características</h2>${eb("ch","Renombrar")}</div><div class="c">${S.ch.map((n,i)=>E.ch?`<input value="${esc(n)}" onchange="cc(${i},this.value)">`:`<div style="margin-bottom:10px"><div class="row"><span>${esc(n)}</span><span style="flex:1"></span><b>${sv[i]}/10</b></div>${bar(sv[i]*10)}<div class="mu sm" style="margin-top:3px">${effTxt(sv,i)}</div></div>`).join("")}<div class="mu sm">Cada tarea tiene una característica (se elige al editar). Suben al completar tareas y bajan cuando fallas días, y sus efectos cuentan de verdad.</div></div>${clsBlock()}`}
 function setPin(){const v=$("npin").value;if(!/^\d{4}$/.test(v))return toast("Son 4 cifras");S.pin=hash(v);save();toast("PIN guardado");render()}
-function vAj(){const z=S.set,r=(CL[S.p.cls]||CL.guerrero).r,ku=(()=>{try{return localStorage.getItem("orvik_key")||""}catch(e){return""}})(),uu=(()=>{try{return localStorage.getItem("orvik_url")||""}catch(e){return""}})();return`<div class="c"><b>Personalidad de Vik</b><div class="chips" style="margin-top:8px">${VPS.map(x=>`<button class="chip ${(S.vp||"mot")==x[0]?"on":""}" onclick="setVp('${x[0]}')">${x[1]}</button>`).join("")}</div><div class="mu sm">Cambia cómo te habla en Hoy.</div></div><div class="c"><b>Tema</b><div class="chips" style="margin-top:8px">${[["oscuro","Oscuro"],["gris","Gris mate"],["claro","Claro"]].map(x=>`<button class="chip ${z.th==x[0]?"on":""}" onclick="zs('th','${x[0]}')">${x[1]}</button>`).join("")}</div><div class="mu sm">Color de acento</div><div class="row" style="margin-top:6px;flex-wrap:wrap">${SCS.map(c=>`<button onclick="zs('ac','${c}')" style="width:30px;height:30px;border-radius:50%;background:${c};border:${z.ac==c?"3px solid var(--tx)":"1px solid var(--bd)"}"></button>`).join("")}<input type="color" value="${z.ac}" style="width:40px;height:30px;margin:0" onchange="zs('ac',this.value)"></div></div>
+function vAj(){const z=S.set,r=(CL[S.p.cls]||CL.guerrero).r,ku=(()=>{try{return localStorage.getItem("orvik_key")||""}catch(e){return""}})(),uu=(()=>{try{return localStorage.getItem("orvik_url")||""}catch(e){return""}})();return`<div class="c"><b>Personalidad de Vik</b><div class="chips" style="margin-top:8px">${VPS.map(x=>`<button class="chip ${(S.vp||"mot")==x[0]?"on":""}" onclick="setVp('${x[0]}')">${x[1]}</button>`).join("")}</div><div class="mu sm">Cambia cómo te habla en Hoy.</div></div><div class="c"><b>Tema</b><div class="chips" style="margin-top:8px">${[["oscuro","Oscuro"],["gris","Gris mate"],["claro","Claro"]].map(x=>`<button class="chip ${z.th==x[0]?"on":""}" onclick="zs('th','${x[0]}')">${x[1]}</button>`).join("")}</div><div class="mu sm">Color de acento</div><div class="row" style="margin-top:6px;flex-wrap:wrap"><button onclick="zs('ac','auto')" title="Tinta" style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#16324a 50%,#ece4c8 50%);border:${z.ac=="auto"?"3px solid var(--tx)":"1px solid var(--bd)"}"></button>${SCS.map(c=>`<button onclick="zs('ac','${c}')" style="width:30px;height:30px;border-radius:50%;background:${c};border:${z.ac==c?"3px solid var(--tx)":"1px solid var(--bd)"}"></button>`).join("")}<input type="color" value="${z.ac=="auto"?(z.th=="oscuro"?"#ece4c8":"#16324a"):z.ac}" style="width:40px;height:30px;margin:0" onchange="zs('ac',this.value)"></div></div>
 <div class="c"><b>Reinicio diario</b><div class="mu">Hora a la que empieza el día siguiente: se reinician misiones y hábitos y cambia solo el horario y la rutina${S.p.city?" (hora de tu dispositivo, "+esc(S.p.city)+")":""}.</div><input type="time" value="${z.rh}" onchange="zs('rh',this.value||'00:00')" style="margin-top:8px"></div>
 <div class="c"><b>Reglas del juego</b><div class="mu" style="margin:6px 0">Vacío = los valores normales.</div><div class="mu sm">XP para llegar al nivel 2 (normal: ${r.up}). Cada nivel pide esa cantidad más que el anterior.</div><input type="number" min="5" value="${S.cr.up||""}" placeholder="${r.up}" onchange="S.cr.up=+this.value||0;save();render()"><div class="mu sm">Fallos para bajar de nivel (normal: ${r.down})</div><input type="number" min="3" value="${S.cr.down||""}" placeholder="${r.down}" onchange="S.cr.down=+this.value||0;save();render()"><div class="mu sm">Multiplicador de Copos (normal: ${r.cop})</div><input type="number" step="0.05" min="0.1" value="${S.cr.cop||""}" placeholder="${r.cop}" onchange="S.cr.cop=+this.value||0;save();render()"><button class="chip" onclick="S.cr={};save();render()">Volver a los normales</button></div>
 <div class="c"><b>Música</b><div class="mu sm">Jazz y lo-fi hechos para Orvik, sin derechos de autor. La primera vez necesita internet. Si en el iPhone no se oye sin cascos, quita el modo silencio.</div><div class="row" style="margin:8px 0"><button class="b" onclick="zs('mu',S.set.mu?0:1,1)">${z.mu?"Parar música":"Activar música"}</button></div><div class="chips">${TRK.map((t,i)=>`<button class="chip ${z.tr==i?"on":""}" onclick="zs('tr',${i},1)">${t.n}</button>`).join("")}</div><div class="mu sm">Volumen</div><input type="range" min="0" max="100" value="${Math.round(z.vol*100)}" oninput="S.set.vol=this.value/100;if(MG)MG.gain.value=S.set.vol;save()"><details style="margin-top:10px"><summary class="mu sm">Usar mi playlist (Spotify, YouTube…)</summary><div class="mu sm" style="margin:8px 0">Pega el enlace de tu playlist. Al abrirla, la música de Orvik se para.</div><input id="pli" placeholder="https://open.spotify.com/playlist/…" value="${esc(S.set.pl||"")}" onchange="plSave(this.value)"><button class="b g" onclick="plSave($('pli').value);plOpen()">Abrir mi playlist</button></details></div>
@@ -2470,7 +2536,7 @@ const cU=(x,y)=>{const m=new Map();[].concat(x||[],y||[]).forEach(v=>m.set(JSON.
 const cEmpty=v=>v==null||v===""||v===-1||v===0||(Array.isArray(v)&&!v.length);
 function cMergeS(a,b){const nw=(b._mt||0)>(a._mt||0)?b:a,ol=nw===a?b:a,o=JSON.parse(JSON.stringify(nw));
 const od=ol.days||{},nd=nw.days||{};o.days=Object.assign({},JSON.parse(JSON.stringify(od)),o.days||{});
-for(const k in nd){const y=od[k];if(!y)continue;const x=o.days[k];for(const f in y){if(Array.isArray(y[f])&&Array.isArray(x[f]))x[f]=cU(x[f],y[f]);else if(cEmpty(x[f])&&!cEmpty(y[f]))x[f]=y[f]}}
+for(const k in nd){const y=od[k];if(!y)continue;const x=o.days[k];for(const f in y){if(Array.isArray(y[f])&&Array.isArray(x[f]))x[f]=cU(x[f],y[f]);else if(f=="en"||f=="int"){if(x[f]==null&&y[f]!=null)x[f]=y[f]}else if(cEmpty(x[f])&&!cEmpty(y[f]))x[f]=y[f]}}
 if(ol.rd){o.rd=o.rd||{};const A=o.rd.d||{},B=ol.rd.d||{};o.rd.d=Object.assign({},B,A);for(const k in B)o.rd.d[k]=Math.max(A[k]||0,B[k]||0);
 o.rd.n=Object.assign({},ol.rd.n||{},o.rd.n||{});o.rd.fin=cU(o.rd.fin,ol.rd.fin)}
 o._mt=Math.max(a._mt||0,b._mt||0);return o}
@@ -2478,7 +2544,7 @@ async function cSync(){if(scr!="app"||!S.id||!cCred()||!cCfg()||!cCanCrypto())re
 try{const d=await cRpc("orvik_get",{p_code:cr.c});if(S.id!=id)return;
 if(d&&typeof d=="string"){const[,iv,ct]=d.split("."),k=await crypto.subtle.importKey("raw",cUb64(cr.k),"AES-GCM",false,["decrypt"]),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:cUb64(iv)},k,cUb64(ct)),o=JSON.parse(new TextDecoder().decode(pt)),r=norm(JSON.parse(await dec(o.c)));
 if(S.id!=id)return;const before=JSON.stringify(S),m=norm(cMergeS(S,r));m.id=id;m.pin=S.pin||m.pin;
-if(JSON.stringify(m)!=before){S=m;try{localStorage.setItem(K+S.id,JSON.stringify(S))}catch(e){}updIdx();QC=null;if($("mod").style.display!="flex")render()}
+if(JSON.stringify(m)!=before){S=m;try{localStorage.setItem(K+S.id,JSON.stringify(S))}catch(e){}updIdx();QC=null;const ae=document.activeElement;if($("mod").style.display!="flex"&&!(ae&&ae.matches(".intent,.rng")))render()}
 cReady=id;r.id=id;r.pin=m.pin;if(JSON.stringify(m)!=JSON.stringify(r))await cloudNow()}
 else{cReady=id;await cloudNow()}}catch(e){}}
 cloudCheck=cSync;
@@ -2490,4 +2556,9 @@ setInterval(()=>{if(document.visibilityState=="visible"&&scr=="app")cSync()},120
 
 setInterval(newDay,30000);document.addEventListener("visibilitychange",newDay);
 render();
+</script>
+<script>
+function hoyCards(){const k=today(),d=D(k),e=d.en??5;let w="";for(let i=6;i>=0;i--){const x=new Date(k+"T12:00");x.setDate(x.getDate()-i);const dk=key(x),v=(S.days[dk]||{}).en;w+=`<div><i class="${dk==k?"f":""}" style="height:${v==null?6:Math.max(6,v*5)}px"></i>${"DLMXJVS"[x.getDay()]}</div>`}
+return`<div class="c" style="margin-bottom:14px"><input class="intent" placeholder="Hoy elijo…" value="${esc(d.int||"")}" oninput="D(today()).int=this.value;save()"></div>
+<div class="c"><div class="ehd"><b>Energía</b><span id="enV">${d.en==null?"—":d.en}</span></div><div class="eq">¿Cuánta tienes hoy?</div><input type="range" class="rng" min="0" max="10" value="${e}" oninput="D(today()).en=+this.value;$('enV').textContent=this.value;save()" onchange="render()" onclick="if(D(today()).en==null){D(today()).en=+this.value;save();render()}"><div class="ewk">${w}</div></div>`}
 </script></body></html>
