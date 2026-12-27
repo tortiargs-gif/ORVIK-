@@ -484,16 +484,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 :root[data-th=claro] body,:root[data-th=gris] body{background:color-mix(in srgb,var(--g1) 45%,#fff)}
 :root[data-th=claro] body::before,:root[data-th=gris] body::before{background:radial-gradient(60vw 50vh at 90% 0%,#fff,transparent 70%),linear-gradient(155deg,color-mix(in srgb,var(--g1) 30%,#fff),color-mix(in srgb,var(--g2) 35%,#fff))}
 main{padding:6px 16px}
-h1,.hh{font-family:var(--hf)!important;font-weight:600!important;letter-spacing:0!important;line-height:1.02!important}
-h1{font-size:clamp(34px,9vw,46px)!important;margin:2px 0 14px!important}
-h1 em{font-style:italic;font-weight:500}
-.dt{font-family:inherit!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600!important;color:var(--mu)!important;margin:10px 0 0!important}
-h2{font-family:var(--hf)!important;font-size:28px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx)!important;margin:26px 0 12px!important;line-height:1.1}
-h2::before{display:none!important}
-h2 small{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;color:var(--mu);margin-left:8px}
 .c,.bub,.nbk,.pkb,.tl,.pc,.yrRow,.tfsg,.lcard{background:linear-gradient(160deg,var(--gl2),var(--gl))!important;border:1px solid var(--bd)!important;border-radius:24px!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px color-mix(in srgb,var(--bg) 22%,transparent)}
 .c{padding:18px 20px!important}
-.c>b:first-child,.c b.t{font-family:var(--hf);font-size:22px;font-weight:600}
 .it{background:var(--gl)!important;border:1px solid var(--bd)!important;border-radius:18px!important;min-height:56px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .it.on{background:var(--gl)!important;opacity:.8}
 .it .bx{width:28px!important;height:28px!important;border-radius:50%!important;border:1.5px solid var(--fa)!important}
@@ -504,8 +496,6 @@ h2 small{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;c
 input,textarea,select{background:var(--gl)!important;border:1px solid var(--bd)!important;border-radius:14px!important;color:var(--tx)}
 .chip{border-color:var(--bd);background:var(--gl)}
 .hb{background:transparent!important;border-bottom:0!important}
-.wm{font-family:var(--hf);font-size:24px;font-weight:600;letter-spacing:0!important;text-transform:none}
-.wm::after{display:none}
 .pill,.ib{background:var(--gl2)!important;border:1px solid var(--bd)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .pv{background:transparent!important}
 nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:32px!important;padding:6px!important;background:var(--gl2)!important;border:1px solid var(--bd)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px color-mix(in srgb,var(--bg) 25%,transparent);max-width:560px;margin:0 auto}
@@ -522,12 +512,12 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 :root:not([data-th=claro]):not([data-th=gris]) nav{background:rgba(20,22,26,.88)!important}
 :root:not([data-th=claro]):not([data-th=gris]) nav .on{color:var(--ac)!important}
 /* intención y energía */
-.intent{width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--fa)!important;border-radius:0!important;font-family:var(--hf);font-style:italic;font-size:30px;font-weight:500;padding:4px 0 8px;margin:0;color:var(--tx)}
+.intent{width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--fa)!important;border-radius:0!important;font-size:22px;font-weight:600;padding:4px 0 8px;margin:0;color:var(--tx)}
 .intent::placeholder{color:var(--fa)}
 .ehd{display:flex;align-items:baseline;justify-content:space-between}
-.ehd b{font-family:var(--hf);font-size:28px;font-weight:600}
-.ehd span{font-family:var(--hf);font-size:40px;font-weight:600;line-height:1}
-.eq{font-family:var(--hf);font-style:italic;font-size:22px;color:var(--mu);margin:2px 0 6px}
+.ehd b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.ehd span{font-size:32px;font-weight:800;line-height:1}
+.eq{font-size:14px;color:var(--mu);margin:2px 0 6px}
 .rng{width:100%;-webkit-appearance:none;appearance:none;height:44px;background:transparent!important;border:0!important;padding:0;margin:0}
 .rng::-webkit-slider-runnable-track{height:28px;border-radius:14px;background:repeating-linear-gradient(90deg,var(--fa) 0 2px,transparent 2px 5%)}
 .rng::-moz-range-track{height:28px;border-radius:14px;background:repeating-linear-gradient(90deg,var(--fa) 0 2px,transparent 2px 5%)}
@@ -537,21 +527,8 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 .ewk div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:11px;color:var(--mu);font-weight:600}
 .ewk i{display:block;width:100%;border-radius:8px;background:var(--gl2);min-height:6px}
 .ewk i.f{background:var(--ac)}
-:root{--mono:Inter,system-ui,sans-serif}
-.rft b,.wrc b,.c .row b,.c>b{font-family:var(--hf)!important;font-weight:600!important;letter-spacing:0!important;font-size:24px!important;line-height:1.1}
-.rft span,.wrl,.tipl{font-family:var(--hf)!important;font-style:italic;text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:500!important;color:var(--mu)!important}
-/* ===== v77: la letra de antes del planner (la del propio móvil) ===== */
-:root{--bf:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--hf:var(--bf);--hw:800;--hl:-.035em;--h1:34px;--h2:22px;--h3:18px}
-body,button,input,textarea,select{font-family:var(--bf)!important}
-h1,.hh,h2,.c>b:first-child,.c b.t,.rft b,.wrc b,.c .row b,.c>b,.ehd b,.ehd span,.wm{font-weight:var(--hw)!important;letter-spacing:var(--hl)!important}
-h1 em,.eq,.intent,.rft span,.wrl,.tipl{font-style:normal!important}
-h1 em{font-weight:inherit!important}
-h1{font-size:var(--h1)!important}h2,.ehd b{font-size:var(--h2)!important}
-.c>b:first-child,.c b.t,.rft b,.wrc b,.c .row b,.c>b{font-size:var(--h3)!important}
-.wm{font-size:20px}.wm.big{font-size:44px}
-.ehd span{font-size:34px}.eq{font-size:15px}.intent{font-size:22px;font-weight:500}
-.rft span,.wrl,.tipl{font-size:14px!important}
-h2 small{letter-spacing:0;font-weight:500}
+/* v78: letra, logo con punto, títulos y fecha como en la v73 */
+h1{margin-bottom:12px}h1 em{font-style:normal}h2 small{font-size:inherit;margin-left:8px}
 </style></head><body>
 <div id="hd"></div><main id="app"></main><div id="toast"></div><div id="mod"></div><nav id="nav"></nav>
 <script>
